@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dhcov1jntey34"
+path="res://.godot/imported/Pause.wav-dc4318603be5ef20e3dbfe7d20fec6c0.sample"
+
+[deps]
+
+source_file="res://assets/ui/sounds/Cute & Cozy UI Audio Free Sample/Sounds/Pause.wav"
+dest_files=["res://.godot/imported/Pause.wav-dc4318603be5ef20e3dbfe7d20fec6c0.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

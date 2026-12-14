@@ -213,6 +213,7 @@ func _on_balloon_gui_input(event: InputEvent) -> void:
 
 
 func _on_responses_menu_response_selected(response: DialogueResponse) -> void:
+	await get_tree().create_timer(.1).timeout
 	next(response.next_id)
 
 

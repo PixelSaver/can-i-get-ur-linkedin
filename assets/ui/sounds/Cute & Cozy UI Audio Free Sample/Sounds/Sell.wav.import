@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bpqb1ak4b5j2s"
+path="res://.godot/imported/Sell.wav-48342375d60d8d1bf3948192637bc0f4.sample"
+
+[deps]
+
+source_file="res://assets/ui/sounds/Cute & Cozy UI Audio Free Sample/Sounds/Sell.wav"
+dest_files=["res://.godot/imported/Sell.wav-48342375d60d8d1bf3948192637bc0f4.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
