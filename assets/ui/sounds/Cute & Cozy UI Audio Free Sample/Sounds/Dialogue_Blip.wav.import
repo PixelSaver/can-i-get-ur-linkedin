@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cvv4swoi80elr"
+path="res://.godot/imported/Dialogue_Blip.wav-b3a38b4ebbb4a23860d1cf18e7af4ed7.sample"
+
+[deps]
+
+source_file="res://assets/ui/sounds/Cute & Cozy UI Audio Free Sample/Sounds/Dialogue_Blip.wav"
+dest_files=["res://.godot/imported/Dialogue_Blip.wav-b3a38b4ebbb4a23860d1cf18e7af4ed7.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

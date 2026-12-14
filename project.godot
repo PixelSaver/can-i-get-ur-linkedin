@@ -18,6 +18,10 @@ boot_splash/show_image=false
 boot_splash/use_filter=false
 config/icon="res://assets/icon.svg"
 
+[audio]
+
+buses/gui_theme_bus=&"SFX"
+
 [autoload]
 
 Global="*uid://cw2cid6mippjr"
@@ -370,3 +374,4 @@ textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0, 0, 0, 1)

@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cq3kbm1ohpa2h"
+path="res://.godot/imported/Dialogue_Expression.wav-8b83cdb62a309cf30710324e279484d8.sample"
+
+[deps]
+
+source_file="res://assets/ui/sounds/Cute & Cozy UI Audio Free Sample/Sounds/Dialogue_Expression.wav"
+dest_files=["res://.godot/imported/Dialogue_Expression.wav-8b83cdb62a309cf30710324e279484d8.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
