@@ -1,6 +1,8 @@
 [gd_resource type="Theme" format=3 uid="uid://djxds56cenfds"]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gkedh"]
+[ext_resource type="FontFile" uid="uid://cnjrkfhks32pp" path="res://assets/ui/OSPixelSans.ttf" id="1_qew4h"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_whoc2"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_plx5h"]
 
@@ -11,13 +13,14 @@
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fdur0"]
 
 [resource]
-default_font_size = 40
-Button/styles/disabled = SubResource("StyleBoxEmpty_gkedh")
+default_font = ExtResource("1_qew4h")
+default_font_size = 20
+Button/styles/disabled = SubResource("StyleBoxTexture_whoc2")
 Button/styles/focus = SubResource("StyleBoxEmpty_plx5h")
 Button/styles/hover = SubResource("StyleBoxEmpty_c7qcy")
 Button/styles/normal = SubResource("StyleBoxEmpty_rfxp3")
 Button/styles/pressed = SubResource("StyleBoxEmpty_fdur0")
-MarginContainer/constants/margin_bottom = 20
-MarginContainer/constants/margin_left = 20
-MarginContainer/constants/margin_right = 20
-MarginContainer/constants/margin_top = 20
+MarginContainer/constants/margin_bottom = 5
+MarginContainer/constants/margin_left = 5
+MarginContainer/constants/margin_right = 5
+MarginContainer/constants/margin_top = 5
