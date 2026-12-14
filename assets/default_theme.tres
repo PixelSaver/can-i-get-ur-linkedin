@@ -11,7 +11,7 @@
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fdur0"]
 
 [resource]
-default_font_size = 40
+default_font_size = 10
 Button/styles/disabled = SubResource("StyleBoxTexture_whoc2")
 Button/styles/focus = SubResource("StyleBoxEmpty_plx5h")
 Button/styles/hover = SubResource("StyleBoxEmpty_c7qcy")
