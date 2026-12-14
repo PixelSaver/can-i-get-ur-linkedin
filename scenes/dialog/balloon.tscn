@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bmwjsqlpjlpr1" path="res://scenes/dialog/balloon.gd" id="1_36de5"]
 [ext_resource type="PackedScene" uid="uid://ckvgyvclnwggo" path="res://addons/dialogue_manager/nodes/dialogue_label/dialogue_label.tscn" id="2_a8ve6"]
-[ext_resource type="Theme" uid="uid://djxds56cenfds" path="res://assets/default_theme.tres" id="2_a6152"]
+[ext_resource type="Theme" uid="uid://djxds56cenfds" path="res://assets/ui/default_theme.tres" id="2_a6152"]
 [ext_resource type="Script" uid="uid://bb52rsfwhkxbn" path="res://addons/dialogue_manager/nodes/responses_menu/dialogue_responses_menu.gd" id="3_72ixx"]
 [ext_resource type="Script" uid="uid://crflt3qysl3qd" path="res://scenes/dialog/custom_response.gd" id="5_2aicj"]
 [ext_resource type="Script" uid="uid://b0xswe0nikwnw" path="res://scenes/dialog/custom_button.gd" id="5_hld67"]
@@ -14,7 +14,7 @@ length = 0.001
 tracks/0/type = "bezier"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Progress:position:y")
+tracks/0/path = NodePath("SubViewport/Progress:position:y")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -29,14 +29,26 @@ loop_mode = 1
 step = 0.1
 tracks/0/type = "bezier"
 tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Progress:position:y")
+tracks/0/enabled = false
+tracks/0/path = NodePath("SubViewport/Progress:position:y")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "handle_modes": PackedInt32Array(0, 0, 0, 0, 0),
 "points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 0, -0.25, 0, 0.2, -0.0157438, -4, -0.2, 0.0112069, 0.25, 0, -4, -0.25, 0, 0.25, 0, 0, -0.2, 0.00299701, 0.25, 0),
 "times": PackedFloat32Array(0, 0.1, 0.5, 0.6, 1)
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:offset_transform_position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.5, 0.6, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, -4.0, -4.0, 0.0]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_1337t"]
@@ -60,37 +72,138 @@ grow_vertical = 2
 mouse_filter = 2
 theme = ExtResource("2_a6152")
 
-[node name="MarginContainer" type="MarginContainer" parent="Balloon" unique_id=1302081376]
+[node name="VBoxContainer" type="VBoxContainer" parent="Balloon" unique_id=821793545]
 layout_mode = 1
-anchors_preset = 12
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = -3
+
+[node name="Responses" type="MarginContainer" parent="Balloon/VBoxContainer" unique_id=1612195489]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 0
+
+[node name="CenterContainer" type="Control" parent="Balloon/VBoxContainer/Responses" unique_id=1031906446]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="ResponsesMenu" type="VBoxContainer" parent="Balloon/VBoxContainer/Responses/CenterContainer" unique_id=1801308483 node_paths=PackedStringArray("response_template")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -94.0
-grow_horizontal = 2
+offset_left = -90.0
+offset_top = -19.0
+grow_horizontal = 0
 grow_vertical = 0
+size_flags_vertical = 8
+mouse_filter = 2
+theme_override_constants/separation = 2
+script = ExtResource("3_72ixx")
+response_template = NodePath("Button Entry")
+auto_focus_first_item = false
+
+[node name="Button Entry" type="MarginContainer" parent="Balloon/VBoxContainer/Responses/CenterContainer/ResponsesMenu" unique_id=32541921]
+layout_mode = 2
+script = ExtResource("5_2aicj")
+metadata/_custom_type_script = "uid://crflt3qysl3qd"
+
+[node name="CustomButton" type="Button" parent="Balloon/VBoxContainer/Responses/CenterContainer/ResponsesMenu/Button Entry" unique_id=1446810977 node_paths=PackedStringArray("reg_texture", "hov_texture")]
+layout_mode = 2
+offset_transform_enabled = true
+mouse_filter = 1
+text = "Response example"
+script = ExtResource("5_hld67")
+reg_texture = NodePath("MarginContainer/Reg")
+hov_texture = NodePath("HovMargin/Hov")
+
+[node name="MarginContainer" type="MarginContainer" parent="Balloon/VBoxContainer/Responses/CenterContainer/ResponsesMenu/Button Entry/CustomButton" unique_id=1103971365]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = -5
+theme_override_constants/margin_top = -5
+theme_override_constants/margin_right = -5
+theme_override_constants/margin_bottom = -5
+
+[node name="Reg" type="NinePatchRect" parent="Balloon/VBoxContainer/Responses/CenterContainer/ResponsesMenu/Button Entry/CustomButton/MarginContainer" unique_id=1902304063]
+show_behind_parent = true
+layout_mode = 2
+texture = ExtResource("5_poeot")
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 5
+patch_margin_bottom = 6
+
+[node name="HovMargin" type="MarginContainer" parent="Balloon/VBoxContainer/Responses/CenterContainer/ResponsesMenu/Button Entry/CustomButton" unique_id=1517972318]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = -5
+theme_override_constants/margin_top = -5
+theme_override_constants/margin_right = -5
+theme_override_constants/margin_bottom = -3
+
+[node name="Hov" type="NinePatchRect" parent="Balloon/VBoxContainer/Responses/CenterContainer/ResponsesMenu/Button Entry/CustomButton/HovMargin" unique_id=1791110261]
+visible = false
+show_behind_parent = true
+layout_mode = 2
+texture = ExtResource("7_2aicj")
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 5
+patch_margin_bottom = 6
+
+[node name="MarginContainer" type="MarginContainer" parent="Balloon/VBoxContainer" unique_id=1302081376]
+layout_mode = 2
 mouse_filter = 2
 theme_override_constants/margin_left = 5
 theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 5
 
-[node name="PanelContainer" type="PanelContainer" parent="Balloon/MarginContainer" unique_id=2145270309]
+[node name="PanelContainer" type="PanelContainer" parent="Balloon/VBoxContainer/MarginContainer" unique_id=2145270309]
 clip_children = 2
 layout_mode = 2
 mouse_filter = 1
 
-[node name="MarginContainer" type="MarginContainer" parent="Balloon/MarginContainer/PanelContainer" unique_id=903640783]
+[node name="MarginContainer" type="MarginContainer" parent="Balloon/VBoxContainer/MarginContainer/PanelContainer" unique_id=903640783]
 layout_mode = 2
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Balloon/MarginContainer/PanelContainer/MarginContainer" unique_id=1685890612]
+[node name="HBoxContainer" type="HBoxContainer" parent="Balloon/VBoxContainer/MarginContainer/PanelContainer/MarginContainer" unique_id=1685890612]
 layout_mode = 2
+theme_override_constants/separation = 0
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Balloon/MarginContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=1890134056]
+[node name="VBoxContainer" type="VBoxContainer" parent="Balloon/VBoxContainer/MarginContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=1890134056]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_constants/separation = 2
 
-[node name="CharacterLabel" type="RichTextLabel" parent="Balloon/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1567782692]
+[node name="CharacterLabel" type="RichTextLabel" parent="Balloon/VBoxContainer/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1567782692]
 unique_name_in_owner = true
 modulate = Color(1, 1, 1, 0.501961)
 layout_mode = 2
@@ -100,110 +213,35 @@ text = "Character"
 fit_content = true
 scroll_active = false
 
-[node name="DialogueLabel" parent="Balloon/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1301798052 instance=ExtResource("2_a8ve6")]
+[node name="DialogueLabel" parent="Balloon/VBoxContainer/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1301798052 instance=ExtResource("2_a8ve6")]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 text = "Dialogue..."
 
-[node name="Control" type="Control" parent="Balloon/MarginContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=418507161]
-custom_minimum_size = Vector2(20, 10)
+[node name="Control" type="SubViewportContainer" parent="Balloon/VBoxContainer/MarginContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=1288958344]
+custom_minimum_size = Vector2(9, 5)
 layout_mode = 2
 size_flags_vertical = 8
-mouse_filter = 1
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -2.3582325)
 
-[node name="Progress" type="Polygon2D" parent="Balloon/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/Control" unique_id=2091292889]
-unique_name_in_owner = true
-polygon = PackedVector2Array(0, 0, 10, 10, 20, 0)
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Balloon/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/Control" unique_id=1602634471]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Balloon/VBoxContainer/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/Control" unique_id=1602634471]
 libraries/ = SubResource("AnimationLibrary_1337t")
 autoplay = &"progress"
 
-[node name="CenterContainer" type="CenterContainer" parent="Balloon" unique_id=1087901387]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
+[node name="SubViewport" type="SubViewport" parent="Balloon/VBoxContainer/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/Control" unique_id=2048232453]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(9, 5)
+render_target_update_mode = 4
 
-[node name="ResponsesMenu" type="VBoxContainer" parent="Balloon/CenterContainer" unique_id=1801308483 node_paths=PackedStringArray("response_template")]
+[node name="Progress" type="Polygon2D" parent="Balloon/VBoxContainer/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/Control/SubViewport" unique_id=2091292889]
 unique_name_in_owner = true
-layout_mode = 2
-size_flags_vertical = 8
-mouse_filter = 2
-theme_override_constants/separation = 2
-alignment = 1
-script = ExtResource("3_72ixx")
-response_template = NodePath("Button Entry")
-auto_focus_first_item = false
-
-[node name="Button Entry" type="MarginContainer" parent="Balloon/CenterContainer/ResponsesMenu" unique_id=32541921 node_paths=PackedStringArray("button")]
-layout_mode = 2
-script = ExtResource("5_2aicj")
-button = NodePath("CustomButton")
-metadata/_custom_type_script = "uid://crflt3qysl3qd"
-
-[node name="CustomButton" type="Button" parent="Balloon/CenterContainer/ResponsesMenu/Button Entry" unique_id=1446810977 node_paths=PackedStringArray("reg_texture", "hov_texture")]
-layout_mode = 2
-offset_transform_enabled = true
-mouse_filter = 1
-text = "Response example"
-script = ExtResource("5_hld67")
-reg_texture = NodePath("MarginContainer/Reg")
-hov_texture = NodePath("HovMargin/Hov")
-
-[node name="MarginContainer" type="MarginContainer" parent="Balloon/CenterContainer/ResponsesMenu/Button Entry/CustomButton" unique_id=1103971365]
-show_behind_parent = true
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = -5
-theme_override_constants/margin_top = -5
-theme_override_constants/margin_right = -5
-theme_override_constants/margin_bottom = -5
-
-[node name="Reg" type="NinePatchRect" parent="Balloon/CenterContainer/ResponsesMenu/Button Entry/CustomButton/MarginContainer" unique_id=1902304063]
-show_behind_parent = true
-layout_mode = 2
-mouse_filter = 1
-texture = ExtResource("5_poeot")
-patch_margin_left = 4
-patch_margin_top = 4
-patch_margin_right = 5
-patch_margin_bottom = 6
-
-[node name="HovMargin" type="MarginContainer" parent="Balloon/CenterContainer/ResponsesMenu/Button Entry/CustomButton" unique_id=1517972318]
-show_behind_parent = true
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = -5
-theme_override_constants/margin_top = -5
-theme_override_constants/margin_right = -5
-theme_override_constants/margin_bottom = -3
-
-[node name="Hov" type="NinePatchRect" parent="Balloon/CenterContainer/ResponsesMenu/Button Entry/CustomButton/HovMargin" unique_id=1791110261]
-visible = false
-show_behind_parent = true
-layout_mode = 2
-mouse_filter = 1
-texture = ExtResource("7_2aicj")
-patch_margin_left = 4
-patch_margin_top = 4
-patch_margin_right = 5
-patch_margin_bottom = 6
+polygon = PackedVector2Array(0, 0, 5, 5, 10, 0)
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1162558754]
 unique_name_in_owner = true
 
 [connection signal="gui_input" from="Balloon" to="." method="_on_balloon_gui_input"]
-[connection signal="response_selected" from="Balloon/CenterContainer/ResponsesMenu" to="." method="_on_responses_menu_response_selected"]
+[connection signal="response_selected" from="Balloon/VBoxContainer/Responses/CenterContainer/ResponsesMenu" to="." method="_on_responses_menu_response_selected"]

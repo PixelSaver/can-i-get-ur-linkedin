@@ -1,6 +1,7 @@
 [gd_resource type="Theme" format=3 uid="uid://djxds56cenfds"]
 
-[ext_resource type="FontFile" uid="uid://cnjrkfhks32pp" path="res://assets/ui/OSPixelSans.ttf" id="1_qew4h"]
+[ext_resource type="StyleBox" uid="uid://blauxxewq6qa0" path="res://assets/ui/panel_stylebox.tres" id="1_71rqx"]
+[ext_resource type="FontFile" uid="uid://2ywkpqwac8m0" path="res://assets/ui/fonts/nightshift-pixel-font-font/NightshiftPixel_Font/NightshiftPixel.ttf" id="2_71rqx"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_whoc2"]
 
@@ -13,8 +14,9 @@
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fdur0"]
 
 [resource]
-default_font = ExtResource("1_qew4h")
-default_font_size = 20
+default_font = ExtResource("2_71rqx")
+default_font_size = 10
+Button/font_sizes/font_size = 10
 Button/styles/disabled = SubResource("StyleBoxTexture_whoc2")
 Button/styles/focus = SubResource("StyleBoxEmpty_plx5h")
 Button/styles/hover = SubResource("StyleBoxEmpty_c7qcy")
@@ -24,3 +26,5 @@ MarginContainer/constants/margin_bottom = 5
 MarginContainer/constants/margin_left = 5
 MarginContainer/constants/margin_right = 5
 MarginContainer/constants/margin_top = 5
+Panel/styles/panel = ExtResource("1_71rqx")
+PanelContainer/styles/panel = ExtResource("1_71rqx")

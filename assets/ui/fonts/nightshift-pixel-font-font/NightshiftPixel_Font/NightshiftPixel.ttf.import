@@ -2,18 +2,18 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://cnjrkfhks32pp"
-path="res://.godot/imported/OSPixelSans.ttf-3a45ca820d45df2968a041ff76620fcd.fontdata"
+uid="uid://2ywkpqwac8m0"
+path="res://.godot/imported/NightshiftPixel.ttf-8e2319ae8252cb9d1b64348a8959dd04.fontdata"
 
 [deps]
 
-source_file="res://assets/ui/OSPixelSans.ttf"
-dest_files=["res://.godot/imported/OSPixelSans.ttf-3a45ca820d45df2968a041ff76620fcd.fontdata"]
+source_file="res://assets/ui/fonts/nightshift-pixel-font-font/NightshiftPixel_Font/NightshiftPixel.ttf"
+dest_files=["res://.godot/imported/NightshiftPixel.ttf-8e2319ae8252cb9d1b64348a8959dd04.fontdata"]
 
 [params]
 
 Rendering=null
-antialiasing=1
+antialiasing=0
 generate_mipmaps=false
 disable_embedded_bitmaps=true
 multichannel_signed_distance_field=false
@@ -23,14 +23,19 @@ allow_system_fallback=true
 force_autohinter=false
 modulate_color_glyphs=false
 hinting=3
-subpixel_positioning=4
+subpixel_positioning=0
 keep_rounding_remainders=true
 oversampling=0.0
 Fallbacks=null
 fallbacks=[]
 Compress=null
 compress=true
-preload=[]
+preload=[{
+"chars": [],
+"glyphs": [],
+"name": "New Configuration",
+"size": Vector2i(16, 0)
+}]
 language_support={}
 script_support={}
 opentype_features={}
