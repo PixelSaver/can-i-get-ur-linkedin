@@ -1,6 +1,6 @@
 [gd_resource type="Theme" format=3 uid="uid://djxds56cenfds"]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gkedh"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_whoc2"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_plx5h"]
 
@@ -12,7 +12,7 @@
 
 [resource]
 default_font_size = 40
-Button/styles/disabled = SubResource("StyleBoxEmpty_gkedh")
+Button/styles/disabled = SubResource("StyleBoxTexture_whoc2")
 Button/styles/focus = SubResource("StyleBoxEmpty_plx5h")
 Button/styles/hover = SubResource("StyleBoxEmpty_c7qcy")
 Button/styles/normal = SubResource("StyleBoxEmpty_rfxp3")
