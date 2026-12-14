@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://b5sipbi5vo1kn" path="res://scenes/dialog/dialogue_test.gd" id="1_mnjus"]
 [ext_resource type="Resource" uid="uid://bjf5ust6dds3m" path="res://assets/dialog/test.dialogue" id="2_whoc2"]
-[ext_resource type="Texture2D" uid="uid://dr50kubqg61nd" path="res://assets/ui/logo_atlas.tres" id="3_dnhml"]
 
 [node name="DialogueTest" type="Control" unique_id=389166964]
 layout_mode = 3
@@ -13,18 +12,3 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_mnjus")
 dialogue_resource = ExtResource("2_whoc2")
-
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1729700094]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 122
-theme_override_constants/margin_right = 37
-
-[node name="TextureRect" type="TextureRect" parent="MarginContainer" unique_id=117643081]
-layout_mode = 2
-texture = ExtResource("3_dnhml")
-expand_mode = 5
