@@ -148,6 +148,8 @@ func _apply_responses() -> void:
 				item.name = item.name + &"Disallowed"
 				item.disabled = true
 
+			add_child(item)
+
 			# If the item has a response property then use that
 			if "response" in item:
 				item.response = response
@@ -157,7 +159,6 @@ func _apply_responses() -> void:
 
 			item.set_meta("response", response)
 
-			add_child(item)
 
 		if auto_configure_focus:
 			configure_focus()
