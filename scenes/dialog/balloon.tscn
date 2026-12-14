@@ -4,7 +4,9 @@
 [ext_resource type="PackedScene" uid="uid://ckvgyvclnwggo" path="res://addons/dialogue_manager/nodes/dialogue_label/dialogue_label.tscn" id="2_a8ve6"]
 [ext_resource type="Theme" uid="uid://djxds56cenfds" path="res://assets/default_theme.tres" id="2_a6152"]
 [ext_resource type="Script" uid="uid://bb52rsfwhkxbn" path="res://addons/dialogue_manager/nodes/responses_menu/dialogue_responses_menu.gd" id="3_72ixx"]
+[ext_resource type="Script" uid="uid://b0xswe0nikwnw" path="res://scenes/dialog/custom_button.gd" id="5_hld67"]
 [ext_resource type="Texture2D" uid="uid://d3ippqxhsp287" path="res://assets/ui/button.tres" id="5_poeot"]
+[ext_resource type="Texture2D" uid="uid://cpi4a1uhlx5al" path="res://assets/ui/panel.tres" id="7_2aicj"]
 
 [sub_resource type="Animation" id="Animation_nlsx6"]
 length = 0.001
@@ -125,14 +127,17 @@ size_flags_vertical = 8
 theme_override_constants/separation = 2
 alignment = 1
 script = ExtResource("3_72ixx")
-response_template = NodePath("ResponseExample")
+response_template = NodePath("CustomButton")
 auto_focus_first_item = false
 
-[node name="ResponseExample" type="Button" parent="Balloon/CenterContainer/ResponsesMenu" unique_id=1446810977]
+[node name="CustomButton" type="Button" parent="Balloon/CenterContainer/ResponsesMenu" unique_id=1446810977 node_paths=PackedStringArray("reg_texture", "hov_texture")]
 layout_mode = 2
 text = "Response example"
+script = ExtResource("5_hld67")
+reg_texture = NodePath("MarginContainer/Reg")
+hov_texture = NodePath("MarginContainer/Hov")
 
-[node name="MarginContainer" type="MarginContainer" parent="Balloon/CenterContainer/ResponsesMenu/ResponseExample" unique_id=1103971365]
+[node name="MarginContainer" type="MarginContainer" parent="Balloon/CenterContainer/ResponsesMenu/CustomButton" unique_id=1103971365]
 show_behind_parent = true
 layout_mode = 1
 anchors_preset = 15
@@ -145,10 +150,19 @@ theme_override_constants/margin_top = -5
 theme_override_constants/margin_right = -5
 theme_override_constants/margin_bottom = -5
 
-[node name="TextureRect" type="NinePatchRect" parent="Balloon/CenterContainer/ResponsesMenu/ResponseExample/MarginContainer" unique_id=1902304063]
+[node name="Hov" type="NinePatchRect" parent="Balloon/CenterContainer/ResponsesMenu/CustomButton/MarginContainer" unique_id=1902304063]
 show_behind_parent = true
 layout_mode = 2
 texture = ExtResource("5_poeot")
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 5
+patch_margin_bottom = 6
+
+[node name="Reg" type="NinePatchRect" parent="Balloon/CenterContainer/ResponsesMenu/CustomButton/MarginContainer" unique_id=2010285305]
+show_behind_parent = true
+layout_mode = 2
+texture = ExtResource("7_2aicj")
 patch_margin_left = 4
 patch_margin_top = 4
 patch_margin_right = 5
