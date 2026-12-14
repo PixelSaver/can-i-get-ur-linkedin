@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bk1srw633oqx8"]
 
-[ext_resource type="Theme" uid="uid://djxds56cenfds" path="res://assets/default_theme.tres" id="1_xj5wx"]
+[ext_resource type="Theme" uid="uid://djxds56cenfds" path="res://assets/ui/default_theme.tres" id="1_xj5wx"]
 [ext_resource type="Script" uid="uid://crut4r5gwigu0" path="res://utilities/ui/menus/default_button.gd" id="2_7bue3"]
 
 [node name="DefaultButton" type="Button" unique_id=418678843]

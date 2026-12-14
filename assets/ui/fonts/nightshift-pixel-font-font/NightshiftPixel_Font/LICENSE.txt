@@ -1,0 +1,9 @@
+Nightshift Pixel font – License
+(c) 2026 Nightshift Pixel – https://nightshiftpixel.itch.io
+
+Free for personal and commercial use: games, apps, videos, streams, print, logos.
+You MAY embed the font file in your game or app.
+You MAY NOT sell or redistribute the font file on its own (font bundles, font sites, asset packs),
+or use it to train or fine-tune AI / machine-learning models.
+Credit is appreciated: "Nightshift Pixel font by Nightshift Pixel".
+Provided "as is", without warranty of any kind.
