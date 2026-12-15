@@ -1,0 +1,131 @@
+@tool
+extends StaticBody2D
+class_name InteractibleBody
+
+const OUTLINE_MATERIAL: ShaderMaterial = preload("res://shaders/2d_outline_material.tres")
+const OUTLINE_TINT := Color("ffffff96")
+
+@export var sprite: Sprite2D:
+	set(value):
+		sprite = value
+		if is_node_ready():
+			_sync_sprite_shader()
+
+@export_range(0.0, 32.0, 0.1) var editor_outline_width: float = 0.0:
+	set(value):
+		editor_outline_width = value
+		if Engine.is_editor_hint() and _shader_material:
+			_shader_material.set_shader_parameter("outline_width", value)
+
+var outline_width: float = 0.0:
+	set(value):
+		outline_width = value
+		if _shader_material and not Engine.is_editor_hint():
+			_shader_material.set_shader_parameter("outline_width", value)
+
+var _shader_material: ShaderMaterial
+var _bound_sprite: Sprite2D
+var _original_material: Material
+var _last_atlas_rect := Rect2()
+var _last_draw_size := Vector2.ZERO
+var _highlight_tween: Tween
+
+
+func _ready() -> void:
+	set_process(Engine.is_editor_hint())
+	_sync_sprite_shader()
+
+	if not Engine.is_editor_hint():
+		set_collision_layer_value(3, true)
+		set_collision_mask_value(3, true)
+
+
+func _process(_delta: float) -> void:
+	_sync_sprite_shader()
+
+
+func _exit_tree() -> void:
+	_unbind_sprite()
+	request_ready()
+
+
+func _unbind_sprite() -> void:
+	if is_instance_valid(_bound_sprite):
+		if Engine.is_editor_hint():
+			var saved_material := _bound_sprite.material
+			var material_rid := saved_material.get_rid() if saved_material else RID()
+			RenderingServer.canvas_item_set_material(_bound_sprite.get_canvas_item(), material_rid)
+		elif _bound_sprite.material == _shader_material:
+			_bound_sprite.material = _original_material
+
+	_bound_sprite = null
+	_original_material = null
+	_shader_material = null
+
+
+func _sync_sprite_shader() -> void:
+	if not is_instance_valid(sprite) or sprite.texture == null:
+		_unbind_sprite()
+		return
+
+	var needs_bind := _shader_material == null or _bound_sprite != sprite
+	if needs_bind:
+		_unbind_sprite()
+		_bound_sprite = sprite
+		_original_material = sprite.material
+		_shader_material = OUTLINE_MATERIAL.duplicate() as ShaderMaterial
+		_shader_material.set_shader_parameter("outline_tint", OUTLINE_TINT)
+		_shader_material.set_shader_parameter(
+			"outline_width", editor_outline_width if Engine.is_editor_hint() else outline_width
+		)
+
+	var source := Rect2(Vector2.ZERO, sprite.texture.get_size())
+	if sprite.region_enabled:
+		source = sprite.region_rect
+
+	var frame_size := source.size / Vector2(sprite.hframes, sprite.vframes)
+	source.position += Vector2(sprite.frame_coords) * frame_size
+	source.size = frame_size
+
+	var atlas_texture := sprite.texture as AtlasTexture
+	if atlas_texture:
+		source.position += atlas_texture.region.position
+
+	var draw_size := sprite.get_rect().size
+
+	if needs_bind or source != _last_atlas_rect or draw_size != _last_draw_size:
+		_last_atlas_rect = source
+		_last_draw_size = draw_size
+		_shader_material.set_shader_parameter("atlas_region_pos", source.position)
+		_shader_material.set_shader_parameter("atlas_region_size", source.size)
+		_shader_material.set_shader_parameter("draw_size", draw_size)
+
+	if Engine.is_editor_hint():
+		# Preview without replacing the material saved on the sprite.
+		RenderingServer.canvas_item_set_material(
+			sprite.get_canvas_item(), _shader_material.get_rid()
+		)
+	elif needs_bind:
+		sprite.material = _shader_material
+
+
+func set_highlight(do_highlight: bool = false) -> void:
+	if Engine.is_editor_hint():
+		return
+
+	if _highlight_tween and _highlight_tween.is_running():
+		_highlight_tween.kill()
+
+	_highlight_tween = create_tween().set_ease(Tween.EASE_OUT)
+	if do_highlight:
+		_highlight_tween.set_trans(Tween.TRANS_ELASTIC)
+		_highlight_tween.tween_property(self, "outline_width", 2.0, 0.6)
+	else:
+		_highlight_tween.set_trans(Tween.TRANS_QUINT)
+		_highlight_tween.tween_property(self, "outline_width", 0.0, 0.3)
+
+
+func interact() -> void:
+	outline_width = 0.0
+	set_highlight(true)
+	pass

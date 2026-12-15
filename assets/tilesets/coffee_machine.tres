@@ -1,0 +1,6 @@
+[gd_resource type="AtlasTexture" format=3 uid="uid://prxd01vcxvbs"]
+
+[ext_resource type="Texture2D" uid="uid://b02tc5ni1jmy0" path="res://assets/tilesets/Modern_Office_Revamped_v1.2/Modern_Office_16x16.png" id="1_x182t"]
+
+[resource]
+atlas = ExtResource("1_x182t")

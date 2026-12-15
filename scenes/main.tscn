@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ch81su7nh77vx"]
 
 [ext_resource type="Script" uid="uid://2mqmhqc1s26o" path="res://scenes/main.gd" id="2_0wfyh"]
-[ext_resource type="PackedScene" uid="uid://ctd3enx80wnfy" path="res://scenes/map.tscn" id="3_sugp2"]
+[ext_resource type="PackedScene" uid="uid://dwrtl7hoyj4lw" path="res://scenes/map/map.tscn" id="3_sugp2"]
 [ext_resource type="PackedScene" uid="uid://chu8jksnhd5i" path="res://scenes/player/player.tscn" id="4_jyhfs"]
 
 [node name="Main" type="Node2D" unique_id=1313804934]
