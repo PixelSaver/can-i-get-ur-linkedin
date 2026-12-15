@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dji24vxg5c5aj"]
+
+[ext_resource type="Texture2D" uid="uid://b02tc5ni1jmy0" path="res://assets/actually useful stuff/Modern_Office_Revamped_v1.2/Modern_Office_16x16.png" id="1_cc4hm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i1h6v"]
+size = Vector2(25, 14)
+
+[node name="CoffeeMachine" type="StaticBody2D" unique_id=1533507457]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=609463884]
+position = Vector2(8, 8)
+texture = ExtResource("1_cc4hm")
+region_enabled = true
+region_rect = Rect2(192, 608, 32, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=23698897]
+position = Vector2(8.5, 17)
+shape = SubResource("RectangleShape2D_i1h6v")

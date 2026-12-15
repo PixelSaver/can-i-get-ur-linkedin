@@ -5,11 +5,6 @@
 
 [sub_resource type="Resource" id="Resource_g0lqs"]
 script = ExtResource("1_htk0h")
-sociability = 0.375
-cheerfulness = 0.679
-kindness = 0.321
-curiosity = 0.617
-confidence = 0.405
 metadata/_custom_type_script = "uid://bqw7jywxoj06r"
 
 [resource]
