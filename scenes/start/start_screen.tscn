@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://cpnip1butlmjt" path="res://utilities/ui/scale_container.gd" id="2_5g2ft"]
 [ext_resource type="PackedScene" uid="uid://oaxife07j82g" path="res://scenes/custom_button.tscn" id="2_o7i0r"]
 
-[node name="StartScreen" type="Control" unique_id=213840777]
+[node name="StartScreen" type="Control" unique_id=213840777 node_paths=PackedStringArray("buttons")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -12,6 +12,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_o7i0r")
+buttons = [NodePath("ScaleContainer/MarginContainer/VBoxContainer/CenterContainer/AspectRatioContainer/VBoxContainer/Play"), NodePath("ScaleContainer/MarginContainer/VBoxContainer/CenterContainer/AspectRatioContainer/VBoxContainer/Settings"), NodePath("ScaleContainer/MarginContainer/VBoxContainer/CenterContainer/AspectRatioContainer/VBoxContainer/Credits"), NodePath("ScaleContainer/MarginContainer/VBoxContainer/CenterContainer/AspectRatioContainer/VBoxContainer/Quit")]
 metadata/_custom_type_script = "uid://e0s6oeo4pcwr"
 
 [node name="ScaleContainer" type="Container" parent="." unique_id=321257314]
