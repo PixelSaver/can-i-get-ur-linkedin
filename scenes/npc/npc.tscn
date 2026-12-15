@@ -11,7 +11,7 @@ bounce = 0.12
 [sub_resource type="CircleShape2D" id="CircleShape2D_pcwmf"]
 radius = 8.0
 
-[node name="NPC" type="RigidBody2D" unique_id=1487298190 node_paths=PackedStringArray("nav_agent")]
+[node name="NPC" type="RigidBody2D" unique_id=1487298190 node_paths=PackedStringArray("nav_agent", "sprite") groups=["navigation_obstacles"]]
 physics_material_override = SubResource("PhysicsMaterial_sugp2")
 gravity_scale = 0.0
 can_sleep = false
@@ -20,6 +20,7 @@ linear_damp = 1.0
 script = ExtResource("1_sspvn")
 movement_speed = 50.0
 nav_agent = NodePath("NavigationAgent2D")
+sprite = NodePath("Sprite2D")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1679891808]
 shape = SubResource("CircleShape2D_pcwmf")
@@ -30,5 +31,9 @@ texture = ExtResource("2_pcwmf")
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=314832486]
 
-[node name="MovementComponent" type="Node" parent="." unique_id=878842489]
+[node name="MovementComponent" type="Node" parent="." unique_id=878842489 node_paths=PackedStringArray("npc")]
 script = ExtResource("3_dpyoa")
+npc = NodePath("..")
+
+[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="." unique_id=1742286747]
+vertices = PackedVector2Array(0, -8, 4, -7, 7, -4, 8, 0, 7, 4, 4, 7, 0, 8, -4, 7, -7, 4, -8, 0, -7, -4, -4, -7)

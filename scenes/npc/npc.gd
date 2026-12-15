@@ -1,4 +1,5 @@
-extends RigidBody2D
+@tool
+extends InteractibleBody
 class_name NPC
 
 @export var movement_speed := 100.

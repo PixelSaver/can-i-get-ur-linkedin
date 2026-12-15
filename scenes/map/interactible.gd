@@ -1,5 +1,5 @@
 @tool
-extends StaticBody2D
+extends RigidBody2D
 class_name InteractibleBody
 
 const OUTLINE_MATERIAL: ShaderMaterial = preload("res://shaders/2d_outline_material.tres")
