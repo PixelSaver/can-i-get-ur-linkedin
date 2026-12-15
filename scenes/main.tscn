@@ -13,4 +13,4 @@ script = ExtResource("2_0wfyh")
 y_sort_enabled = true
 
 [node name="NPC" parent="NPCManager" unique_id=1487298190 instance=ExtResource("3_jyhfs")]
-position = Vector2(205, 134)
+position = Vector2(116, 17)
