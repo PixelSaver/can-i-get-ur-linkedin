@@ -1,0 +1,26 @@
+~ main
+% {{npc.first_name}}: some [[great|horrid|splendid|absolutely horrendous|pleasant|beautiful|mild|extreme]] weather we have today, innit?
+% {{npc.first_name}}: 
+% {{npc.first_name}}: i brought [[an orange|a banana|a kiwi|an almond|a cashew|a book]] the other day. it tasted... [[odd|like my dictionary|scrumptious|like chocolate|interesting...|like the mystery meat from my elementary school|]]?
+% {{npc.first_name}}: so many deadlines :(
+% {{npc.first_name}}: i forgot why i walked over here.
+% {{npc.first_name}}: wait, what day is it?
+% {{npc.first_name}}: looks like it may [[hail|rain|get foggy]] later today
+% {{npc.first_name}}: working hard or hardly working?
+% {{npc.first_name}}: traffic was [[great|a nightmare|mid]] today
+% {{npc.first_name}}: i've been trying to compare apples to oranges lately. i think i'm making some progress
+% {{npc.first_name}}: i have so much pending paperwork to do
+% {{npc.first_name}}: sometime's life feels so repetetive... like we're just programmed to move around an office all day
+% {{npc.first_name}}: hi, can i help you?
+% {{npc.first_name}}: *deep in thought*
+% {{npc.first_name}}: i closed [[0|1|2]] tickets today
+% {{npc.first_name}}: writing emails can be so tiring
+% {{npc.first_name}}: my lunch break was [[too short|the highlight of my week|mostly spent looking for my lunch]]
+% {{npc.first_name}}: discovered a new restaurant yesterday, it was [[like prison food|great|mediocre]] to say the least
+% {{npc.first_name}}: i really need a new stapler
+% {{npc.first_name}}: i found some [[ugly|interesting|cool|cute|odd|weird|cat]] paperweights on amazon last night. will be buying soon.
+% {{npc.first_name}}: my chairs been pretty squeaky lately. [[..| squeaky clean, that is :P]]
+% {{npc.first_name}}: discovered a new restaurant yesterday, it was [[like prison food|great|mediocre]] to say the least
+
+
+=> END

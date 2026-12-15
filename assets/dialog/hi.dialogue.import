@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://dkijpreenmjsl"
+path="res://.godot/imported/hi.dialogue-206cd16076d871501cba5a62727408c8.tres"
+
+[deps]
+
+source_file="res://assets/dialog/hi.dialogue"
+dest_files=["res://.godot/imported/hi.dialogue-206cd16076d871501cba5a62727408c8.tres"]
+
+[params]
+
+defaults=true
