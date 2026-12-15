@@ -54,8 +54,8 @@ func change_friendship(id: int, amount: int) -> void:
 	var old_value = relationships[id].friendship + amount
 	var new_value = clampi(
 		relationships[id].friendship + amount,
-		0,
-		100,
+		-50,
+		50,
 	)
 	relationships[id].friendship = new_value
 	if new_value != old_value:
