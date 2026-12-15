@@ -26,10 +26,10 @@ buses/gui_theme_bus=&"SFX"
 
 Global="*uid://cw2cid6mippjr"
 SignalBus="*uid://76heinnvc1fe"
-SceneDatabase="*uid://b7w6r5xa8o86w"
 Util="*uid://d1uhds1xvkul7"
 AudioManager="*uid://1vfu1fdeeuf1"
 DialogueManager="*res://addons/dialogue_manager/dialogue_manager.gd"
+RelationshipManager="*uid://ixxmf6w402tc"
 
 [dialogue_manager]
 

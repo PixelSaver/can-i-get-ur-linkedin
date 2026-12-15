@@ -12,8 +12,11 @@ func _ready() -> void:
 
 func start_anim() -> void: 
 	anim_player.play("SPLASH")
-	anim_player.animation_finished.connect(end_anim, ConnectFlags.CONNECT_ONE_SHOT)
+	anim_player.animation_finished.connect(func(_z):
+		end_anim()
+		, ConnectFlags.CONNECT_ONE_SHOT)
 
 func end_anim() -> void: 
+	Global.go_to_scene(Global.Scene.START)
 	queue_free()
 
