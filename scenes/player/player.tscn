@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://dr50kubqg61nd" path="res://assets/ui/logo_atlas.tres" id="1_8afob"]
 [ext_resource type="Script" uid="uid://c6feep324svmi" path="res://scenes/player/player.gd" id="1_dovo2"]
+[ext_resource type="Script" uid="uid://dqodwfjtpa8u" path="res://scenes/player/camera_2d.gd" id="3_gmlin"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dovo2"]
 radius = 5.0
@@ -26,9 +27,12 @@ position = Vector2(0, -6.4000006)
 scale = Vector2(0.04, 0.04)
 texture = ExtResource("1_8afob")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1397299720]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1397299720 node_paths=PackedStringArray("player")]
+top_level = true
 position = Vector2(0, -8.800001)
 zoom = Vector2(3, 3)
+script = ExtResource("3_gmlin")
+player = NodePath("..")
 
 [node name="InteractionRange" type="Area2D" parent="." unique_id=1362379620]
 show_behind_parent = true

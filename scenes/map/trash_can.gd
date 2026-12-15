@@ -29,6 +29,7 @@ func interact() -> void:
 			state = TrashState.OPEN_FULL
 		TrashState.OPEN_FULL:
 			state = TrashState.OPEN_EMPTY
+			SignalBus.trash_taken_out.emit()
 		TrashState.OPEN_EMPTY:
 			state = TrashState.CLOSED_EMPTY
 	update_trash()
