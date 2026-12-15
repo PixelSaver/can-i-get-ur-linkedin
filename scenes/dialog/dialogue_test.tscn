@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b5sipbi5vo1kn" path="res://scenes/dialog/dialogue_test.gd" id="1_mnjus"]
 [ext_resource type="Resource" uid="uid://r4wyd3hs4s73" path="res://assets/dialog/hello.dialogue" id="2_whoc2"]
+[ext_resource type="PackedScene" uid="uid://oaxife07j82g" path="res://scenes/custom_button.tscn" id="3_dnhml"]
 
 [node name="DialogueTest" type="Control" unique_id=389166964]
 layout_mode = 3
@@ -12,3 +13,11 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_mnjus")
 dialogue_resource = ExtResource("2_whoc2")
+
+[node name="CustomButton" parent="." unique_id=1040218303 instance=ExtResource("3_dnhml")]
+layout_mode = 0
+offset_left = 92.0
+offset_top = 75.0
+offset_right = 201.0
+offset_bottom = 93.0
+text = "Try exported dialogue"
