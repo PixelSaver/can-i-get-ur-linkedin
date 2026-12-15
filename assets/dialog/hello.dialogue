@@ -1,0 +1,24 @@
+~ start
+if RelationshipManager.has_flag(npc_id, "wants_space")
+	{{npc.first_name}}: Oh. It's you.
+	- I'm sorry I snapped at you.
+		You: That was rude. You didn't deserve it.
+		$> RelationshipManager.set_flag(npc_id, "wants_space", false)
+		$> RelationshipManager.change_friendship(npc_id, 2)
+		{{npc.first_name}}: Thanks for saying that. Let's start over another time.
+	- Give them space => END
+	=> END
+
+{{npc.first_name}}: [[Hi|Hello|Howdy]].
+- Say hi
+	if RelationshipManager.has_flag(npc_id, "introduced")
+		You: Hey, good to see you again,  {{npc.first_name}}.
+		if RelationshipManager.get_friendship(npc_id) >= 60
+			{{npc.first_name}}: There you are. I was looking for you.
+		else
+			{{npc.first_name}}: Hey! How's it going?
+	else
+		You: Hey, I don't think we've met.
+		$> RelationshipManager.set_flag(npc_id, "introduced", true)
+
+=> END

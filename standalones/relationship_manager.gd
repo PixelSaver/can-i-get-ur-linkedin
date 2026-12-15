@@ -68,3 +68,30 @@ func get_friendship(id: int) -> int:
 	else:
 		push_warning("No character found for id %s" % id)
 		return 0
+
+
+func set_flag(npc_id: int, flag_id: String, flag_value: bool) -> void:
+	if not relationships.has(npc_id):
+		push_error(
+			(
+				"Setting flag %s of value %s for NPC ID %s that doesn't exist (the id doesn't exist)"
+				% [flag_id, flag_value, npc_id]
+			)
+		)
+		return
+
+	var flags: Dictionary = relationships[npc_id]["flags"]
+	if flag_value:
+		flags.set(flag_id, true)
+	else:
+		flags.erase(flag_id)
+
+
+func has_flag(npc_id: int, flag: String) -> bool:
+	if not relationships.has(npc_id):
+		push_error(
+			"Checking flag %s NPC ID %s that doesn't exist (the id doesn't exist)" % [flag, npc_id]
+		)
+		return false
+	var flags: Dictionary = relationships[npc_id]["flags"]
+	return flags.get(flag, false)
