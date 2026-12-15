@@ -8,6 +8,10 @@ var focused: InteractibleBody
 var interactibles: Array[InteractibleBody] = []
 
 
+func _ready() -> void:
+	Global.player = self
+
+
 func _physics_process(delta: float) -> void:
 	var direction := Input.get_vector("a", "d", "w", "s")
 	if direction:

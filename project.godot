@@ -59,6 +59,10 @@ folder_colors={
 "res://utilities/": "teal"
 }
 
+[global_group]
+
+navigation_obstacles=""
+
 [gui]
 
 theme/custom="uid://djxds56cenfds"
