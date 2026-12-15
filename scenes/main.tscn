@@ -7,6 +7,3 @@
 script = ExtResource("2_0wfyh")
 
 [node name="Map" parent="." unique_id=1403469152 instance=ExtResource("3_sugp2")]
-
-[node name="Player" parent="." unique_id=1661794121 instance=ExtResource("4_jyhfs")]
-position = Vector2(201, 101)
