@@ -5,7 +5,7 @@
 [ext_resource type="Shader" uid="uid://cvx8tdceuf6gl" path="res://shaders/2d_outline.gdshader" id="2_gmv4y"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_i1h6v"]
-size = Vector2(25, 14)
+size = Vector2(24, 14)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_gmv4y"]
 shader = ExtResource("2_gmv4y")
@@ -84,25 +84,27 @@ _data = {
 }
 
 [node name="CoffeeMachine" type="StaticBody2D" unique_id=1533507457 node_paths=PackedStringArray("anim_player", "sprite")]
+y_sort_enabled = true
+position = Vector2(0, -5)
 script = ExtResource("1_gmv4y")
 anim_player = NodePath("CollisionShape2D/AnimationPlayer")
 sprite = NodePath("CollisionShape2D/Sprite2D")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=23698897]
-position = Vector2(8.5, 17)
+position = Vector2(9, 5)
 shape = SubResource("RectangleShape2D_i1h6v")
 
 [node name="Sprite2D" type="Sprite2D" parent="CollisionShape2D" unique_id=609463884]
 show_behind_parent = true
 material = SubResource("ShaderMaterial_gmv4y")
-position = Vector2(-0.5, -9)
+position = Vector2(-1, -7)
 texture = ExtResource("1_cc4hm")
 region_enabled = true
 region_rect = Rect2(224, 528, 32, 32)
 
 [node name="Animated" type="Node2D" parent="CollisionShape2D" unique_id=1813024097]
 show_behind_parent = true
-position = Vector2(-8.5, -1)
+position = Vector2(-9, 1)
 
 [node name="Sprite2D2" type="Sprite2D" parent="CollisionShape2D/Animated" unique_id=691445749]
 visible = false

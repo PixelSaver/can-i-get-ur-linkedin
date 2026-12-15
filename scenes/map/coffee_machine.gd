@@ -28,4 +28,5 @@ func interact() -> void:
 	if state == CoffeeState.NO_COFFEE:
 		anim_player.play("coffee")
 	elif state == CoffeeState.HAS_COFFEE:
+		SignalBus.coffee_taken.emit()
 		anim_player.play("RESET")
