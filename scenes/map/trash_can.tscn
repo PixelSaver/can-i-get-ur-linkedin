@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://be6j5a3jwf88k"]
+
+[ext_resource type="Script" uid="uid://bry5y5ljq4w4l" path="res://scenes/map/trash_can.gd" id="1_60bug"]
+[ext_resource type="Shader" uid="uid://cvx8tdceuf6gl" path="res://shaders/2d_outline.gdshader" id="2_op521"]
+[ext_resource type="Texture2D" uid="uid://b02tc5ni1jmy0" path="res://assets/tilesets/Modern_Office_Revamped_v1.2/Modern_Office_16x16.png" id="3_s5n4k"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i1h6v"]
+size = Vector2(12, 14)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gmv4y"]
+shader = ExtResource("2_op521")
+shader_parameter/outline_width = 4.0
+shader_parameter/outline_tint = Color(1, 1, 1, 0.5882353)
+shader_parameter/atlas_region_pos = Vector2(0, 0)
+shader_parameter/atlas_region_size = Vector2(32, 32)
+shader_parameter/draw_size = Vector2(32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8t4cp"]
+atlas = ExtResource("3_s5n4k")
+region = Rect2(192, 208, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dctqo"]
+atlas = ExtResource("3_s5n4k")
+region = Rect2(192, 224, 16, 16)
+
+[node name="TrashCan" type="StaticBody2D" unique_id=956154127 node_paths=PackedStringArray("trash_open_empty", "trash_open_full", "sprite")]
+script = ExtResource("1_60bug")
+trash_open_empty = NodePath("CollisionShape2D/Animated/OpenEmpty")
+trash_open_full = NodePath("CollisionShape2D/Animated/OpenFull")
+sprite = NodePath("CollisionShape2D/Sprite2D")
+metadata/_custom_type_script = "uid://b4ssan1s231bg"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=23698897]
+position = Vector2(0, -9)
+shape = SubResource("RectangleShape2D_i1h6v")
+
+[node name="Sprite2D" type="Sprite2D" parent="CollisionShape2D" unique_id=609463884]
+show_behind_parent = true
+material = SubResource("ShaderMaterial_gmv4y")
+position = Vector2(0, 1)
+texture = ExtResource("3_s5n4k")
+region_enabled = true
+region_rect = Rect2(176, 208, 16, 32)
+
+[node name="Animated" type="Node2D" parent="CollisionShape2D" unique_id=1813024097]
+show_behind_parent = true
+position = Vector2(0, -7)
+
+[node name="OpenEmpty" type="Sprite2D" parent="CollisionShape2D/Animated" unique_id=691445749]
+visible = false
+texture = SubResource("AtlasTexture_8t4cp")
+
+[node name="OpenFull" type="Sprite2D" parent="CollisionShape2D/Animated" unique_id=28960379]
+visible = false
+texture = SubResource("AtlasTexture_dctqo")
