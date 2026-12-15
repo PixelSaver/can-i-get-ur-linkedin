@@ -1,11 +1,13 @@
 ~ start
-Nathan: [[Hi|Hello|Howdy]], this is some dialogue. kluherglkhsrgseorigen lorem ipsum dolore sdrgesrgesr
-Nathan: Here are some choices.
-- First one
-	Nathan: You picked the first one.
-- Second one
-	Nathan: You picked the second one.
+{{npc.first_name}}: [[Hi|Hello|Howdy]]. We have {{RelationshipManager.get_friendship(npc_id)}} amount of friendship.
+{{npc.first_name}}: Here are some choices.
+- Give me 5 friendship
+	$> RelationshipManager.change_friendship(npc_id, 5)
+	{{npc.first_name}}: You picked the positive one. We are now at {{RelationshipManager.get_friendship(npc_id)}} friendship.
+- Give me -5 friendship
+	$> RelationshipManager.change_friendship(npc_id, -5)
+	{{npc.first_name}}: You picked the negative one. We are now at {{RelationshipManager.get_friendship(npc_id)}} friendship.
 - Start again => start
 - End the conversation => END
-Nathan: For more information see the online documentation.
+{{npc.first_name}}: For more information see the online documentation.
 => END

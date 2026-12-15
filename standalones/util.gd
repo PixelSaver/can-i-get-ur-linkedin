@@ -1,5 +1,6 @@
 extends Node
 
+
 ## Exponential decay function intended to replace
 ## the lerp function.
 ## Usage:
@@ -11,4 +12,4 @@ extends Node
 ## [/codeblock]
 ## Source: Freya Holmer
 func exp_decay(a, b, decay, dt) -> float:
-	return b + (a-b) * exp(-decay * dt)
+	return b + (a - b) * exp(-decay * dt)

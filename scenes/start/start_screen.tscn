@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ntda7takqfc0"]
 
-[ext_resource type="Script" uid="uid://b535gngcds1g6" path="res://scenes/start_screen.gd" id="1_o7i0r"]
+[ext_resource type="Script" uid="uid://b535gngcds1g6" path="res://scenes/start/start_screen.gd" id="1_o7i0r"]
 [ext_resource type="PackedScene" uid="uid://oaxife07j82g" path="res://scenes/custom_button.tscn" id="2_o7i0r"]
 
 [node name="StartScreen" type="Control" unique_id=213840777]

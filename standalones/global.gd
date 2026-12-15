@@ -1,8 +1,72 @@
 extends Node
 
-enum States {
+var main: Main
+
+#region Scene Managing
+enum Scene {
+	SPLASH,
 	START,
 }
-var state : States = States.START
+const DEFAULT_SCENE = Scene.START
+var current_scene: Scene = Scene.START
 
-var main: Main
+var scenes: Dictionary[Scene, PackedScene] = {
+	Scene.SPLASH: preload("res://scenes/splash/splash_screen.tscn"),
+	Scene.START: preload("res://scenes/start/start_screen.tscn")
+}
+
+
+func get_scene(scene: Scene) -> PackedScene:
+	if scenes.has(scene):
+		return scenes.get(scene)
+	else:
+		print(
+			(
+				"Failed to get scene #(%s) <%s>, returning scene#(%s) <%s>"
+				% [scene, Scene.keys()[scene], DEFAULT_SCENE, Scene.keys()[DEFAULT_SCENE]]
+			)
+		)
+		current_scene = DEFAULT_SCENE
+		return scenes.get(DEFAULT_SCENE)
+
+
+var current_scene_node: Node = null
+
+
+func go_to_scene(scene_id: Scene) -> void:
+	current_scene = scene_id
+	for child in get_tree().root.get_children():
+		if child == current_scene_node and child is PixelMenu:
+			child.end_anim()
+		else:
+			child.queue_free()
+
+	var new_scene = get_scene(scene_id).instantiate()
+	current_scene_node = new_scene
+	get_tree().root.add_child(new_scene)
+	if new_scene is PixelMenu:
+		new_scene.start_anim()
+
+
+#endregion
+
+
+func start_npc_dialogue(npc_id: int, dialogue_resource: DialogueResource) -> void:
+	var npc := RelationshipManager.get_character(npc_id)
+	if npc == null:
+		push_warning("No character registered for ID %s" % npc_id)
+		return
+	(
+		DialogueManager
+		. show_dialogue_balloon(
+			dialogue_resource,
+			"start",
+			[
+				{
+					"npc_id": npc_id,
+					"npc": npc,
+					"relations": RelationshipManager,
+				}
+			]
+		)
+	)
