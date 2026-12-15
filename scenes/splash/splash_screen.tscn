@@ -2,13 +2,14 @@
 
 [ext_resource type="Texture2D" uid="uid://dr50kubqg61nd" path="res://assets/ui/logo_atlas.tres" id="1_jg6k4"]
 [ext_resource type="Script" uid="uid://f4r781xj5vba" path="res://scenes/splash/splash_screen.gd" id="1_pxl2w"]
+[ext_resource type="Script" uid="uid://cpnip1butlmjt" path="res://utilities/ui/scale_container.gd" id="3_oj7jr"]
 
 [sub_resource type="Animation" id="Animation_jg6k4"]
 length = 0.001
 tracks/0/type = "bezier"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("MarginContainer/HBoxContainer/VBoxContainer/Godot:visible_ratio")
+tracks/0/path = NodePath("MarginContainer/HBoxContainer/ScaleContainer/VBoxContainer/Godot:visible_ratio")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -19,7 +20,7 @@ tracks/0/keys = {
 tracks/1/type = "bezier"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("MarginContainer/HBoxContainer/VBoxContainer/GameEngine:visible_ratio")
+tracks/1/path = NodePath("MarginContainer/HBoxContainer/ScaleContainer/VBoxContainer/GameEngine:visible_ratio")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -46,7 +47,7 @@ length = 1.8
 tracks/0/type = "bezier"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("MarginContainer/HBoxContainer/VBoxContainer/Godot:visible_ratio")
+tracks/0/path = NodePath("MarginContainer/HBoxContainer/ScaleContainer/VBoxContainer/Godot:visible_ratio")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -57,7 +58,7 @@ tracks/0/keys = {
 tracks/1/type = "bezier"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("MarginContainer/HBoxContainer/VBoxContainer/GameEngine:visible_ratio")
+tracks/1/path = NodePath("MarginContainer/HBoxContainer/ScaleContainer/VBoxContainer/GameEngine:visible_ratio")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -114,20 +115,26 @@ offset_transform_enabled = true
 texture = ExtResource("1_jg6k4")
 expand_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=698482646]
+[node name="ScaleContainer" type="Container" parent="MarginContainer/HBoxContainer" unique_id=432746787]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/separation = -5
+script = ExtResource("3_oj7jr")
+content_scale = 4.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/ScaleContainer" unique_id=698482646]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = -10
 alignment = 1
 
-[node name="Godot" type="RichTextLabel" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1493676518]
+[node name="Godot" type="RichTextLabel" parent="MarginContainer/HBoxContainer/ScaleContainer/VBoxContainer" unique_id=1493676518]
 layout_mode = 2
 bbcode_enabled = true
-text = "[font_size=50]GODOT"
+text = "[font_size=40]GODOT"
 fit_content = true
 scroll_active = false
 
-[node name="GameEngine" type="RichTextLabel" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=326717517]
+[node name="GameEngine" type="RichTextLabel" parent="MarginContainer/HBoxContainer/ScaleContainer/VBoxContainer" unique_id=326717517]
 layout_mode = 2
 bbcode_enabled = true
 text = "[font_size=20]Game Engine"
