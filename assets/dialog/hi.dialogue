@@ -1,6 +1,15 @@
 ~ start
-{{npc.first_name}}: [[hi|hello|howdy|hey!]][[!|.]]
-- small talk => chatter
+% 
+	{{npc.first_name}}:  [[hi|hello|howdy|hey!]][[!|.]]
+	=> talk
+%
+	=> talk
+	
+~ talk
+% =><wordbank/general
+
+
+
 - invite them to meet the group => group
 - suggest a weird photo => photo
 - ask them to leave their shift early => shift
@@ -13,13 +22,13 @@
 
 ~ group
 you: want to meet my people?
-if relationshipmanager.get_friENDship(npc_id) <= -35:
+if relationshipmanager.get_friendship(npc_id) <= -35:
 	{{npc.first_name}}: so you can make me the punchline again? [[no|absolutely not|forget about it]].
 	- back off
 	- apologize
 		you: i made you the joke last time. that was mean. i'm sorry.
 		{{npc.first_name}}: thanks for saying it. i'm still not coming.
-		$> relationshipmanager.change_friENDship(npc_id, 1 + roll_dice(2))
+		$> relationshipmanager.change_friendship(npc_id, 1 + roll_dice(2))
 else:
 	if npc.personality.extraversion >= 0.6:
 		{{npc.first_name}}: i'd love that. introduce me!
@@ -32,7 +41,7 @@ else:
 		else:
 			you: i'll grab one, just one.
 			{{npc.first_name}}: cool, cool. see you then.
-		$> relationshipmanager.change_friENDship(npc_id, 1 + roll_dice(2))
+		$> relationshipmanager.change_friendship(npc_id, 1 + roll_dice(2))
 	- leave it
 		you: no rush. [[i'll catch you later|i'll see you later|bye now|bye bye]].
 => END
@@ -48,7 +57,7 @@ else:
 		you: you got it. up close and personal!
 	else:
 		you: fair. can you check if i'm in frame?
-	$> relationshipmanager.change_friENDship(npc_id, 4 + roll_dice(3))
+	$> relationshipmanager.change_friendship(npc_id, 4 + roll_dice(3))
 => END
 
 ~ shift
@@ -64,11 +73,11 @@ else:
 	else:
 		you: if we can't make it, at least you got your work done.
 		{{npc.first_name}}: deal. thanks, by the way.
-	$> relationshipmanager.change_friENDship(npc_id, 5 + roll_dice(3))
+	$> relationshipmanager.change_friendship(npc_id, 5 + roll_dice(3))
 - tell them to just leave
 	you: oh come on, the fries are waiting!
 	{{npc.first_name}}: i'm getting paid for this job. go without me.
-	$> relationshipmanager.change_friENDship(npc_id, -3 - roll_dice(2))
+	$> relationshipmanager.change_friendship(npc_id, -3 - roll_dice(2))
 => END
 
 if relationshipmanager.has_flag(npc_id, "wants_space")
@@ -76,7 +85,7 @@ if relationshipmanager.has_flag(npc_id, "wants_space")
 	- i'm sorry i snapped at you.
 		you: that was rude. you didn't deserve it.
 		$> relationshipmanager.set_flag(npc_id, "wants_space", false)
-		$> relationshipmanager.change_friENDship(npc_id, 2)
+		$> relationshipmanager.change_friendship(npc_id, 2)
 		{{npc.first_name}}: thanks for saying that. let's start over another time.
 	- give them space => END
 	=> END
@@ -85,7 +94,7 @@ if relationshipmanager.has_flag(npc_id, "wants_space")
 - say hi
 	if relationshipmanager.has_flag(npc_id, "introduced")
 		you: hey, good to see you again,  {{npc.first_name}}.
-		if relationshipmanager.get_friENDship(npc_id) >= 60
+		if relationshipmanager.get_friendship(npc_id) >= 60
 			{{npc.first_name}}: there you are. i was looking for you.
 		else
 			{{npc.first_name}}: hey! how's it going?
