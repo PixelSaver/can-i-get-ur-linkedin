@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cbefvdx0ufe8a"]
 
 [ext_resource type="Script" uid="uid://b4ssan1s231bg" path="res://scenes/map/interactible.gd" id="1_flvk1"]
+[ext_resource type="Script" uid="uid://bkuor7uml8g7g" path="res://scenes/npc/npc_station.gd" id="3_vyvaj"]
 [ext_resource type="Texture2D" uid="uid://b02tc5ni1jmy0" path="res://assets/tilesets/Modern_Office_Revamped_v1.2/Modern_Office_16x16.png" id="3_wuikd"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_i1h6v"]
@@ -26,3 +27,10 @@ texture = ExtResource("3_wuikd")
 region_enabled = true
 region_rect = Rect2(128, 320, 32, 32)
 region_filter_clip_enabled = true
+
+[node name="NPCStation" type="Marker2D" parent="." unique_id=1003495430 node_paths=PackedStringArray("interactible_body") groups=["navigation_obstacles"]]
+position = Vector2(8, 16)
+script = ExtResource("3_vyvaj")
+interactible_body = NodePath("..")
+station_type = 1
+metadata/_custom_type_script = "uid://bkuor7uml8g7g"

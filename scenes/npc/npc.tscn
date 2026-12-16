@@ -46,6 +46,6 @@ vertices = PackedVector2Array(0, -8, 4, -7, 7, -4, 8, 0, 7, 4, 4, 7, 0, 8, -4, 7
 script = ExtResource("4_r4bp4")
 movement_component = NodePath("../MovementComponent")
 
-[node name="NPCBrain" type="Node" parent="." unique_id=277799277]
+[node name="NPCBrain" type="Node" parent="." unique_id=277799277 groups=["navigation_obstacles"]]
 script = ExtResource("5_woxlu")
 metadata/_custom_type_script = "uid://5mdwf3kehc8o"

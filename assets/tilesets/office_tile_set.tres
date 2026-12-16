@@ -1,7 +1,7 @@
 [gd_resource type="TileSet" format=3 uid="uid://dy7sw2hw34gli"]
 
-[ext_resource type="Texture2D" uid="uid://cfikbjjx2bfgt" path="res://assets/tilesets/Modern_Office_Revamped_v1.2/Modern_Office_16x16.png" id="1_lubsu"]
-[ext_resource type="Texture2D" uid="uid://dsf181dd66rm3" path="res://assets/tilesets/Modern_Office_Revamped_v1.2/1_Room_Builder_Office/Room_Builder_Office_16x16.png" id="2_3mffu"]
+[ext_resource type="Texture2D" uid="uid://b02tc5ni1jmy0" path="res://assets/tilesets/Modern_Office_Revamped_v1.2/Modern_Office_16x16.png" id="1_lubsu"]
+[ext_resource type="Texture2D" uid="uid://cd2de0yxorj0x" path="res://assets/tilesets/Modern_Office_Revamped_v1.2/1_Room_Builder_Office/Room_Builder_Office_16x16.png" id="2_3mffu"]
 [ext_resource type="Texture2D" uid="uid://bjbd731dyb3ka" path="res://assets/tilesets/Modern tiles_Free/Interiors_free/16x16/Interiors_free_16x16.png" id="3_hj0ap"]
 [ext_resource type="PackedScene" uid="uid://dji24vxg5c5aj" path="res://scenes/map/coffee_machine.tscn" id="3_ol4xn"]
 [ext_resource type="PackedScene" uid="uid://cbefvdx0ufe8a" path="res://scenes/map/printer.tscn" id="4_jfq0g"]

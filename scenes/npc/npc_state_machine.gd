@@ -10,6 +10,7 @@ enum State {
 var state: State = State.IDLE
 var memory: NPCMemory
 var _active_task: Task
+signal task_ended(task: Task, success: bool)
 
 
 func _ready() -> void:
@@ -29,16 +30,17 @@ func begin_move(destination: Vector2) -> bool:
 	return true
 
 
-func _on_movement_ended(success: bool) -> void:
+func _on_movement_ended(arrived: bool) -> void:
 	if state != State.MOVING:
 		return
 	var task := _active_task
-	if not success or task == null or not task.perform.is_valid():
+	if not arrived or task == null or not task.perform.is_valid():
 		_clear_task()
 		return
 
 	state = State.PERFORMING
-	task.perform.call()
+	var success: bool = await task.perform.call()
+	_complete_task(_active_task, success)
 
 
 #region Tasks
@@ -64,9 +66,13 @@ func start_task(task: Task) -> bool:
 	return true
 
 
-func finish_task() -> void:
-	if state == State.PERFORMING:
-		state = State.IDLE
+func _complete_task(task: Task, success: bool) -> void:
+	if task != null or task != _active_task:
+		return
+
+	_active_task = null
+	state = State.IDLE
+	task_ended.emit(task, success)
 
 
 func _clear_task() -> void:
