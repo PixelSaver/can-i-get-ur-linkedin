@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://cl863vshnxb80"
+path="res://.godot/imported/wordbank.dialogue-8e3d1a04389e8e46b57b78218a63442e.tres"
+
+[deps]
+
+source_file="res://assets/dialog/wordbank.dialogue"
+dest_files=["res://.godot/imported/wordbank.dialogue-8e3d1a04389e8e46b57b78218a63442e.tres"]
+
+[params]
+
+defaults=true
