@@ -11,11 +11,12 @@ const OUTLINE_TINT := Color("ffffff96")
 		if is_node_ready():
 			_sync_sprite_shader()
 
-@export_range(0.0, 32.0, 0.1) var editor_outline_width: float = 0.0:
+@export_range(0.0, 32.0, 0.1) var animation_outline_width: float = 2.0:
 	set(value):
-		editor_outline_width = value
+		animation_outline_width = value
 		if Engine.is_editor_hint() and _shader_material:
 			_shader_material.set_shader_parameter("outline_width", value)
+@export var station: NPCStation
 
 var outline_width: float = 0.0:
 	set(value):
@@ -32,6 +33,8 @@ var _highlight_tween: Tween
 
 
 func _ready() -> void:
+	# if station:
+	# 	StationManager.register_station(station)
 	set_process(Engine.is_editor_hint())
 	_sync_sprite_shader()
 
@@ -76,7 +79,7 @@ func _sync_sprite_shader() -> void:
 		_shader_material = OUTLINE_MATERIAL.duplicate() as ShaderMaterial
 		_shader_material.set_shader_parameter("outline_tint", OUTLINE_TINT)
 		_shader_material.set_shader_parameter(
-			"outline_width", editor_outline_width if Engine.is_editor_hint() else outline_width
+			"outline_width", animation_outline_width if Engine.is_editor_hint() else outline_width
 		)
 
 	var source := Rect2(Vector2.ZERO, sprite.texture.get_size())
@@ -119,7 +122,7 @@ func set_highlight(do_highlight: bool = false) -> void:
 	_highlight_tween = create_tween().set_ease(Tween.EASE_OUT)
 	if do_highlight:
 		_highlight_tween.set_trans(Tween.TRANS_ELASTIC)
-		_highlight_tween.tween_property(self, "outline_width", 2.0, 0.6)
+		_highlight_tween.tween_property(self, "outline_width", animation_outline_width, 0.6)
 	else:
 		_highlight_tween.set_trans(Tween.TRANS_QUINT)
 		_highlight_tween.tween_property(self, "outline_width", 0.0, 0.3)

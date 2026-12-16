@@ -51,6 +51,8 @@ func go_to_scene(scene_id: Scene) -> void:
 
 #endregion
 
+const SMALL_TALK_DIALOG: DialogueResource = preload("res://assets/dialog/interactions.dialogue")
+
 
 func start_npc_dialogue(npc_id: int, dialogue_resource: DialogueResource) -> void:
 	var npc := RelationshipManager.get_character(npc_id)
@@ -61,7 +63,7 @@ func start_npc_dialogue(npc_id: int, dialogue_resource: DialogueResource) -> voi
 		DialogueManager
 		. show_dialogue_balloon(
 			dialogue_resource,
-			"start",
+			"",
 			[
 				{
 					"npc_id": npc_id,

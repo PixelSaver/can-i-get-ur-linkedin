@@ -30,6 +30,7 @@ Util="*uid://d1uhds1xvkul7"
 AudioManager="*uid://1vfu1fdeeuf1"
 DialogueManager="*res://addons/dialogue_manager/dialogue_manager.gd"
 RelationshipManager="*uid://ixxmf6w402tc"
+StationManager="*uid://brldj4154mh7f"
 
 [dialogue_manager]
 
