@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://ddvqxtyosm6f6"]
+
+[ext_resource type="PackedScene" uid="uid://b0cr88rqkk2m1" path="res://scenes/map/chairs/chair.tscn" id="1_q0k2c"]
+
+[node name="BlackChairBack" unique_id=632828880 instance=ExtResource("1_q0k2c")]
