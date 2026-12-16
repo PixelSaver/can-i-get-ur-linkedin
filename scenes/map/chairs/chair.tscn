@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://b0cr88rqkk2m1"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_lubsu"]
+radius = 4.0
+height = 12.0
+
+[node name="Chair" type="RigidBody2D" unique_id=632828880]
+gravity_scale = 0.0
+lock_rotation = true
+linear_damp = 10.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=582286848]
+position = Vector2(0, -10)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=989432286]
+position = Vector2(0, 0.5)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_lubsu")

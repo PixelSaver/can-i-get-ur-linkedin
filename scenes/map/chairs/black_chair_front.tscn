@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cr3mj1l6e1lrw"]
+
+[ext_resource type="PackedScene" uid="uid://b0cr88rqkk2m1" path="res://scenes/map/chairs/chair.tscn" id="1_65dfr"]
+[ext_resource type="Texture2D" uid="uid://8xcjq37xuhxm" path="res://assets/tilesets/Modern_Office_Revamped_v1.2/2_Modern_Office_Black_Shadow/Modern_Office_Black_Shadow.png" id="2_twx0l"]
+
+[node name="BlackChairFront" unique_id=632828880 instance=ExtResource("1_65dfr")]
+
+[node name="Sprite2D" parent="." index="0" unique_id=582286848]
+texture = ExtResource("2_twx0l")
+region_enabled = true
+region_rect = Rect2(32, 128, 16, 32)

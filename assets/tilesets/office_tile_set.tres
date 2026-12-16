@@ -1,7 +1,7 @@
 [gd_resource type="TileSet" format=3 uid="uid://dy7sw2hw34gli"]
 
-[ext_resource type="Texture2D" uid="uid://b02tc5ni1jmy0" path="res://assets/tilesets/Modern_Office_Revamped_v1.2/Modern_Office_16x16.png" id="1_lubsu"]
-[ext_resource type="Texture2D" uid="uid://cd2de0yxorj0x" path="res://assets/tilesets/Modern_Office_Revamped_v1.2/1_Room_Builder_Office/Room_Builder_Office_16x16.png" id="2_3mffu"]
+[ext_resource type="Texture2D" uid="uid://cfikbjjx2bfgt" path="res://assets/tilesets/Modern_Office_Revamped_v1.2/Modern_Office_16x16.png" id="1_lubsu"]
+[ext_resource type="Texture2D" uid="uid://dsf181dd66rm3" path="res://assets/tilesets/Modern_Office_Revamped_v1.2/1_Room_Builder_Office/Room_Builder_Office_16x16.png" id="2_3mffu"]
 [ext_resource type="Texture2D" uid="uid://bjbd731dyb3ka" path="res://assets/tilesets/Modern tiles_Free/Interiors_free/16x16/Interiors_free_16x16.png" id="3_hj0ap"]
 [ext_resource type="PackedScene" uid="uid://dji24vxg5c5aj" path="res://scenes/map/coffee_machine.tscn" id="3_ol4xn"]
 [ext_resource type="PackedScene" uid="uid://cbefvdx0ufe8a" path="res://scenes/map/printer.tscn" id="4_jfq0g"]
@@ -485,7 +485,6 @@ texture = ExtResource("1_lubsu")
 5:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -8, -8, -8, -8, 1, 8, 1)
 0:26/0 = 0
 0:26/0/y_sort_origin = 8
-0:26/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -3, 5, -3, 5, 8, 8, 8)
 0:27/0 = 0
 0:27/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -8, 5, -8, 5, 8, 8, 8)
 0:28/0 = 0
@@ -504,7 +503,6 @@ texture = ExtResource("1_lubsu")
 2:28/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -8, -8, -8, -8, -3, 8, -3)
 3:26/0 = 0
 3:26/0/y_sort_origin = 8
-3:26/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -3, 5, -3, 5, 8, 8, 8)
 1:30/size_in_atlas = Vector2i(1, 2)
 1:30/0 = 0
 1:30/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -4, -6, -4, -6, 13, 8, 13)
@@ -640,7 +638,6 @@ texture = ExtResource("1_lubsu")
 10:25/0 = 0
 6:26/0 = 0
 6:26/0/y_sort_origin = 8
-6:26/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -3, 5, -3, 5, 8, 8, 8)
 4:27/0 = 0
 4:27/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -8, -8, -8, -8, 8, 8, 8)
 5:27/0 = 0
