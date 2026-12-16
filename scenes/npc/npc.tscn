@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://c5dag7kd1dttv"]
+
+[ext_resource type="Script" uid="uid://dlvg8ybr82ogb" path="res://scenes/npc/npc.gd" id="1_sspvn"]
+[ext_resource type="Texture2D" uid="uid://dr50kubqg61nd" path="res://assets/ui/logo_atlas.tres" id="2_pcwmf"]
+[ext_resource type="Script" uid="uid://c0lws5q2ponxy" path="res://scenes/npc/npc_movement_component.gd" id="3_r4bp4"]
+[ext_resource type="Script" uid="uid://b8qi2eg4nkpwb" path="res://scenes/npc/npc_state_machine.gd" id="4_r4bp4"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_sugp2"]
+friction = 0.0
+bounce = 0.12
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pcwmf"]
+radius = 8.0
+
+[node name="NPC" type="RigidBody2D" unique_id=1487298190 node_paths=PackedStringArray("nav_agent", "state_machine", "sprite") groups=["navigation_obstacles"]]
+physics_material_override = SubResource("PhysicsMaterial_sugp2")
+gravity_scale = 0.0
+can_sleep = false
+lock_rotation = true
+linear_damp = 1.0
+script = ExtResource("1_sspvn")
+character_id = 0
+nav_agent = NodePath("NavigationAgent2D")
+state_machine = NodePath("NPCStateMachine")
+sprite = NodePath("Sprite2D")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1679891808]
+shape = SubResource("CircleShape2D_pcwmf")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=590813165]
+scale = Vector2(-0.028, -0.028)
+texture = ExtResource("2_pcwmf")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=314832486]
+
+[node name="MovementComponent" type="Node" parent="." unique_id=878842489 node_paths=PackedStringArray("npc")]
+script = ExtResource("3_r4bp4")
+npc = NodePath("..")
+
+[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="." unique_id=1742286747]
+vertices = PackedVector2Array(0, -8, 4, -7, 7, -4, 8, 0, 7, 4, 4, 7, 0, 8, -4, 7, -7, 4, -8, 0, -7, -4, -4, -7)
+
+[node name="NPCStateMachine" type="Node" parent="." unique_id=152605347 node_paths=PackedStringArray("movement_component")]
+script = ExtResource("4_r4bp4")
+movement_component = NodePath("../MovementComponent")

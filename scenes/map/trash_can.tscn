@@ -23,7 +23,9 @@ region = Rect2(192, 208, 16, 16)
 atlas = ExtResource("3_s5n4k")
 region = Rect2(192, 224, 16, 16)
 
-[node name="TrashCan" type="StaticBody2D" unique_id=956154127 node_paths=PackedStringArray("trash_open_empty", "trash_open_full", "sprite")]
+[node name="TrashCan" type="RigidBody2D" unique_id=1309667199 node_paths=PackedStringArray("trash_open_empty", "trash_open_full", "sprite")]
+can_sleep = false
+freeze = true
 script = ExtResource("1_60bug")
 trash_open_empty = NodePath("CollisionShape2D/Animated/OpenEmpty")
 trash_open_full = NodePath("CollisionShape2D/Animated/OpenFull")

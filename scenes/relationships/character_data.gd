@@ -5,6 +5,7 @@ extends Resource
 @export var first_name: String
 @export var last_name: String
 @export var personality: Personality
+@export var starting_memory: NPCMemory
 
 
 func randomize() -> void:

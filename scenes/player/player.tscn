@@ -11,7 +11,7 @@ height = 18.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_gmv4y"]
 radius = 13.0
 
-[node name="Player" type="CharacterBody2D" unique_id=1661794121 node_paths=PackedStringArray("interaction_range")]
+[node name="Player" type="CharacterBody2D" unique_id=1661794121 node_paths=PackedStringArray("interaction_range") groups=["navigation_obstacles"]]
 collision_layer = 3
 collision_mask = 3
 script = ExtResource("1_dovo2")
@@ -43,3 +43,6 @@ collision_mask = 4
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionRange" unique_id=1045640447]
 shape = SubResource("CircleShape2D_gmv4y")
 debug_color = Color(0.7365045, 0.38356295, 0.7027154, 0.41960785)
+
+[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="." unique_id=7145194]
+vertices = PackedVector2Array(1, -6, 7, -6, 9, -2, 7, 3, 0, 3, -7, 3, -9, -2, -7, -6)
