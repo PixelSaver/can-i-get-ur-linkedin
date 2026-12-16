@@ -37,18 +37,12 @@ func register_character(c: CharacterData) -> void:
 		return
 
 	print("Character: (%s, %s) registered! (id=%s}" % [c.first_name, c.last_name, c.id])
-	var memory := _make_memory(c)
+
+	var memory := NPCMemory.new()
+	if c.starting_memory != null:
+		memory = c.starting_memory.duplicate() as NPCMemory
+	memory.character = c
 	memory_by_id[c.id] = memory
-
-
-func _make_memory(character: CharacterData) -> NPCMemory:
-	var out: NPCMemory = (
-		character.starting_memory.duplicate()
-		if character.starting_memory != null
-		else NPCMemory.new()
-	)
-	out.character = character
-	return out
 
 
 func get_memory(npc_id: int) -> NPCMemory:

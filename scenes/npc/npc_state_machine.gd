@@ -9,6 +9,7 @@ enum State {
 @export var movement_component: NPCMovementComponent
 var state: State = State.IDLE
 var memory: NPCMemory
+var _active_task: Task
 
 
 func _ready() -> void:
@@ -28,12 +29,46 @@ func begin_move(destination: Vector2) -> bool:
 	return true
 
 
+func _on_movement_ended(success: bool) -> void:
+	if state != State.MOVING:
+		return
+	var task := _active_task
+	if not success or task == null or not task.perform.is_valid():
+		_clear_task()
+		return
+
+	state = State.PERFORMING
+	task.perform.call()
+
+
+#region Tasks
+class Task:
+	var destination: Marker2D
+	var perform: Callable
+
+	func _init(target: Marker2D, action: Callable) -> void:
+		destination = target
+		perform = action
+
+
+func start_task(task: Task) -> bool:
+	if state != State.IDLE or not is_instance_valid(task.destination):
+		return false
+	if not task.perform.is_valid():
+		return false
+
+	_active_task = task
+	if not begin_move(task.destination.global_position):
+		_active_task = null
+		return false
+	return true
+
+
 func finish_task() -> void:
 	if state == State.PERFORMING:
 		state = State.IDLE
 
 
-func _on_movement_ended(success: bool) -> void:
-	if state != State.MOVING:
-		return
-	state = State.PERFORMING if success else State.IDLE
+func _clear_task() -> void:
+	_active_task = null
+	state = State.IDLE
