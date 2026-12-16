@@ -2,24 +2,38 @@ extends Node
 class_name NPCStateMachine
 
 enum State {
-	WANDER,
-	GET_AWAY,
-	PRINTER,
-	COFFEE,
-	TRASH,
-	WORK_COMPUTER,
-	WORK_MEETING,
-	FOLLOW_PLAYER,
-	MEET_NPC,
+	IDLE,
+	MOVING,
+	PERFORMING,
 }
 @export var movement_component: NPCMovementComponent
+var state: State = State.IDLE
+var memory: NPCMemory
 
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass  # Replace with function body.
+	movement_component.movement_ended.connect(_on_movement_ended)
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func initialize_state_machine(mem: NPCMemory) -> void:
+	memory = mem
+
+
+func begin_move(destination: Vector2) -> bool:
+	if memory == null or state != State.IDLE:
+		return false
+
+	state = State.MOVING
+	movement_component.move_to_position(destination)
+	return true
+
+
+func finish_task() -> void:
+	if state == State.PERFORMING:
+		state = State.IDLE
+
+
+func _on_movement_ended(success: bool) -> void:
+	if state != State.MOVING:
+		return
+	state = State.PERFORMING if success else State.IDLE

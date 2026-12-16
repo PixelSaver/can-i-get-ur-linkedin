@@ -8,7 +8,8 @@ class_name NPCMovementComponent
 @export var can_nudge := true
 @export var can_backoff := true
 @export var can_avoid_walls := false
-signal nav_finished
+@export var move_timeout := 15.0
+signal movement_ended(success: bool)
 
 var _progress_origin: Vector2
 var _stuck_time := 0.0
@@ -20,29 +21,34 @@ var _moving := false
 var _watched_waypoint := Vector2.INF
 var _best_distance := INF
 var _no_progress_time := 0.0
+var _move_elapsed := 0.0
 
 
 func _ready() -> void:
 	_progress_origin = npc.global_position
-	# nav_finished.connect(
-	# 	func():
-	# 		if Global.player != null:
-	# 			move_to_position(Global.player.global_position)
-	# )
-
-
-func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("2") and OS.is_debug_build():
-		move_to_position(Global.player.global_position)
 
 
 func move_to_position(target: Vector2) -> void:
 	_moving = true
+	_move_elapsed = 0.0
+	_reset_progress_tracking()
+	npc.nav_agent.target_position = target
+
+
+func _reset_progress_tracking() -> void:
 	_watched_waypoint = Vector2.INF
+	_best_distance = INF
+	_no_progress_time = 0.0
 	_progress_origin = npc.global_position
 	_stuck_time = 0.0
 	_nudge_time = 0.0
-	npc.nav_agent.target_position = target
+
+
+func _end_move(success: bool) -> void:
+	_moving = false
+	npc.linear_velocity = Vector2.ZERO
+	npc.angular_velocity = 0.0
+	movement_ended.emit(success)
 
 
 func _physics_process(delta: float) -> void:
@@ -50,9 +56,12 @@ func _physics_process(delta: float) -> void:
 		return
 
 	if npc.nav_agent.is_navigation_finished():
-		_moving = false
-		nav_finished.emit()
+		_end_move(npc.nav_agent.is_target_reached())
 		return
+
+	_move_elapsed += delta
+	if _move_elapsed >= move_timeout:
+		_end_move(false)
 
 	var next_position = npc.nav_agent.get_next_path_position()
 	var distance := npc.global_position.distance_to(next_position)
@@ -70,9 +79,7 @@ func _physics_process(delta: float) -> void:
 			if _warp_ahead():
 				return
 			if can_stop:
-				_moving = false
-				npc.linear_velocity = Vector2.ZERO
-				npc.angular_velocity = 0.0
+				_end_move(false)
 				return
 
 	var direction := npc.global_position.direction_to(next_position)

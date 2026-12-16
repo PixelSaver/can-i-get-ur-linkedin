@@ -20,3 +20,7 @@ var character: CharacterData
 		friendship = clampi(val, -50, 50)
 
 @export var has_met_player := false
+
+
+func get_id() -> int:
+	return character.id if character != null else -1
