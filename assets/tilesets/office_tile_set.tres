@@ -1,6 +1,6 @@
 [gd_resource type="TileSet" format=3 uid="uid://dy7sw2hw34gli"]
 
-[ext_resource type="Texture2D" uid="uid://cfikbjjx2bfgt" path="res://assets/tilesets/Modern_Office_Revamped_v1.2/Modern_Office_16x16.png" id="1_lubsu"]
+[ext_resource type="Texture2D" uid="uid://8xcjq37xuhxm" path="res://assets/tilesets/Modern_Office_Revamped_v1.2/2_Modern_Office_Black_Shadow/Modern_Office_Black_Shadow.png" id="1_pf4se"]
 [ext_resource type="Texture2D" uid="uid://dsf181dd66rm3" path="res://assets/tilesets/Modern_Office_Revamped_v1.2/1_Room_Builder_Office/Room_Builder_Office_16x16.png" id="2_3mffu"]
 [ext_resource type="Texture2D" uid="uid://bjbd731dyb3ka" path="res://assets/tilesets/Modern tiles_Free/Interiors_free/16x16/Interiors_free_16x16.png" id="3_hj0ap"]
 [ext_resource type="PackedScene" uid="uid://dji24vxg5c5aj" path="res://scenes/map/coffee_machine.tscn" id="3_ol4xn"]
@@ -9,7 +9,7 @@
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sgo7w"]
 resource_name = "Furniture"
-texture = ExtResource("1_lubsu")
+texture = ExtResource("1_pf4se")
 0:10/size_in_atlas = Vector2i(1, 2)
 0:10/0 = 0
 0:10/0/texture_origin = Vector2i(0, 8)
@@ -1311,7 +1311,7 @@ scenes/3/scene = ExtResource("5_pf4se")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ol4xn"]
 resource_name = "Ungrouped Furtniture"
-texture = ExtResource("1_lubsu")
+texture = ExtResource("1_pf4se")
 0:8/0 = 0
 0:8/0/y_sort_origin = 16
 1:8/0 = 0
