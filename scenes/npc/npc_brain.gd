@@ -13,5 +13,9 @@ func choose_next_task() -> NPCStateMachine.Task:
 	# 	return do_work_task()
 	return null
 
-# func do_work_task() -> NPCStateMachine.Task:
-# 	return NPCStateMachine.Task.new()
+
+func do_work_task() -> NPCStateMachine.Task:
+	var station = StationManager.get_station(NPCStation.Type.CUBICLE)
+	if station == null:
+		return null
+	return NPCStateMachine.Task.new(station.global_position, station.interactible_body.interact)

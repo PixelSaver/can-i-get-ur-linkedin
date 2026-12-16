@@ -11,3 +11,16 @@ enum Type {
 
 @export var interactible_body: InteractibleBody
 @export var station_type: Type = Type.CUBICLE
+var occupied := false
+
+
+func _ready() -> void:
+	if interactible_body == null:
+		interactible_body = get_parent() as InteractibleBody
+	if interactible_body == null:
+		return
+	StationManager.register_station(self)
+
+
+func is_occupied() -> bool:
+	return occupied

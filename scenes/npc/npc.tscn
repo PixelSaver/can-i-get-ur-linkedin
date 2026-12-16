@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://dr50kubqg61nd" path="res://assets/ui/logo_atlas.tres" id="2_pcwmf"]
 [ext_resource type="Script" uid="uid://c0lws5q2ponxy" path="res://scenes/npc/npc_movement_component.gd" id="3_r4bp4"]
 [ext_resource type="Script" uid="uid://b8qi2eg4nkpwb" path="res://scenes/npc/npc_state_machine.gd" id="4_r4bp4"]
+[ext_resource type="Script" uid="uid://5mdwf3kehc8o" path="res://scenes/npc/npc_brain.gd" id="5_woxlu"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_sugp2"]
 friction = 0.0
@@ -44,3 +45,7 @@ vertices = PackedVector2Array(0, -8, 4, -7, 7, -4, 8, 0, 7, 4, 4, 7, 0, 8, -4, 7
 [node name="NPCStateMachine" type="Node" parent="." unique_id=152605347 node_paths=PackedStringArray("movement_component")]
 script = ExtResource("4_r4bp4")
 movement_component = NodePath("../MovementComponent")
+
+[node name="NPCBrain" type="Node" parent="." unique_id=277799277]
+script = ExtResource("5_woxlu")
+metadata/_custom_type_script = "uid://5mdwf3kehc8o"
