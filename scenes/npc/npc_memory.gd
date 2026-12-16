@@ -1,4 +1,5 @@
 extends Resource
+## Store for character data and flags
 class_name NPCMemory
 
 # enum State {

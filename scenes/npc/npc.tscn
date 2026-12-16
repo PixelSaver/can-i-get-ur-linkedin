@@ -19,16 +19,17 @@ can_sleep = false
 lock_rotation = true
 linear_damp = 1.0
 script = ExtResource("1_sspvn")
-character_id = 0
+npc_id = 0
 nav_agent = NodePath("NavigationAgent2D")
 state_machine = NodePath("NPCStateMachine")
 sprite = NodePath("Sprite2D")
+animation_outline_width = 32.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1679891808]
 shape = SubResource("CircleShape2D_pcwmf")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=590813165]
-scale = Vector2(-0.028, -0.028)
+scale = Vector2(-0.03, -0.03)
 texture = ExtResource("2_pcwmf")
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=314832486]

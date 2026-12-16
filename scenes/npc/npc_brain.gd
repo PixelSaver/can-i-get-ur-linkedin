@@ -3,6 +3,7 @@ extends Node
 class_name NPCBrain
 
 
+## Choosing a next task to do
 func choose_next_task() -> NPCStateMachine.Task:
 	# if has_urgent_work():
 	# 	return do_work_task()
@@ -11,3 +12,6 @@ func choose_next_task() -> NPCStateMachine.Task:
 	# if has_work():
 	# 	return do_work_task()
 	return null
+
+# func do_work_task() -> NPCStateMachine.Task:
+# 	return NPCStateMachine.Task.new()

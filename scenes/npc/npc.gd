@@ -2,7 +2,7 @@
 extends InteractibleBody
 class_name NPC
 
-@export var character_id := -1
+@export var npc_id := -1
 @export var nav_agent: NavigationAgent2D
 @export var state_machine: NPCStateMachine
 var memory: NPCMemory
@@ -10,9 +10,9 @@ var memory: NPCMemory
 
 func _ready() -> void:
 	super()
-	if Engine.is_editor_hint() or character_id < 0 or memory != null:
+	if Engine.is_editor_hint() or npc_id < 0 or memory != null:
 		return
-	initialize_npc(RelationshipManager.get_memory(character_id))
+	initialize_npc(RelationshipManager.get_memory(npc_id))
 
 
 func initialize_npc(mem: NPCMemory) -> void:
@@ -24,3 +24,8 @@ func initialize_npc(mem: NPCMemory) -> void:
 		return
 	memory = mem
 	state_machine.initialize_state_machine(mem)
+
+
+func interact() -> void:
+	super()
+	Global.start_npc_dialogue(npc_id, Global.SMALL_TALK_DIALOG)
