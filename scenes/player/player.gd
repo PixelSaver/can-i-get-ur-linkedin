@@ -1,7 +1,7 @@
 extends CharacterBody2D
 class_name Player
 
-const SPEED = 6000.0
+const SPEED = 4000.0
 
 @export var interaction_range: Area2D
 var focused: InteractibleBody
