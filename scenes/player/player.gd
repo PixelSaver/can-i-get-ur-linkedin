@@ -1,7 +1,7 @@
-extends CharacterBody2D
+extends RigidBody2D
 class_name Player
 
-const SPEED = 6000.0
+const SPEED = 500.0
 
 @export var interaction_range: Area2D
 var focused: InteractibleBody
@@ -22,11 +22,9 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	var direction := Input.get_vector("a", "d", "w", "s")
 	if direction:
-		velocity = direction * SPEED * delta
-	else:
-		velocity = velocity.move_toward(Vector2.ZERO, SPEED * delta)
+		self.apply_central_force(direction * SPEED)
 
-	move_and_slide()
+	# move_and_slide()
 	update_interaction_focus()
 	update_animation(direction)
 
@@ -69,8 +67,8 @@ func update_interaction_focus() -> void:
 	if is_instance_valid(focused):
 		focused.set_highlight(true)
 		print("Focused on %s" % focused.name)
-		
-		
+
+
 #update animation (such an illustrious comment ive left for u ik)
 func update_animation(dir: Vector2) -> void:
 	var is_moving := dir != Vector2.ZERO
