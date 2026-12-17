@@ -65,6 +65,7 @@ folder_colors={
 [global_group]
 
 navigation_obstacles=""
+hover_e=""
 
 [gui]
 

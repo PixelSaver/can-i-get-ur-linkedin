@@ -7,13 +7,14 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_i1h6v"]
 size = Vector2(25, 16)
 
-[node name="Printer" type="RigidBody2D" unique_id=1567795114 node_paths=PackedStringArray("sprite")]
+[node name="Printer" type="RigidBody2D" unique_id=1567795114 node_paths=PackedStringArray("sprite", "e_marker")]
 collision_layer = 0
 collision_mask = 0
 can_sleep = false
 freeze = true
 script = ExtResource("1_flvk1")
 sprite = NodePath("CollisionShape2D/Sprite2D")
+e_marker = NodePath("EPosition")
 metadata/_custom_type_script = "uid://b4ssan1s231bg"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=23698897]
@@ -38,3 +39,6 @@ metadata/_custom_type_script = "uid://bkuor7uml8g7g"
 [node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="." unique_id=804382319]
 vertices = PackedVector2Array(-4, -8, 21, -8, 21, 8, -4, 8)
 affect_navigation_mesh = true
+
+[node name="EPosition" type="Marker2D" parent="." unique_id=1751347523]
+position = Vector2(8, -21)

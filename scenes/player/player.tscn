@@ -374,4 +374,5 @@ shape = SubResource("CircleShape2D_gmv4y")
 debug_color = Color(0.7365045, 0.38356295, 0.7027154, 0.41960785)
 
 [node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="." unique_id=7145194]
-vertices = PackedVector2Array(1, -6, 7, -6, 9, -2, 7, 3, 0, 3, -7, 3, -9, -2, -7, -6)
+position = Vector2(0, -2)
+radius = 5.0
