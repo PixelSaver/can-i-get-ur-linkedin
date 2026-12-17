@@ -1,5 +1,5 @@
 import "uid://cl863vshnxb80" as wordbank
-import "uid://xo8n7u3quc3f" as interaction
+import "uid://xo8n7u3quc3f" as convos
 ~ start
 % 
 	{{npc.first_name}}:  [[hi|hello|howdy|hey!]][[!|.]]
@@ -10,16 +10,17 @@ import "uid://xo8n7u3quc3f" as interaction
 ~ talk
 % 
 	=>< wordbank/general
+	$> RelationshipManager.change_friendship(npc_id, 2)
 % 
 	=>< wordbank/personality
 #%
-#	=>< interaction/general
+#	=>< convos/general
 #% 
 #	=>< wordbank/general
-#	=> interaction/general
+#	=> convos/general
 #% 
 #	=>< wordbank/general
-#	=> interaction/general
+#	=> convos/general
 => END
 ##
 ##
