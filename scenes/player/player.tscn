@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://chu8jksnhd5i"]
 
-[ext_resource type="Texture2D" uid="uid://dr50kubqg61nd" path="res://assets/ui/logo_atlas.tres" id="1_8afob"]
 [ext_resource type="Script" uid="uid://c6feep324svmi" path="res://scenes/player/player.gd" id="1_dovo2"]
+[ext_resource type="Texture2D" uid="uid://c4w2ati3e1mas" path="res://assets/characters/master-npc-char/walk-and-idle.png" id="2_gmlin"]
 [ext_resource type="Script" uid="uid://dqodwfjtpa8u" path="res://scenes/player/camera_2d.gd" id="3_gmlin"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dovo2"]
@@ -22,10 +22,11 @@ position = Vector2(0, -1.8000011)
 rotation = -1.5707964
 shape = SubResource("CapsuleShape2D_dovo2")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=836788074]
-position = Vector2(0, -6.4000006)
-scale = Vector2(0.04, 0.04)
-texture = ExtResource("1_8afob")
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1307685014]
+position = Vector2(0, -5)
+texture = ExtResource("2_gmlin")
+region_enabled = true
+region_rect = Rect2(18, 32, 12, 16)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1397299720 node_paths=PackedStringArray("player")]
 top_level = true

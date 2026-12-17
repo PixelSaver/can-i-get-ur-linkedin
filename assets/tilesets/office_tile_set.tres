@@ -6,6 +6,12 @@
 [ext_resource type="PackedScene" uid="uid://dji24vxg5c5aj" path="res://scenes/map/coffee_machine.tscn" id="3_ol4xn"]
 [ext_resource type="PackedScene" uid="uid://cbefvdx0ufe8a" path="res://scenes/map/printer.tscn" id="4_jfq0g"]
 [ext_resource type="PackedScene" uid="uid://be6j5a3jwf88k" path="res://scenes/map/trash_can.tscn" id="5_pf4se"]
+[ext_resource type="PackedScene" uid="uid://ddvqxtyosm6f6" path="res://scenes/map/chairs/black_chair_back.tscn" id="7_mwmi3"]
+[ext_resource type="PackedScene" uid="uid://0wkbgspt6jxk" path="res://scenes/map/chairs/black_chair_back_meshed.tscn" id="8_7g5nt"]
+[ext_resource type="PackedScene" uid="uid://cr3mj1l6e1lrw" path="res://scenes/map/chairs/black_chair_front.tscn" id="9_8tv2q"]
+[ext_resource type="PackedScene" uid="uid://bljig667buolj" path="res://scenes/map/chairs/black_chair_front_meshed.tscn" id="10_1xsxk"]
+[ext_resource type="PackedScene" uid="uid://cm7lbq6wecfjh" path="res://scenes/map/chairs/black_chair_left.tscn" id="11_p20to"]
+[ext_resource type="PackedScene" uid="uid://c0pq6kva2jc0w" path="res://scenes/map/chairs/black_chair_right.tscn" id="12_cd0gu"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sgo7w"]
 resource_name = "Furniture"
@@ -2861,6 +2867,15 @@ texture = ExtResource("3_hj0ap")
 14:88/0 = 0
 15:88/0 = 0
 
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_wr24e"]
+resource_name = "Chairs"
+scenes/1/scene = ExtResource("7_mwmi3")
+scenes/2/scene = ExtResource("8_7g5nt")
+scenes/3/scene = ExtResource("9_8tv2q")
+scenes/4/scene = ExtResource("10_1xsxk")
+scenes/5/scene = ExtResource("11_p20to")
+scenes/6/scene = ExtResource("12_cd0gu")
+
 [resource]
 physics_layer_0/collision_layer = 1
 terrain_set_0/mode = 0
@@ -2874,3 +2889,4 @@ sources/1 = SubResource("TileSetAtlasSource_gldc4")
 sources/3 = SubResource("TileSetAtlasSource_ol4xn")
 sources/4 = SubResource("TileSetAtlasSource_2mqha")
 sources/2 = SubResource("TileSetScenesCollectionSource_2mqha")
+sources/5 = SubResource("TileSetScenesCollectionSource_wr24e")

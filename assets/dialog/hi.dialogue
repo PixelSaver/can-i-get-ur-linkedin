@@ -1,17 +1,17 @@
-#import "uid://cl863vshnxb80" as wordbank
-#import "uid://xo8n7u3quc3f" as interaction
-#~ start
-#% 
-#	{{npc.first_name}}:  [[hi|hello|howdy|hey!]][[!|.]]
-#	=> talk
-#%
-#	=> talk
-#	
-#~ talk
-#% 
-#	=>< wordbank/general
-#% 
-#	=>< wordbank/personality
+import "uid://cl863vshnxb80" as wordbank
+import "uid://xo8n7u3quc3f" as interaction
+~ start
+% 
+	{{npc.first_name}}:  [[hi|hello|howdy|hey!]][[!|.]]
+	=> talk
+%
+	=> talk
+	
+~ talk
+% 
+	=>< wordbank/general
+% 
+	=>< wordbank/personality
 #%
 #	=>< interaction/general
 #% 
@@ -20,6 +20,7 @@
 #% 
 #	=>< wordbank/general
 #	=> interaction/general
+=> END
 ##
 ##
 ##

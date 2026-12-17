@@ -9,3 +9,6 @@
 texture = ExtResource("2_3um7y")
 region_enabled = true
 region_rect = Rect2(64, 128, 16, 32)
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=989432286]
+position = Vector2(0, -3)
