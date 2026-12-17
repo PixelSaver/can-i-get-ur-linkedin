@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://0wkbgspt6jxk"]
 
 [ext_resource type="PackedScene" uid="uid://b0cr88rqkk2m1" path="res://scenes/map/chairs/chair.tscn" id="1_kre1q"]
-[ext_resource type="Texture2D" uid="uid://8xcjq37xuhxm" path="res://assets/tilesets/Modern_Office_Revamped_v1.2/2_Modern_Office_Black_Shadow/Modern_Office_Black_Shadow.png" id="2_laugk"]
+[ext_resource type="Texture2D" uid="uid://dn2wphfqaprva" path="res://assets/tilesets/Modern_Office_Revamped_v1.2/2_Modern_Office_Black_Shadow/Modern_Office_Black_Shadow.png" id="2_laugk"]
 
 [node name="BlackChairBackMeshed" unique_id=632828880 instance=ExtResource("1_kre1q")]
 

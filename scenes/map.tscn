@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://ctd3enx80wnfy"]
 
-[ext_resource type="TileSet" uid="uid://dy7sw2hw34gli" path="res://assets/actually useful stuff/office_tile_set.tres" id="2_paxxb"]
+[ext_resource type="TileSet" uid="uid://dy7sw2hw34gli" path="res://assets/tilesets/office_tile_set.tres" id="2_paxxb"]
 
 [node name="Map" type="Node2D" unique_id=1403469152]
 y_sort_enabled = true
