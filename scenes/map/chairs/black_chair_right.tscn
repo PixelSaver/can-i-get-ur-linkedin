@@ -4,6 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://dn2wphfqaprva" path="res://assets/tilesets/Modern_Office_Revamped_v1.2/2_Modern_Office_Black_Shadow/Modern_Office_Black_Shadow.png" id="2_3um7y"]
 
 [node name="BlackChairRight" unique_id=632828880 instance=ExtResource("1_jg6ay")]
+collision_layer = 13
+collision_mask = 13
 
 [node name="Sprite2D" parent="." index="0" unique_id=582286848]
 texture = ExtResource("2_3um7y")

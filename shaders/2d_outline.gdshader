@@ -9,6 +9,7 @@ uniform vec4 outline_tint : source_color = vec4(1.0, 1.0, 1.0, 1.0);
 uniform vec2 atlas_region_pos = vec2(0.0);
 uniform vec2 atlas_region_size = vec2(1.0);
 uniform vec2 draw_size = vec2(1.0);
+uniform vec2 uv_orientation = vec2(1.0);
 
 varying vec2 expanded_local_uv;
 varying vec4 item_modulate;
@@ -27,7 +28,8 @@ void vertex() {
 	// Atlas sprites supply region UVs rather than quad-local UVs.
 	expanded_local_uv = (UV - region_uv_pos) / region_uv_size;
 	item_modulate = COLOR;
-	VERTEX += (expanded_local_uv * 2.0 - 1.0) * outline_width;
+	// Flipped UVs still need to expand the quad outward.
+		VERTEX += (expanded_local_uv * 2.0 - 1.0) * uv_orientation * outline_width;
 }
 
 void fragment() {

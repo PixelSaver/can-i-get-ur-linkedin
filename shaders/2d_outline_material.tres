@@ -4,8 +4,8 @@
 
 [resource]
 shader = ExtResource("1_pvuyc")
-shader_parameter/outline_width = 4.0
+shader_parameter/outline_width = 0.0
 shader_parameter/outline_tint = Color(1, 1, 1, 0.5882353)
-shader_parameter/atlas_region_pos = Vector2(192, 608)
-shader_parameter/atlas_region_size = Vector2(32, 32)
-shader_parameter/draw_size = Vector2(32, 32)
+shader_parameter/atlas_region_pos = Vector2(0, 0)
+shader_parameter/atlas_region_size = Vector2(1, 1)
+shader_parameter/draw_size = Vector2(16, 16)
