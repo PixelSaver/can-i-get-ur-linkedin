@@ -9,6 +9,8 @@ class_name NPCMovementComponent
 @export var can_backoff := true
 @export var can_avoid_walls := false
 @export var move_timeout := 15.0
+## Distance at which npc will slow down before arriving
+@export var arrival_slowdown_distance := 50.
 signal movement_ended(success: bool)
 
 var _progress_origin: Vector2
@@ -46,7 +48,7 @@ func _reset_progress_tracking() -> void:
 
 func _end_move(success: bool) -> void:
 	_moving = false
-	npc.linear_velocity = Vector2.ZERO
+	# npc.linear_velocity = Vector2.ZERO
 	npc.angular_velocity = 0.0
 	movement_ended.emit(success)
 
@@ -62,6 +64,7 @@ func _physics_process(delta: float) -> void:
 	_move_elapsed += delta
 	if _move_elapsed >= move_timeout:
 		_end_move(false)
+		return
 
 	var next_position = npc.nav_agent.get_next_path_position()
 	var distance := npc.global_position.distance_to(next_position)
@@ -115,7 +118,15 @@ func _physics_process(delta: float) -> void:
 					direction = (along_wall.normalized() + normal * 0.1).normalized()
 				elif can_backoff:
 					direction = normal
-	var desired_velocity := direction * movement_speed
+
+	var speed := movement_speed
+	var path := npc.nav_agent.get_current_navigation_path()
+	if not path.is_empty() and npc.nav_agent.get_current_navigation_path_index() == path.size() - 1:
+		var remaining = npc.global_position.distance_to(path[-1])
+		var t := clampf(remaining / maxf(arrival_slowdown_distance, 1.0), 0.0, 1.0)
+		speed *= lerpf(0.0, 1., t)
+
+	var desired_velocity := direction * speed
 	npc.apply_central_force((desired_velocity - npc.linear_velocity) * npc.mass * 1.0)
 
 

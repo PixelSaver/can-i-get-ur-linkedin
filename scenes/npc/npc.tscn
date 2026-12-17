@@ -18,7 +18,7 @@ physics_material_override = SubResource("PhysicsMaterial_sugp2")
 gravity_scale = 0.0
 can_sleep = false
 lock_rotation = true
-linear_damp = 1.0
+linear_damp = 3.0
 script = ExtResource("1_sspvn")
 npc_id = 0
 nav_agent = NodePath("NavigationAgent2D")
@@ -38,6 +38,7 @@ texture = ExtResource("2_pcwmf")
 [node name="MovementComponent" type="Node" parent="." unique_id=878842489 node_paths=PackedStringArray("npc")]
 script = ExtResource("3_r4bp4")
 npc = NodePath("..")
+movement_speed = 300.0
 
 [node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="." unique_id=1742286747]
 vertices = PackedVector2Array(0, -8, 4, -7, 7, -4, 8, 0, 7, 4, 4, 7, 0, 8, -4, 7, -7, 4, -8, 0, -7, -4, -4, -7)
@@ -46,6 +47,7 @@ vertices = PackedVector2Array(0, -8, 4, -7, 7, -4, 8, 0, 7, 4, 4, 7, 0, 8, -4, 7
 script = ExtResource("4_r4bp4")
 movement_component = NodePath("../MovementComponent")
 
-[node name="NPCBrain" type="Node" parent="." unique_id=277799277 groups=["navigation_obstacles"]]
+[node name="NPCBrain" type="Node" parent="." unique_id=277799277 node_paths=PackedStringArray("npc") groups=["navigation_obstacles"]]
 script = ExtResource("5_woxlu")
+npc = NodePath("..")
 metadata/_custom_type_script = "uid://5mdwf3kehc8o"

@@ -21,6 +21,8 @@ var character: CharacterData
 		friendship = clampi(val, -50, 50)
 
 @export var has_met_player := false
+var total_time_worked := 0.0
+var total_time_on_break := 0.0
 
 
 func get_id() -> int:

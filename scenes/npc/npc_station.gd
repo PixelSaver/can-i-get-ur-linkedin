@@ -18,7 +18,8 @@ func _ready() -> void:
 	if interactible_body == null:
 		interactible_body = get_parent() as InteractibleBody
 	if interactible_body == null:
-		return
+		push_error("Station couldn't find interactible body.")
+		# return
 	StationManager.register_station(self)
 
 

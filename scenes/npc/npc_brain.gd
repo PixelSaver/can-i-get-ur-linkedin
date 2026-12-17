@@ -3,42 +3,60 @@ extends Node
 class_name NPCBrain
 
 @export var npc: NPC
-@onready var state_machine := npc.state_machine
+var state_machine: NPCStateMachine
 var work_seconds_since_break := 0.0
 var break_seconds_since_work := 0.0
+var on_success: Callable
 
 
-func _reset_timers() -> void:
+func _ready() -> void:
+	if npc == null:
+		npc = get_parent() as NPC
+	if npc == null:
+		return
+	state_machine = npc.state_machine
+	state_machine.task_ended.connect(_on_task_ended)
+	await state_machine.initialized
+	choose_next_task()
+
+
+func _on_task_ended(_task: NPCStateMachine.Task, success: bool) -> void:
+	if success:
+		choose_next_task()
+
+
+func add_timers_to_memory() -> void:
+	npc.memory.total_time_worked += work_seconds_since_break
+	npc.memory.total_time_on_break += break_seconds_since_work
 	work_seconds_since_break = 0.0
 	break_seconds_since_work = 0.0
 
 
-func add_timers_to_memory() -> void:
-	_reset_timers()
-
-
 ## Choosing a next task to do
-func choose_next_task() -> NPCStateMachine.Task:
+func choose_next_task() -> void:
+	npc.log_thinking("Choosing a task: looking for a cubicle.")
+	try_start_work()
 	# if has_urgent_work():
 	# 	return do_work_task()
 	# if break_is_due() and coffee_is_available():
 	# 	return make_coffee_task()
 	# if has_work():
 	# 	return do_work_task()
-	return null
 
 
 #region Work task
-const WORK_CHUNK := 30.
+const WORK_CHUNK := 3.
 var _work_task: NPCStateMachine.Task
 
 
 func try_start_work() -> bool:
 	var desk = StationManager.get_station(NPCStation.Type.CUBICLE)
 	if desk == null or not is_instance_valid(desk):
+		npc.log_thinking("Staying idle: no cubicle available.")
 		return false
 
 	var task := NPCStateMachine.Task.new(desk, do_work.bind(desk))
+	task.on_success = add_timers_to_memory
 	if not state_machine.start_task(task):
 		return false
 
@@ -46,13 +64,9 @@ func try_start_work() -> bool:
 	return true
 
 
-func do_work(desk: NPCStation) -> void:
+func do_work(desk: NPCStation) -> bool:
+	npc.log_thinking("Working at %s for %.0f seconds." % [desk.name, WORK_CHUNK])
 	await get_tree().create_timer(WORK_CHUNK, false).timeout
 	return is_instance_valid(desk)
 
-
-func do_work_task() -> NPCStateMachine.Task:
-	var station = StationManager.get_station(NPCStation.Type.CUBICLE)
-	if station == null:
-		return null
-	return NPCStateMachine.Task.new(station.global_position, station.interactible_body.interact)
+	# return NPCStateMachine.Task.new(station.global_position, station.interactible_body.interact)
