@@ -59,6 +59,7 @@ _data = {
 [node name="ExampleBalloon" type="CanvasLayer" unique_id=38036521]
 layer = 100
 script = ExtResource("1_36de5")
+will_block_other_input = true
 
 [node name="ScaleContainer" type="Container" parent="." unique_id=1286668209]
 anchors_preset = 15
@@ -72,7 +73,7 @@ content_scale = 4.0
 [node name="Balloon" type="Control" parent="ScaleContainer" unique_id=154399927]
 unique_name_in_owner = true
 layout_mode = 2
-mouse_filter = 2
+mouse_filter = 1
 theme = ExtResource("2_a6152")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="ScaleContainer/Balloon" unique_id=821793545]
@@ -87,7 +88,6 @@ theme_override_constants/separation = -3
 [node name="Responses" type="MarginContainer" parent="ScaleContainer/Balloon/VBoxContainer" unique_id=1612195489]
 layout_mode = 2
 size_flags_vertical = 3
-mouse_filter = 2
 theme_override_constants/margin_left = 5
 theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 5
@@ -95,7 +95,7 @@ theme_override_constants/margin_bottom = 0
 
 [node name="CenterContainer" type="Control" parent="ScaleContainer/Balloon/VBoxContainer/Responses" unique_id=1031906446]
 layout_mode = 2
-mouse_filter = 2
+mouse_filter = 1
 
 [node name="ResponsesMenu" type="VBoxContainer" parent="ScaleContainer/Balloon/VBoxContainer/Responses/CenterContainer" unique_id=1801308483 node_paths=PackedStringArray("response_template")]
 unique_name_in_owner = true
@@ -110,7 +110,6 @@ offset_top = -19.0
 grow_horizontal = 0
 grow_vertical = 0
 size_flags_vertical = 8
-mouse_filter = 2
 theme_override_constants/separation = 2
 script = ExtResource("3_72ixx")
 response_template = NodePath("Button Entry")
@@ -126,7 +125,6 @@ layout_mode = 2
 
 [node name="MarginContainer" type="MarginContainer" parent="ScaleContainer/Balloon/VBoxContainer" unique_id=1302081376]
 layout_mode = 2
-mouse_filter = 2
 theme_override_constants/margin_left = 5
 theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 5

@@ -17,6 +17,7 @@ agent_radius = 8.0
 y_sort_enabled = true
 script = ExtResource("1_ph54e")
 nav_region = NodePath("NavigationRegion2D")
+target_npc_count = 1
 
 [node name="Floor-Neg" type="TileMapLayer" parent="." unique_id=1497287361 groups=["navigation_obstacles"]]
 z_index = -1

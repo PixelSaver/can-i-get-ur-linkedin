@@ -5,12 +5,14 @@ enum State {
 	IDLE,
 	MOVING,
 	PERFORMING,
+	WANDERING,
 }
 @export var movement_component: NPCMovementComponent
 var state: State = State.IDLE
 var memory: NPCMemory
 var _active_task: Task
 signal task_ended(task: Task, success: bool)
+signal wander_ended(arrived: bool)
 signal initialized
 
 
@@ -33,7 +35,42 @@ func begin_move(destination: Vector2) -> bool:
 	return true
 
 
+func start_wander(seconds: float = 8.0) -> bool:
+	if state != State.IDLE or memory == null or seconds <= 0.0:
+		return false
+	state = State.WANDERING
+	_log_thinking("Wandering for %s seconds" % seconds)
+	movement_component.wander(seconds)
+	return true
+
+
+## Holds NPC at that position
+func hold_movement() -> void:
+	movement_component.hold_position()
+
+
+## Allows NPC to resume what they were doing
+func resume_movement() -> void:
+	movement_component.release_hold()
+
+
+## Stops movement silently, without re-triggering Brain.
+## To trigger brain, use stop_movement
+func cancel_movement() -> void:
+	movement_component.cancel_move()
+
+
+## Stops movement and retriggers Brain to consider next task
+## To avoid triggering Brain, use cancel_movement
+func stop_movement() -> void:
+	movement_component.stop_move()
+
+
 func _on_movement_ended(arrived: bool) -> void:
+	if state == State.WANDERING:
+		state = State.IDLE
+		wander_ended.emit(arrived)
+		return
 	if state != State.MOVING:
 		return
 	var task := _active_task

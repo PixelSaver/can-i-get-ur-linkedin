@@ -14,14 +14,12 @@ var _recovery_heading := Vector2.ZERO
 var _navigation_elapsed := 0.0
 
 var _wander_time_left := 0.0
-var _wander_turn_time_left := 0.0
-var _wander_heading := Vector2.ZERO
-var _wander_target_heading := Vector2.ZERO
+var _wander_leg_time_left := 0.0
 
 @export var npc: NPC
 @export var movement_speed := 100.
-@export var wander_speed := 40.0
-@export var wander_turn_rate := 2.5
+@export_range(0.0, 1.0) var wander_speed_ratio := 0.5
+@export var wander_radius := 80.0
 @export var hold_radius := 10.
 @export var hold_return_speed := 45.0
 @export var can_warp := false
@@ -68,8 +66,7 @@ func wander(wander_time: float) -> void:
 	cancel_move()
 	_set_command_mode(MoveMode.WANDER)
 	_wander_time_left = maxf(wander_time, 0.0)
-	_wander_heading = Vector2.from_angle(randf_range(-PI, PI))
-	_pick_wander_turn()
+	_wander_leg_time_left = 0.0
 
 
 ## Function to make npc stop and hold position
@@ -101,6 +98,13 @@ func cancel_move() -> void:
 
 	if npc.nav_agent.avoidance_enabled:
 		npc.nav_agent.velocity = Vector2.ZERO
+
+
+func stop_move() -> void:
+	var command := _resume_mode if _mode == MoveMode.HOLD else _mode
+	if command == MoveMode.NAVIGATE or command == MoveMode.WANDER:
+		_end_move(false)
+
 
 #endregion
 
@@ -160,8 +164,9 @@ func _tick_follow_path(delta: float) -> void:
 	var waypoint := agent.get_next_path_position()
 	var heading := npc.global_position.direction_to(waypoint)
 
-	if agent.avoidance_enabled and (
-		not _has_safe_velocity or _is_yielding(_sample_requested_velocity, _safe_velocity)
+	if (
+		agent.avoidance_enabled
+		and (not _has_safe_velocity or _is_yielding(_sample_requested_velocity, _safe_velocity))
 	):
 		_reset_progress_samples()
 	elif _try_handle_stall(waypoint, heading, delta):
@@ -196,20 +201,47 @@ func _tick_wander(delta: float) -> void:
 	if _wander_time_left <= 0.0:
 		_end_move(true)
 		return
+	#DEBUG
+	var agent := npc.nav_agent
+	var map := agent.get_navigation_map()
+	if not map.is_valid() or NavigationServer2D.map_get_iteration_id(map) == 0:
+		return
 
-	_wander_turn_time_left -= delta
-	if _wander_turn_time_left <= 0.0:
-		_pick_wander_turn()
+	_wander_leg_time_left -= delta
+	if _wander_leg_time_left <= 0.0 or agent.is_navigation_finished():
+		if not _pick_wander_destination(map):
+			_end_move(false)
+			return
+		_wander_leg_time_left = 4.0
 
-	var angle := _wander_heading.angle_to(_wander_target_heading)
-	var max_turn := wander_turn_rate * delta
-	_wander_heading = _wander_heading.rotated(clampf(angle, -max_turn, max_turn))
-	_steer(_wander_heading, wander_speed)
+	var waypoint := agent.get_next_path_position()
+	var heading := npc.global_position.direction_to(waypoint)
+	_steer(heading, _arrival_speed() * wander_speed_ratio)
 
 
-func _pick_wander_turn() -> void:
-	_wander_target_heading = _wander_heading.rotated(randf_range(-1.6, 1.6))
-	_wander_turn_time_left = randf_range(0.6, 1.4)
+func _pick_wander_destination(map: RID) -> bool:
+	var agent := npc.nav_agent
+	var origin := npc.global_position
+	var min_distance := maxf(16.0, agent.target_desired_distance + 1.0)
+	if wander_radius < min_distance:
+		return false
+
+	for attempt in range(8):
+		var direction := Vector2.from_angle(randf_range(-PI, PI))
+		var candidate := origin + direction * randf_range(min_distance, wander_radius)
+		var target := NavigationServer2D.map_get_closest_point(map, candidate)
+		var distance := origin.distance_to(target)
+		if distance < min_distance or distance > wander_radius:
+			continue
+
+		var path := NavigationServer2D.map_get_path(
+			map, origin, target, true, agent.navigation_layers
+		)
+		if not path.is_empty() and path[-1].distance_to(target) <= 4.0:
+			agent.target_position = target
+			return true
+
+	return false
 
 
 #endregion
@@ -330,7 +362,6 @@ func _reset_progress_samples() -> void:
 	_stuck_time = 0.0
 
 
-
 func _clear_avoidance_sample() -> void:
 	_submitted_avoidance_velocity = false
 	_has_safe_velocity = false
@@ -348,6 +379,7 @@ func _apply_safe_velocity(safe_velocity: Vector2) -> void:
 	_sample_requested_velocity = _submitted_velocity
 	_safe_velocity = safe_velocity
 	_has_safe_velocity = true
+
 	_apply_steering_force(safe_velocity)
 
 
