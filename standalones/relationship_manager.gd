@@ -6,17 +6,8 @@ signal friendship_changed(character_id: int, old_value: int, new_value: int)
 var memory_by_id: Dictionary[int, NPCMemory] = {}
 var next_character_id = 0
 
-const manual_characters: Array[CharacterData] = [
-	preload("res://assets/characters/test.tres"),
-	# preload("res://assets/characters/"),
-]
 
-
-func _ready() -> void:
-	for c in manual_characters:
-		register_character(c)
-
-
+## Generates a character randomly, assigns them an id, and registers them
 func generate_character() -> CharacterData:
 	while memory_by_id.has(next_character_id):
 		next_character_id += 1
@@ -28,7 +19,7 @@ func generate_character() -> CharacterData:
 	return character
 
 
-func register_character(c: CharacterData) -> void:
+func register_character(c: CharacterData) -> CharacterData:
 	if c == null or c.id < 0:
 		push_error("Cannot register a character without a valid ID")
 		return
@@ -43,6 +34,7 @@ func register_character(c: CharacterData) -> void:
 		memory = c.starting_memory.duplicate() as NPCMemory
 	memory.character = c
 	memory_by_id[c.id] = memory
+	return c
 
 
 func get_memory(npc_id: int) -> NPCMemory:

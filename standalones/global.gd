@@ -15,6 +15,7 @@ var scenes: Dictionary[Scene, PackedScene] = {
 	Scene.SPLASH: preload("res://scenes/splash/splash_screen.tscn"),
 	Scene.START: preload("res://scenes/start/start_screen.tscn")
 }
+var map: Map
 
 
 func get_scene(scene: Scene) -> PackedScene:
@@ -52,14 +53,18 @@ func go_to_scene(scene_id: Scene) -> void:
 #endregion
 
 const SMALL_TALK_DIALOG: DialogueResource = preload("res://assets/dialog/interactions.dialogue")
+var has_dialog := false
 
 
-func start_npc_dialogue(npc_id: int, dialogue_resource: DialogueResource) -> void:
+func start_npc_dialogue(npc_id: int, dialogue_resource: DialogueResource) -> bool:
+	if has_dialog:
+		return false
+	has_dialog = true
 	var npc := RelationshipManager.get_character(npc_id)
 	if npc == null:
 		push_warning("No character registered for ID %s" % npc_id)
-		return
-	(
+		return false
+	var balloon = (
 		DialogueManager
 		. show_dialogue_balloon(
 			dialogue_resource,
@@ -73,3 +78,10 @@ func start_npc_dialogue(npc_id: int, dialogue_resource: DialogueResource) -> voi
 			]
 		)
 	)
+	balloon.dialog_ended.connect(
+		func(res: DialogueResource):
+			if res == dialogue_resource:
+				has_dialog = false,
+		CONNECT_ONE_SHOT
+	)
+	return true

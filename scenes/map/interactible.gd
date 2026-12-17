@@ -16,7 +16,7 @@ const OUTLINE_TINT := Color("ffffff96")
 		animation_outline_width = value
 		if Engine.is_editor_hint() and _shader_material:
 			_shader_material.set_shader_parameter("outline_width", value)
-@export var station: NPCStation
+# @export var station: NPCStation
 
 var outline_width: float = 0.0:
 	set(value):
@@ -40,7 +40,7 @@ func _ready() -> void:
 
 	if not Engine.is_editor_hint():
 		set_collision_layer_value(3, true)
-		set_collision_mask_value(3, true)
+		# set_collision_mask_value(3, true)
 
 
 func _process(_delta: float) -> void:
