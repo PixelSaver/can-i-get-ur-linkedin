@@ -15,6 +15,7 @@ var scenes: Dictionary[Scene, PackedScene] = {
 	Scene.SPLASH: preload("res://scenes/splash/splash_screen.tscn"),
 	Scene.START: preload("res://scenes/start/start_screen.tscn")
 }
+var map: Map
 
 
 func get_scene(scene: Scene) -> PackedScene:

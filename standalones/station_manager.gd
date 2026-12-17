@@ -18,4 +18,13 @@ func get_station(type: NPCStation.Type) -> NPCStation:
 		func(station: NPCStation) -> bool:
 			return station.station_type == type and not station.is_occupied()
 	)
-	return filtered.pick_random()
+	var station = filtered.pick_random()
+	if station != null:
+		station.occupied = true
+	return station
+
+
+func occupy_station(station: NPCStation, is_occupied: bool = true) -> void:
+	if not stations.has(station):
+		return
+	station.occupied = is_occupied

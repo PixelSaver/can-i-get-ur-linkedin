@@ -1,37 +1,56 @@
 [gd_scene format=3 uid="uid://ch81su7nh77vx"]
 
 [ext_resource type="Script" uid="uid://2mqmhqc1s26o" path="res://scenes/main.gd" id="2_0wfyh"]
-[ext_resource type="PackedScene" uid="uid://c5dag7kd1dttv" path="res://scenes/npc/npc.tscn" id="3_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://dwrtl7hoyj4lw" path="res://scenes/map/map.tscn" id="3_sugp2"]
+[ext_resource type="Script" uid="uid://bkuor7uml8g7g" path="res://scenes/npc/npc_station.gd" id="3_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://chu8jksnhd5i" path="res://scenes/player/player.tscn" id="5_tefeu"]
 
 [node name="Main" type="Node2D" unique_id=1313804934]
 script = ExtResource("2_0wfyh")
 
-[node name="Map" parent="." unique_id=1403469152 instance=ExtResource("3_sugp2")]
+[node name="Map" parent="." unique_id=1403469152 node_paths=PackedStringArray("npc_parent") instance=ExtResource("3_sugp2")]
+npc_parent = NodePath("NPCParent")
 
-[node name="NPCManager" type="Node2D" parent="." unique_id=1900741691]
+[node name="PlayerYSort" type="Node2D" parent="Map" unique_id=1801989727]
 y_sort_enabled = true
 
-[node name="NPC" parent="NPCManager" unique_id=1487298190 instance=ExtResource("3_jyhfs")]
-position = Vector2(116, 17)
-npc_id = 0
+[node name="Player" parent="Map/PlayerYSort" unique_id=1661794121 instance=ExtResource("5_tefeu")]
+position = Vector2(216, 105)
 
-[node name="NPC6" parent="NPCManager" unique_id=63528861 instance=ExtResource("3_jyhfs")]
-position = Vector2(313, 172)
-npc_id = 0
+[node name="NPCParent" type="Node2D" parent="Map" unique_id=971353389]
+y_sort_enabled = true
 
-[node name="NPC2" parent="NPCManager" unique_id=288804858 instance=ExtResource("3_jyhfs")]
-position = Vector2(210, 24)
-npc_id = 0
+[node name="NPCStation" type="Marker2D" parent="." unique_id=1127307274]
+position = Vector2(135, 138)
+script = ExtResource("3_tbgi4")
+metadata/_custom_type_script = "uid://bkuor7uml8g7g"
 
-[node name="NPC3" parent="NPCManager" unique_id=100171733 instance=ExtResource("3_jyhfs")]
-position = Vector2(251, 91)
-npc_id = 0
+[node name="NPCStation2" type="Marker2D" parent="." unique_id=975167980]
+position = Vector2(120, 87)
+script = ExtResource("3_tbgi4")
+metadata/_custom_type_script = "uid://bkuor7uml8g7g"
 
-[node name="NPC4" parent="NPCManager" unique_id=1650811627 instance=ExtResource("3_jyhfs")]
-position = Vector2(83, 100)
-npc_id = 0
+[node name="NPCStation3" type="Marker2D" parent="." unique_id=1598668514]
+position = Vector2(168, 86)
+script = ExtResource("3_tbgi4")
+metadata/_custom_type_script = "uid://bkuor7uml8g7g"
 
-[node name="NPC5" parent="NPCManager" unique_id=1002863730 instance=ExtResource("3_jyhfs")]
-position = Vector2(232, 136)
-npc_id = 0
+[node name="NPCStation4" type="Marker2D" parent="." unique_id=1509792704]
+position = Vector2(72, 86)
+script = ExtResource("3_tbgi4")
+metadata/_custom_type_script = "uid://bkuor7uml8g7g"
+
+[node name="NPCStation5" type="Marker2D" parent="." unique_id=1961702410]
+position = Vector2(71, 19)
+script = ExtResource("3_tbgi4")
+metadata/_custom_type_script = "uid://bkuor7uml8g7g"
+
+[node name="NPCStation6" type="Marker2D" parent="." unique_id=2037342828]
+position = Vector2(120, 21)
+script = ExtResource("3_tbgi4")
+metadata/_custom_type_script = "uid://bkuor7uml8g7g"
+
+[node name="NPCStation7" type="Marker2D" parent="." unique_id=2093423364]
+position = Vector2(167, 21)
+script = ExtResource("3_tbgi4")
+metadata/_custom_type_script = "uid://bkuor7uml8g7g"

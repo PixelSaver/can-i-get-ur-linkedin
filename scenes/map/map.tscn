@@ -1,8 +1,7 @@
 [gd_scene format=4 uid="uid://dwrtl7hoyj4lw"]
 
+[ext_resource type="Script" uid="uid://cwlhrvuokde3m" path="res://scenes/map/map.gd" id="1_ph54e"]
 [ext_resource type="TileSet" uid="uid://dy7sw2hw34gli" path="res://assets/tilesets/office_tile_set.tres" id="2_paxxb"]
-[ext_resource type="PackedScene" uid="uid://chu8jksnhd5i" path="res://scenes/player/player.tscn" id="2_tqkkf"]
-[ext_resource type="Script" uid="uid://bkuor7uml8g7g" path="res://scenes/npc/npc_station.gd" id="3_a2pkv"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_pf4se"]
 vertices = PackedVector2Array(360, 88, 360, 184, 344, 161, 344, 100, 216, 88, 248, 100, 216, 8, 200, 72, 200, 24, 206.5, 184, 312, 161, 195, 24, 195, 20, 42, 20, 42, 24, 37, 24, 24, 8, 37, 72, 42, 72, 42, 85, 24, 104, 195, 85, 195, 72, 280, 161, 280, 149, 312, 149, 248, 161, 206.5, 152, 216, 152, 216, 104, 184, 104, 168, 99, 184, 171, 104, 171, 104, 138, 136, 149, 122, 138, 122, 142, 136, 142, 136, 99, 136, 112, 133, 112, 133, 107, 104, 107, 104, 104, 168, 149)
@@ -14,8 +13,10 @@ source_geometry_mode = 1
 source_geometry_group_name = &"navigation_obstacles"
 agent_radius = 8.0
 
-[node name="Map" type="Node2D" unique_id=1403469152]
+[node name="Map" type="Node2D" unique_id=1403469152 node_paths=PackedStringArray("nav_region")]
 y_sort_enabled = true
+script = ExtResource("1_ph54e")
+nav_region = NodePath("NavigationRegion2D")
 
 [node name="Floor-Neg" type="TileMapLayer" parent="." unique_id=1497287361 groups=["navigation_obstacles"]]
 z_index = -1
@@ -65,23 +66,5 @@ y_sort_enabled = true
 tile_map_data = PackedByteArray("AAAMAP//AAAGAAwAAAANAP//AwAGAAoAAAANAAAAAwAGAAsAAAADAP7/AwAHAAwAAAADAP//AwAHAA0AAAADAAAAAwAHAA4AAAAEAP7/AwAIAAwAAAAEAP//AwAIAA0AAAAEAAAAAwAIAA4AAAABAAAAAwACABkAAAACAP//AwADABgAAAACAAAAAwADABkAAAABAP7/AwACABcAAAACAP7/AwADABcAAAACAAIAAAAAABsAAAACAAMAAAAAABwAAAADAAIAAAABABsAAAADAAMAAAABABwAAAAEAAIAAAACABsAAAAEAAMAAAACABwAAAAFAAIAAAADABsAAAAFAAMAAAADABwAAAAGAAIAAAABABsAAAAGAAMAAAABABwAAAAHAAIAAAACABsAAAAHAAMAAAACABwAAAAIAAIAAAADABsAAAAIAAMAAAADABwAAAAJAAIAAAABABsAAAAJAAMAAAABABwAAAAKAAIAAAACABsAAAAKAAMAAAACABwAAAACAAEAAAAAABoAAAAFAAEAAAADABoAAAAIAAEAAAADABoAAAALAAEAAAADABoAAAALAAIAAAADABsAAAALAAMAAAADABwAAAABAP//AwACABgAAAANAAsAAwACAA4AAAAOAAsAAwAAABcAAAAPAAsAAwABABcAAAAQAAsAAwAHAA8AAAARAAsAAwAIAA8AAAASAAsAAwAHAAwAAAATAAsAAwAIAAwAAAAWAAoAAwAGAAwAAAAWAAsAAwAGAA0AAAAGAAcAAgAAAAAAAgAIAAgAAgAAAAAAAwAGAAsAAgAAAAAAAQA=")
 tile_set = ExtResource("2_paxxb")
 
-[node name="Player" parent="OtherFurniture-Y" unique_id=1661794121 instance=ExtResource("2_tqkkf")]
-position = Vector2(216, 105)
-
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=1199297788]
 navigation_polygon = SubResource("NavigationPolygon_pf4se")
-
-[node name="NPCStation" type="Marker2D" parent="." unique_id=1979731793]
-position = Vector2(135, 138)
-script = ExtResource("3_a2pkv")
-metadata/_custom_type_script = "uid://bkuor7uml8g7g"
-
-[node name="NPCStation2" type="Marker2D" parent="." unique_id=2048168386]
-position = Vector2(120, 87)
-script = ExtResource("3_a2pkv")
-metadata/_custom_type_script = "uid://bkuor7uml8g7g"
-
-[node name="NPCStation3" type="Marker2D" parent="." unique_id=931882333]
-position = Vector2(168, 86)
-script = ExtResource("3_a2pkv")
-metadata/_custom_type_script = "uid://bkuor7uml8g7g"

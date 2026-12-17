@@ -23,8 +23,15 @@ func _ready() -> void:
 
 func _on_task_ended(_task: NPCStateMachine.Task, success: bool) -> void:
 	if not success:
-		# Stagger retries so NPCs blocked by each other don't all restart together.
-		await get_tree().create_timer(randf_range(0.5, 1.5), false).timeout
+		pause_before_next_task()
+	elif state_machine.state == NPCStateMachine.State.IDLE:
+		choose_next_task()
+
+
+## Takes a random break before trying to decide what task to do next
+func pause_before_next_task() -> void:
+	# Stagger retries so NPCs blocked by each other don't all restart together.
+	await get_tree().create_timer(randf_range(0.5, 1.5), false).timeout
 	if state_machine.state == NPCStateMachine.State.IDLE:
 		choose_next_task()
 
@@ -39,13 +46,26 @@ func add_timers_to_memory() -> void:
 ## Choosing a next task to do
 func choose_next_task() -> void:
 	npc.log_thinking("Choosing a task: looking for a cubicle.")
-	try_start_work()
+	if npc.memory.total_time_worked > 2 * npc.memory.total_time_on_break:
+		start_break()
+	if not try_start_work():
+		pause_before_next_task()
 	# if has_urgent_work():
 	# 	return do_work_task()
 	# if break_is_due() and coffee_is_available():
 	# 	return make_coffee_task()
 	# if has_work():
 	# 	return do_work_task()
+
+
+#region Break Task
+var _break_task: NPCStateMachine.Task
+
+
+func start_break() -> void:
+	var break_length = clampf(randfn(15, 3), 5, 25)
+	npc.log_thinking("Taking a break for %.0f seconds." % [WORK_CHUNK])
+	pass
 
 
 #region Work task
@@ -70,7 +90,9 @@ func try_start_work() -> bool:
 
 func do_work(desk: NPCStation) -> bool:
 	npc.log_thinking("Working at %s for %.0f seconds." % [desk.name, WORK_CHUNK])
+	# StationManager.occupy_station(desk)
 	await get_tree().create_timer(WORK_CHUNK, false).timeout
+	StationManager.occupy_station(desk, false)
 	return is_instance_valid(desk)
 
 	# return NPCStateMachine.Task.new(station.global_position, station.interactible_body.interact)
