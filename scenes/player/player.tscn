@@ -330,11 +330,12 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_gmv4y"]
 radius = 13.0
 
-[node name="Player" type="CharacterBody2D" unique_id=1661794121 node_paths=PackedStringArray("interaction_range") groups=["navigation_obstacles"]]
+[node name="Player" type="CharacterBody2D" unique_id=1661794121 node_paths=PackedStringArray("interaction_range", "animated_sprite") groups=["navigation_obstacles"]]
 collision_layer = 3
 collision_mask = 3
 script = ExtResource("1_dovo2")
 interaction_range = NodePath("InteractionRange")
+animated_sprite = NodePath("AnimatedSprite2D")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=591472759]
 position = Vector2(0, -1.8000011)
@@ -342,14 +343,14 @@ rotation = -1.5707964
 shape = SubResource("CapsuleShape2D_dovo2")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=314050695]
-position = Vector2(0, -5)
+position = Vector2(0, -21)
 sprite_frames = SubResource("SpriteFrames_vo27k")
 animation = &"idle-back"
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1397299720 node_paths=PackedStringArray("player")]
 top_level = true
 position = Vector2(0, -8.800001)
-zoom = Vector2(3, 3)
+zoom = Vector2(5, 5)
 script = ExtResource("3_gmlin")
 player = NodePath("..")
 

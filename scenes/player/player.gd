@@ -2,14 +2,21 @@ extends CharacterBody2D
 class_name Player
 
 const SPEED = 6000.0
+
 @export var interaction_range: Area2D
 var focused: InteractibleBody
 
 var interactibles: Array[InteractibleBody] = []
 
+#animation stuff
+@export var animated_sprite: AnimatedSprite2D
+var facing := "front"
+var facing_left := false
+
 
 func _ready() -> void:
 	Global.player = self
+	update_animation(Vector2.ZERO)
 
 
 func _physics_process(delta: float) -> void:
@@ -21,6 +28,7 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 	update_interaction_focus()
+	update_animation(direction)
 
 
 func _input(event: InputEvent) -> void:
@@ -61,3 +69,22 @@ func update_interaction_focus() -> void:
 	if is_instance_valid(focused):
 		focused.set_highlight(true)
 		print("Focused on %s" % focused.name)
+		
+		
+#update animation (such an illustrious comment ive left for u ik)
+func update_animation(dir: Vector2) -> void:
+	var is_moving := dir != Vector2.ZERO
+
+	if is_moving:
+		facing_left = dir.x < 0.0
+
+		if dir.y < 0.0:
+			facing = "back-right" if dir.x != 0.0 else "back"
+		elif dir.y > 0.0:
+			facing = "front-right" if dir.x != 0.0 else "front"
+		else:
+			facing = "right"
+
+	var prefix := "walk-" if is_moving else "idle-"
+	animated_sprite.flip_h = facing_left
+	animated_sprite.play(prefix + facing)
