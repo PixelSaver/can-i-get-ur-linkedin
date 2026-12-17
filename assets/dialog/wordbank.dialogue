@@ -1,6 +1,6 @@
 ~ general
 % {{npc.first_name}}: some [[great|horrid|splendid|absolutely horrendous|pleasant|beautiful|mild|extreme]] weather we have today, innit?
-% {{npc.first_name}}: 
+% {{npc.first_name}}: hey!!
 % {{npc.first_name}}: i brought [[an orange|a banana|a kiwi|an almond|a cashew|a book]] the other day. it tasted... [[odd|like my dictionary|scrumptious|like chocolate|interesting...|like the mystery meat from my elementary school|like a desk]]?
 % {{npc.first_name}}: so many deadlines :(
 % {{npc.first_name}}: i forgot why i walked over here.
@@ -8,12 +8,12 @@
 % {{npc.first_name}}: looks like it may [[hail|rain|get foggy]] later today
 % {{npc.first_name}}: working hard or hardly working?
 % {{npc.first_name}}: traffic was [[great|a nightmare|mid]] today
-% {{npc.first_name}}: i've been trying to compare apples to oranges lately. i think i'm making some progress
+% {{npc.first_name}}: i've been trying to compare apples to oranges lately. i think i'm [[making some progress|losing braincells|going to eat them]]
 % {{npc.first_name}}: i have so much pending paperwork to do
 % {{npc.first_name}}: sometime's life feels so repetetive... like we're just programmed to [[move around an office all day|repeat our tasks to no end|move like an NPC|]]
 % {{npc.first_name}}: hi, can i help you?
 % {{npc.first_name}}: *deep in thought*
-% {{npc.first_name}}: i closed [[0|1|2]] tickets today
+% {{npc.first_name}}: i closed [[0|2]] tickets today
 % {{npc.first_name}}: writing emails can be so tiring
 % {{npc.first_name}}: my lunch break was [[too short|the highlight of my week|mostly spent looking for my lunch]]
 % {{npc.first_name}}: discovered a new restaurant yesterday, it was [[like prison food|great|mediocre]] to say the least
@@ -25,9 +25,10 @@
 % {{npc.first_name}}: my girlfriend wants a [[puppy|kitten|snake|lizard|gecko|pet black widow]]... but [[i'm allergic|i dont like them|theyre.... icky|we don't have space]]...
 % {{npc.first_name}}: someone needs to start a petition for an office pet
 % {{npc.first_name}}: do you know what the "misc" folder is for? i've been putting everything in there
-% {{npc.first_name}}: i found [[a raisin|a button|a second, smaller drawer|the {{npc.last_name}} hierloom|your paperwork|cat food]] in my desk
-% {{npc.first_name}}: somebody moved the hole punch and honestly i hope it's happy wherever it is
+% {{npc.first_name}}: i found [[a raisin|a button|a drawer|the {{npc.last_name}} hierloom|your paperwork|cat food|stapler]] in my desk
+% {{npc.first_name}}: somebody moved the stapler... i hope it's happy wherever it is
 % {{npc.first_name}}: is it bad if my [[orange juice|coffee|tea|hot cocoa|water|latte|burger|soda|milk|chai|boba|appple cider|guava extract|rambutan juice|goji berry tea]] has been in the microwave since [[nine|yesterday|monday]]?
+% {{npc.first_name}}: i really need a new stapler...
 => END
 
 ~ personality
