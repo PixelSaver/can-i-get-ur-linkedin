@@ -4,11 +4,13 @@ class_name InteractibleBody
 
 const OUTLINE_MATERIAL: ShaderMaterial = preload("res://shaders/2d_outline_material.tres")
 const OUTLINE_TINT := Color("ffffff96")
+var last_dir := Vector2.ZERO
 
-@export var sprite: Sprite2D:
+@export var sprite: Node2D:
 	set(value):
 		sprite = value
 		if is_node_ready():
+			set_process(Engine.is_editor_hint() or sprite is AnimatedSprite2D)
 			_sync_sprite_shader()
 
 @export_range(0.0, 32.0, 0.1) var animation_outline_width: float = 2.0:
@@ -25,17 +27,18 @@ var outline_width: float = 0.0:
 			_shader_material.set_shader_parameter("outline_width", value)
 
 var _shader_material: ShaderMaterial
-var _bound_sprite: Sprite2D
+var _bound_sprite: Node2D
 var _original_material: Material
 var _last_atlas_rect := Rect2()
 var _last_draw_size := Vector2.ZERO
+var _last_uv_orientation := Vector2.ONE
 var _highlight_tween: Tween
 
 
 func _ready() -> void:
 	# if station:
 	# 	StationManager.register_station(station)
-	set_process(Engine.is_editor_hint())
+	set_process(Engine.is_editor_hint() or sprite is AnimatedSprite2D)
 	_sync_sprite_shader()
 
 	if not Engine.is_editor_hint():
@@ -67,7 +70,46 @@ func _unbind_sprite() -> void:
 
 
 func _sync_sprite_shader() -> void:
-	if not is_instance_valid(sprite) or sprite.texture == null:
+	if (
+		not is_instance_valid(sprite)
+		or (sprite is Sprite2D and sprite.texture == null)
+		or (sprite is AnimatedSprite2D and sprite.sprite_frames == null)
+	):
+		_unbind_sprite()
+		return
+
+	var source: Rect2
+	var draw_size: Vector2
+	if sprite is Sprite2D:
+		source = Rect2(Vector2.ZERO, sprite.texture.get_size())
+		if sprite.region_enabled:
+			source = sprite.region_rect
+
+		var frame_size := source.size / Vector2(sprite.hframes, sprite.vframes)
+		source.position += Vector2(sprite.frame_coords) * frame_size
+		source.size = frame_size
+
+		var atlas_texture := sprite.texture as AtlasTexture
+		if atlas_texture:
+			source.position += atlas_texture.region.position
+
+		draw_size = sprite.get_rect().size
+	elif sprite is AnimatedSprite2D:
+		var frames: SpriteFrames = sprite.sprite_frames
+		if (
+			not frames.has_animation(sprite.animation)
+			or sprite.frame >= frames.get_frame_count(sprite.animation)
+		):
+			_unbind_sprite()
+			return
+		var texture: Texture2D = frames.get_frame_texture(sprite.animation, sprite.frame)
+		if texture == null:
+			_unbind_sprite()
+			return
+		var atlas_texture := texture as AtlasTexture
+		source = atlas_texture.region if atlas_texture else Rect2(Vector2.ZERO, texture.get_size())
+		draw_size = source.size
+	else:
 		_unbind_sprite()
 		return
 
@@ -82,19 +124,10 @@ func _sync_sprite_shader() -> void:
 			"outline_width", animation_outline_width if Engine.is_editor_hint() else outline_width
 		)
 
-	var source := Rect2(Vector2.ZERO, sprite.texture.get_size())
-	if sprite.region_enabled:
-		source = sprite.region_rect
-
-	var frame_size := source.size / Vector2(sprite.hframes, sprite.vframes)
-	source.position += Vector2(sprite.frame_coords) * frame_size
-	source.size = frame_size
-
-	var atlas_texture := sprite.texture as AtlasTexture
-	if atlas_texture:
-		source.position += atlas_texture.region.position
-
-	var draw_size := sprite.get_rect().size
+	var uv_orientation := Vector2(-1.0 if sprite.flip_h else 1.0, -1.0 if sprite.flip_v else 1.0)
+	if needs_bind or uv_orientation != _last_uv_orientation:
+		_last_uv_orientation = uv_orientation
+		_shader_material.set_shader_parameter("uv_orientation", uv_orientation)
 
 	if needs_bind or source != _last_atlas_rect or draw_size != _last_draw_size:
 		_last_atlas_rect = source

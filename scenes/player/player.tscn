@@ -4,9 +4,12 @@
 [ext_resource type="Texture2D" uid="uid://c4w2ati3e1mas" path="res://assets/characters/master-npc-char/walk-and-idle.png" id="2_gmlin"]
 [ext_resource type="Script" uid="uid://dqodwfjtpa8u" path="res://scenes/player/camera_2d.gd" id="3_gmlin"]
 
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_gmlin"]
+friction = 0.19
+
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dovo2"]
 radius = 5.0
-height = 18.0
+height = 10.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gmlin"]
 atlas = ExtResource("2_gmlin")
@@ -330,12 +333,18 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_gmv4y"]
 radius = 13.0
 
-[node name="Player" type="CharacterBody2D" unique_id=1661794121 node_paths=PackedStringArray("interaction_range", "animated_sprite") groups=["navigation_obstacles"]]
+[node name="Player" type="RigidBody2D" unique_id=274410228 node_paths=PackedStringArray("interaction_range", "animated_sprite") groups=["navigation_obstacles"]]
 collision_layer = 11
-collision_mask = 3
+collision_mask = 11
+physics_material_override = SubResource("PhysicsMaterial_gmlin")
+gravity_scale = 0.0
+can_sleep = false
+lock_rotation = true
+linear_damp = 5.0
 script = ExtResource("1_dovo2")
 interaction_range = NodePath("InteractionRange")
 animated_sprite = NodePath("AnimatedSprite2D")
+metadata/_custom_type_script = "uid://c6feep324svmi"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=591472759]
 position = Vector2(0, -1.8000011)
