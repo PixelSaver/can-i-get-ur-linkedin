@@ -18,21 +18,29 @@ var _stuck_time := 0.0
 var _nudge_time := 0.0
 var _nudge_dir := Vector2.ZERO
 var _nudge_side := 1.0
+var _recovery_waypoint := Vector2.INF
 var _backoff_direction := Vector2.ZERO
 var _moving := false
 var _watched_waypoint := Vector2.INF
 var _best_distance := INF
 var _no_progress_time := 0.0
 var _move_elapsed := 0.0
+var _safe_velocity := Vector2.ZERO
+var _has_safe_velocity := false
+var _submitted_avoidance_velocity := false
 
 
 func _ready() -> void:
 	_progress_origin = npc.global_position
+	npc.nav_agent.velocity_computed.connect(_apply_safe_velocity)
 
 
 func move_to_position(target: Vector2) -> void:
 	_moving = true
 	_move_elapsed = 0.0
+	_recovery_waypoint = Vector2.INF
+	_has_safe_velocity = false
+	_submitted_avoidance_velocity = false
 	_reset_progress_tracking()
 	npc.nav_agent.target_position = target
 
@@ -48,7 +56,9 @@ func _reset_progress_tracking() -> void:
 
 func _end_move(success: bool) -> void:
 	_moving = false
-	# npc.linear_velocity = Vector2.ZERO
+	_submitted_avoidance_velocity = false
+	if npc.nav_agent.avoidance_enabled:
+		npc.nav_agent.velocity = Vector2.ZERO
 	npc.angular_velocity = 0.0
 	movement_ended.emit(success)
 
@@ -68,8 +78,15 @@ func _physics_process(delta: float) -> void:
 
 	var next_position = npc.nav_agent.get_next_path_position()
 	var distance := npc.global_position.distance_to(next_position)
+	var direction := npc.global_position.direction_to(next_position)
+	# Recovery deliberately steers off the path, so let an active maneuver finish.
+	var yielding := npc.nav_agent.avoidance_enabled and _nudge_time <= 0.0 and (
+		not _has_safe_velocity or _safe_velocity.dot(direction) < 3.0
+	)
 
-	if not next_position.is_equal_approx(_watched_waypoint):
+	if yielding:
+		_reset_progress_tracking()
+	elif not next_position.is_equal_approx(_watched_waypoint):
 		_watched_waypoint = next_position
 		_best_distance = distance
 		_no_progress_time = 0.0
@@ -85,7 +102,6 @@ func _physics_process(delta: float) -> void:
 				_end_move(false)
 				return
 
-	var direction := npc.global_position.direction_to(next_position)
 
 	if _nudge_time > 0.0 and (can_nudge or can_backoff):
 		if can_backoff and (not can_nudge or _nudge_time > 0.18):
@@ -93,12 +109,14 @@ func _physics_process(delta: float) -> void:
 		else:
 			direction = _nudge_dir
 		_nudge_time -= delta
-	elif npc.global_position.distance_squared_to(_progress_origin) >= 9.0:
+	elif yielding or npc.global_position.distance_squared_to(_progress_origin) >= 9.0:
 		_progress_origin = npc.global_position
 		_stuck_time = 0.0
-	else:
+	elif not next_position.is_equal_approx(_recovery_waypoint):
 		_stuck_time += delta
 		if _stuck_time >= 0.35 and direction != Vector2.ZERO and (can_nudge or can_backoff):
+			# Don't repeat the same recovery until the path advances or the move is retried.
+			_recovery_waypoint = next_position
 			_backoff_direction = -direction
 			_nudge_dir = direction.orthogonal() * _nudge_side
 			_nudge_side *= -1.0
@@ -127,7 +145,25 @@ func _physics_process(delta: float) -> void:
 		speed *= lerpf(0.0, 1., t)
 
 	var desired_velocity := direction * speed
-	npc.apply_central_force((desired_velocity - npc.linear_velocity) * npc.mass * 1.0)
+	if npc.nav_agent.avoidance_enabled:
+		_submitted_avoidance_velocity = true
+		npc.nav_agent.velocity = desired_velocity
+	else:
+		_has_safe_velocity = false
+		_apply_steering_force(desired_velocity)
+
+
+func _apply_safe_velocity(safe_velocity: Vector2) -> void:
+	if not _moving or not _submitted_avoidance_velocity:
+		return
+	_submitted_avoidance_velocity = false
+	_safe_velocity = safe_velocity
+	_has_safe_velocity = true
+	_apply_steering_force(safe_velocity)
+
+
+func _apply_steering_force(velocity: Vector2) -> void:
+	npc.apply_central_force((velocity - npc.linear_velocity) * npc.mass)
 
 
 func _warp_ahead() -> bool:

@@ -127,3 +127,7 @@ script = ExtResource("4_8t4cp")
 interactible_body = NodePath("..")
 station_type = 0
 metadata/_custom_type_script = "uid://bkuor7uml8g7g"
+
+[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="." unique_id=879996387]
+vertices = PackedVector2Array(-3, -7, 21, -7, 21, 7, -3, 7)
+affect_navigation_mesh = true

@@ -40,7 +40,7 @@ func _ready() -> void:
 
 	if not Engine.is_editor_hint():
 		set_collision_layer_value(3, true)
-		set_collision_mask_value(3, true)
+		# set_collision_mask_value(3, true)
 
 
 func _process(_delta: float) -> void:

@@ -14,3 +14,24 @@ y_sort_enabled = true
 
 [node name="NPC" parent="NPCManager" unique_id=1487298190 instance=ExtResource("3_jyhfs")]
 position = Vector2(116, 17)
+npc_id = 0
+
+[node name="NPC6" parent="NPCManager" unique_id=63528861 instance=ExtResource("3_jyhfs")]
+position = Vector2(313, 172)
+npc_id = 0
+
+[node name="NPC2" parent="NPCManager" unique_id=288804858 instance=ExtResource("3_jyhfs")]
+position = Vector2(210, 24)
+npc_id = 0
+
+[node name="NPC3" parent="NPCManager" unique_id=100171733 instance=ExtResource("3_jyhfs")]
+position = Vector2(251, 91)
+npc_id = 0
+
+[node name="NPC4" parent="NPCManager" unique_id=1650811627 instance=ExtResource("3_jyhfs")]
+position = Vector2(83, 100)
+npc_id = 0
+
+[node name="NPC5" parent="NPCManager" unique_id=1002863730 instance=ExtResource("3_jyhfs")]
+position = Vector2(232, 136)
+npc_id = 0

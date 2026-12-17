@@ -26,6 +26,7 @@ region = Rect2(192, 224, 16, 16)
 
 [node name="TrashCan" type="RigidBody2D" unique_id=1309667199 node_paths=PackedStringArray("trash_open_empty", "trash_open_full", "sprite") groups=["navigation_obstacles"]]
 can_sleep = false
+lock_rotation = true
 freeze = true
 script = ExtResource("1_60bug")
 trash_open_empty = NodePath("CollisionShape2D/Animated/OpenEmpty")
@@ -62,3 +63,7 @@ script = ExtResource("4_op521")
 interactible_body = NodePath("..")
 station_type = 2
 metadata/_custom_type_script = "uid://bkuor7uml8g7g"
+
+[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="." unique_id=1470048101 groups=["navigation_obstacles"]]
+vertices = PackedVector2Array(-6, -16, 6, -16, 6, -2, -6, -2)
+affect_navigation_mesh = true

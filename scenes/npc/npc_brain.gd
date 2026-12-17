@@ -15,13 +15,17 @@ func _ready() -> void:
 	if npc == null:
 		return
 	state_machine = npc.state_machine
+	if state_machine.memory == null:
+		await state_machine.initialized
 	state_machine.task_ended.connect(_on_task_ended)
-	await state_machine.initialized
 	choose_next_task()
 
 
 func _on_task_ended(_task: NPCStateMachine.Task, success: bool) -> void:
-	if success:
+	if not success:
+		# Stagger retries so NPCs blocked by each other don't all restart together.
+		await get_tree().create_timer(randf_range(0.5, 1.5), false).timeout
+	if state_machine.state == NPCStateMachine.State.IDLE:
 		choose_next_task()
 
 
@@ -45,7 +49,7 @@ func choose_next_task() -> void:
 
 
 #region Work task
-const WORK_CHUNK := 3.
+const WORK_CHUNK := 10.
 var _work_task: NPCStateMachine.Task
 
 
