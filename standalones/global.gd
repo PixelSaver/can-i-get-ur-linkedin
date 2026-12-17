@@ -78,7 +78,7 @@ func start_npc_dialogue(npc_id: int, dialogue_resource: DialogueResource) -> boo
 			]
 		)
 	)
-	balloon.dialog_ended.connect(
+	balloon.dialogue_ended.connect(
 		func(res: DialogueResource):
 			if res == dialogue_resource:
 				has_dialog = false,

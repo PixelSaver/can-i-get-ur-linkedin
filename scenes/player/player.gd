@@ -19,14 +19,17 @@ func _ready() -> void:
 	update_animation(Vector2.ZERO)
 
 
-func _physics_process(delta: float) -> void:
-	var direction := Input.get_vector("a", "d", "w", "s")
-	if direction:
-		self.apply_central_force(direction * SPEED)
+func _physics_process(_delta: float) -> void:
+	if not Global.has_dialog:
+		var direction := Input.get_vector("a", "d", "w", "s")
+		if direction:
+			self.apply_central_force(direction * SPEED)
+		update_animation(direction)
+	else:
+		update_animation(Vector2.ZERO)
 
 	# move_and_slide()
 	update_interaction_focus()
-	update_animation(direction)
 
 
 func _input(event: InputEvent) -> void:
@@ -86,3 +89,4 @@ func update_animation(dir: Vector2) -> void:
 	var prefix := "walk-" if is_moving else "idle-"
 	animated_sprite.flip_h = facing_left
 	animated_sprite.play(prefix + facing)
+	animated_sprite.speed_scale = maxf(1.0, self.linear_velocity.length() / 50.0)
