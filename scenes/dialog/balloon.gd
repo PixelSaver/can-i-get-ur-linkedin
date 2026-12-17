@@ -1,5 +1,6 @@
 extends CanvasLayer
 ## A basic dialogue balloon for use with Dialogue Manager.
+class_name CustomBalloon
 
 signal dialogue_ended(resource: DialogueResource)
 

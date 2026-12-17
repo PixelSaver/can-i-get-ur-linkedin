@@ -51,6 +51,7 @@ func _sync_animation(velocity: Vector2) -> void:
 	var animation_name := StringName(("walk-" if moving else "idle-") + facing)
 	if animated_sprite.animation != animation_name or not animated_sprite.is_playing():
 		animated_sprite.play(animation_name)
+	animated_sprite.speed_scale = maxf(1.0, self.linear_velocity.length() / 50.0)
 
 
 func initialize_npc(mem: NPCMemory) -> void:

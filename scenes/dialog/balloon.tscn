@@ -56,10 +56,12 @@ _data = {
 &"progress": SubResource("Animation_qkmqt")
 }
 
-[node name="ExampleBalloon" type="CanvasLayer" unique_id=38036521]
+[node name="ExampleBalloon" type="CanvasLayer" unique_id=2112774997]
 layer = 100
 script = ExtResource("1_36de5")
 will_block_other_input = true
+next_action = &"dialog_next"
+metadata/_custom_type_script = "uid://bmwjsqlpjlpr1"
 
 [node name="ScaleContainer" type="Container" parent="." unique_id=1286668209]
 anchors_preset = 15

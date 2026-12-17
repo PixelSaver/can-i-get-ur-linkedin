@@ -334,7 +334,7 @@ animations = [{
 }]
 
 [node name="NPC" type="RigidBody2D" unique_id=63528861 node_paths=PackedStringArray("nav_agent", "state_machine", "sprite")]
-collision_layer = 8
+collision_layer = 12
 mass = 10.0
 physics_material_override = SubResource("PhysicsMaterial_sugp2")
 gravity_scale = 0.0
