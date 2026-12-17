@@ -52,7 +52,7 @@ func go_to_scene(scene_id: Scene) -> void:
 
 #endregion
 
-const SMALL_TALK_DIALOG: DialogueResource = preload("res://assets/dialog/interactions.dialogue")
+const SMALL_TALK_DIALOG: DialogueResource = preload("res://assets/dialog/convos.dialogue")
 var has_dialog := false
 
 
