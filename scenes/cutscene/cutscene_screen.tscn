@@ -10,6 +10,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 1
 script = ExtResource("1_dqw4l")
 text_label = NodePath("ScaleContainer/AspectRatioContainer/RichTextLabel")
 metadata/_custom_type_script = "uid://e0s6oeo4pcwr"
@@ -31,6 +32,7 @@ stretch_mode = 1
 
 [node name="RichTextLabel" type="RichTextLabel" parent="ScaleContainer/AspectRatioContainer" unique_id=1093308954]
 layout_mode = 2
+mouse_filter = 1
 bbcode_enabled = true
 fit_content = true
 horizontal_alignment = 1

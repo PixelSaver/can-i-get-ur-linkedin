@@ -20,6 +20,11 @@ func _on_day_changed(new_day: int) -> void:
 		resolve(Promise.Status.FAILED)
 
 
+func reset_run() -> void:
+	active_promise = null
+	_current_day = 0
+
+
 ## check if npc can accept favor, and accept if can
 func accept_favor(npc_id: int, favor: Favor) -> bool:
 	if active_promise != null:

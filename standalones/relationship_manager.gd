@@ -7,6 +7,11 @@ var memory_by_id: Dictionary[int, NPCMemory] = {}
 var next_character_id = 0
 
 
+func reset_run() -> void:
+	memory_by_id.clear()
+	next_character_id = 0
+
+
 ## Generates a character randomly, assigns them an id, and registers them
 func generate_character() -> CharacterData:
 	while memory_by_id.has(next_character_id):

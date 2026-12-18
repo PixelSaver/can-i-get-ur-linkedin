@@ -8,3 +8,5 @@ signal trash_taken_out
 signal coffee_taken
 @warning_ignore("unused_signal")
 signal day_changed(new_day: int)
+@warning_ignore("unused_signal")
+signal friendship_goal_reached

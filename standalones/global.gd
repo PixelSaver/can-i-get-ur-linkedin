@@ -13,6 +13,8 @@ enum Scene {
 }
 const DEFAULT_SCENE = Scene.START
 var current_scene: Scene = Scene.START
+var goal := 1
+var total_days: int = 1
 
 var scenes: Dictionary[Scene, PackedScene] = {
 	Scene.SPLASH: preload("res://scenes/splash/splash_screen.tscn"),
@@ -67,6 +69,10 @@ func go_to_scene(scene_id: Scene) -> Node:
 
 #endregion
 const THOUGHT_PANEL: PackedScene = preload("res://scenes/npc/thought_panel.tscn")
+
+
+func has_won() -> bool:
+	return RelationshipManager.get_total_friendship() >= goal
 
 
 ## Adds bubble above a node

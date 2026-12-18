@@ -14,12 +14,13 @@ func _ready() -> void:
 
 
 func start_cutscene(message: String, callback: Callable) -> void:
+	print("start_cutscene called; message length = ", message.length())
 	cutscene_message = message
 	_callback = callback
 	start_anim()
 
 
-func _gui_input(event: InputEvent) -> void:
+func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
 		end_anim()
 	elif event.is_action_pressed("dialog_next"):

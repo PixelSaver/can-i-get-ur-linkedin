@@ -52,10 +52,21 @@ position = Vector2(167, 21)
 script = ExtResource("3_tbgi4")
 metadata/_custom_type_script = "uid://bkuor7uml8g7g"
 
+[node name="NPCStation8" type="Marker2D" parent="." unique_id=531156116]
+position = Vector2(-168, 208)
+script = ExtResource("3_tbgi4")
+metadata/_custom_type_script = "uid://bkuor7uml8g7g"
+
+[node name="NPCStation9" type="Marker2D" parent="." unique_id=1187023562]
+position = Vector2(-168, 240)
+script = ExtResource("3_tbgi4")
+metadata/_custom_type_script = "uid://bkuor7uml8g7g"
+
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1257520574 node_paths=PackedStringArray("friendship_label", "time_label")]
 script = ExtResource("5_o6xl0")
 friendship_label = NodePath("ScaleContainer/MarginContainer/VBoxContainer/Row2/MarginContainer2/MarginContainer/FriendshipLabel")
 time_label = NodePath("ScaleContainer/MarginContainer/VBoxContainer/Row1/MarginContainer2/MarginContainer/TimeLabel")
+length_of_day = 5.0
 
 [node name="ScaleContainer" type="Container" parent="HUD" unique_id=356164185]
 z_index = 10
