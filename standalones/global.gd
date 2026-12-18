@@ -7,16 +7,25 @@ var player: Player
 enum Scene {
 	SPLASH,
 	START,
+	MAIN,
+	INTRO,
+	OUTRO,
+	CREDITS,
 }
 const DEFAULT_SCENE = Scene.START
 var current_scene: Scene = Scene.START
 
 var scenes: Dictionary[Scene, PackedScene] = {
 	Scene.SPLASH: preload("res://scenes/splash/splash_screen.tscn"),
-	Scene.START: preload("res://scenes/start/start_screen.tscn")
+	Scene.START: preload("res://scenes/start/start_screen.tscn"),
+	Scene.MAIN: preload("res://scenes/main.tscn"),
+	# Scene.INTRO: preload("res://scenes/.ts"),
+	# Scene.OUTRO: preload("res://scenes/.ts"),
+	# Scene.CREDITS: preload("res://scenes/.ts"),
 }
 var map: Map
 var hud: HUD
+var player_name := "you"
 
 
 func get_scene(scene: Scene) -> PackedScene:
@@ -55,6 +64,7 @@ func go_to_scene(scene_id: Scene) -> void:
 const THOUGHT_PANEL: PackedScene = preload("res://scenes/npc/thought_panel.tscn")
 
 
+## Adds bubble above a node
 func bubble(node: Node2D, message: String) -> ThoughtBubble:
 	if not is_instance_valid(hud) or not is_instance_valid(node) or message.is_empty():
 		return null

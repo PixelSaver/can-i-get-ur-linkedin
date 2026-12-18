@@ -2,6 +2,8 @@ extends PixelMenu
 class_name StartScreen
 
 @export var buttons: Array[CustomButton]
+@export var name_edit: LineEdit
+@export var bio_edit: TextEdit
 var all_t: Array[Tweenable] = []
 var t: Tween
 
@@ -10,12 +12,17 @@ func _ready() -> void:
 	all_t = get_all_tweenables(self)
 	for but in buttons:
 		but.pressed.connect(_on_button_pressed.bind(but.name))
+	name_edit.text_changed.connect(_on_text_changed)
+
+
+func _on_text_changed(new_string: String) -> void:
+	Global.player_name = new_string
 
 
 func _on_button_pressed(_name: String) -> void:
 	match _name.to_lower():
 		"play":
-			pass
+			Global.go_to_scene(Global.Scene.MAIN)
 		"settings":
 			pass
 		"credits":

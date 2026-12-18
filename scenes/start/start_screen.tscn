@@ -3,8 +3,60 @@
 [ext_resource type="Script" uid="uid://b535gngcds1g6" path="res://scenes/start/start_screen.gd" id="1_o7i0r"]
 [ext_resource type="Script" uid="uid://cpnip1butlmjt" path="res://utilities/ui/scale_container.gd" id="2_5g2ft"]
 [ext_resource type="PackedScene" uid="uid://oaxife07j82g" path="res://scenes/custom_button.tscn" id="2_o7i0r"]
+[ext_resource type="Texture2D" uid="uid://bdm7fhdjtv3cw" path="res://assets/ui/linkedin_page/Layer.png" id="3_ltrpm"]
+[ext_resource type="Texture2D" uid="uid://c58qoambvv2ml" path="res://assets/ui/linkedin_page/Anon pfp.png" id="4_caj3f"]
+[ext_resource type="Texture2D" uid="uid://c1aayk3nnixql" path="res://assets/ui/linkedin_page/Page base.png" id="4_las0u"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4qitg"]
+atlas = ExtResource("4_las0u")
+region = Rect2(0, 0, 960, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4y1wi"]
+atlas = ExtResource("3_ltrpm")
+region = Rect2(0, 0, 960, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3y2oy"]
+atlas = ExtResource("4_caj3f")
+region = Rect2(0, 0, 960, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_emde0"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_caj3f"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 0.6)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+anti_aliasing = false
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_caj3f"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mwmi3"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.8235294, 0.8, 0.75686276, 1)
+border_width_bottom = 2
+border_color = Color(0.20784314, 0.37254903, 0.48235294, 0.6)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+anti_aliasing = false
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ltrpm"]
 
 [node name="StartScreen" type="Control" unique_id=213840777 node_paths=PackedStringArray("buttons")]
+texture_filter = 1
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -12,8 +64,44 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_o7i0r")
-buttons = [NodePath("ScaleContainer/MarginContainer/VBoxContainer/CenterContainer/AspectRatioContainer/VBoxContainer/Play"), NodePath("ScaleContainer/MarginContainer/VBoxContainer/CenterContainer/AspectRatioContainer/VBoxContainer/Settings"), NodePath("ScaleContainer/MarginContainer/VBoxContainer/CenterContainer/AspectRatioContainer/VBoxContainer/Credits"), NodePath("ScaleContainer/MarginContainer/VBoxContainer/CenterContainer/AspectRatioContainer/VBoxContainer/Quit")]
+buttons = [NodePath("ScaleContainer/Control/MarginContainer/HBoxContainer/VBoxContainer/CenterContainer/AspectRatioContainer/VBoxContainer/Play"), NodePath("ScaleContainer/Control/MarginContainer/HBoxContainer/VBoxContainer/CenterContainer/AspectRatioContainer/VBoxContainer/Settings"), NodePath("ScaleContainer/Control/MarginContainer/HBoxContainer/VBoxContainer/CenterContainer/AspectRatioContainer/VBoxContainer/Credits"), NodePath("ScaleContainer/Control/MarginContainer/HBoxContainer/VBoxContainer/CenterContainer/AspectRatioContainer/VBoxContainer/Quit")]
 metadata/_custom_type_script = "uid://e0s6oeo4pcwr"
+
+[node name="BG" type="TextureRect" parent="." unique_id=350214782]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AtlasTexture_4qitg")
+
+[node name="Banner" type="TextureRect" parent="." unique_id=1202189643]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AtlasTexture_4y1wi")
+
+[node name="PFP" type="TextureRect" parent="." unique_id=472740328]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AtlasTexture_3y2oy")
+
+[node name="PFP2" type="TextureRect" parent="." unique_id=1310537561]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AtlasTexture_emde0")
 
 [node name="ScaleContainer" type="Container" parent="." unique_id=321257314]
 layout_mode = 1
@@ -30,11 +118,71 @@ layout_mode = 2
 theme_override_constants/margin_left = 40
 theme_override_constants/margin_right = 40
 
-[node name="VBoxContainer" type="VBoxContainer" parent="ScaleContainer/MarginContainer" unique_id=1225220536]
+[node name="Control" type="Control" parent="ScaleContainer" unique_id=1854205483]
 layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="ScaleContainer/Control" unique_id=1038642243]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.383
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ScaleContainer/Control/MarginContainer" unique_id=1512590629]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="ScaleContainer/Control/MarginContainer/HBoxContainer" unique_id=2016256970]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.4
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 0
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="ScaleContainer/Control/MarginContainer/HBoxContainer/MarginContainer" unique_id=1474592653]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.4
+
+[node name="LineEdit" type="LineEdit" parent="ScaleContainer/Control/MarginContainer/HBoxContainer/MarginContainer/VBoxContainer2" unique_id=1585407145]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_placeholder_color = Color(0, 0, 0, 0.25490198)
+theme_override_styles/normal = SubResource("StyleBoxFlat_caj3f")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_caj3f")
+placeholder_text = "first name last name"
+flat = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ScaleContainer/Control/MarginContainer/HBoxContainer/MarginContainer/VBoxContainer2" unique_id=2098733900]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control" type="Control" parent="ScaleContainer/Control/MarginContainer/HBoxContainer/MarginContainer/VBoxContainer2/HBoxContainer" unique_id=430646690]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.55
+
+[node name="TextEdit" type="TextEdit" parent="ScaleContainer/Control/MarginContainer/HBoxContainer/MarginContainer/VBoxContainer2/HBoxContainer" unique_id=609638913]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_placeholder_color = Color(0, 0, 0, 0.25490198)
+theme_override_styles/normal = SubResource("StyleBoxFlat_mwmi3")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_ltrpm")
+placeholder_text = "your bio here"
+context_menu_enabled = false
+emoji_menu_enabled = false
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ScaleContainer/Control/MarginContainer/HBoxContainer" unique_id=1225220536]
+layout_mode = 2
+size_flags_horizontal = 3
 alignment = 1
 
-[node name="RichTextLabel" type="RichTextLabel" parent="ScaleContainer/MarginContainer/VBoxContainer" unique_id=1296593716]
+[node name="RichTextLabel" type="RichTextLabel" parent="ScaleContainer/Control/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1296593716]
+visible = false
 layout_mode = 2
 theme_override_font_sizes/normal_font_size = 40
 bbcode_enabled = true
@@ -45,30 +193,30 @@ scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="CenterContainer" type="CenterContainer" parent="ScaleContainer/MarginContainer/VBoxContainer" unique_id=1235535305]
+[node name="CenterContainer" type="CenterContainer" parent="ScaleContainer/Control/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1235535305]
 layout_mode = 2
 
-[node name="AspectRatioContainer" type="AspectRatioContainer" parent="ScaleContainer/MarginContainer/VBoxContainer/CenterContainer" unique_id=810887410]
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="ScaleContainer/Control/MarginContainer/HBoxContainer/VBoxContainer/CenterContainer" unique_id=810887410]
 layout_mode = 2
 ratio = 0.6
 stretch_mode = 1
 
-[node name="VBoxContainer" type="VBoxContainer" parent="ScaleContainer/MarginContainer/VBoxContainer/CenterContainer/AspectRatioContainer" unique_id=1095077463]
+[node name="VBoxContainer" type="VBoxContainer" parent="ScaleContainer/Control/MarginContainer/HBoxContainer/VBoxContainer/CenterContainer/AspectRatioContainer" unique_id=1095077463]
 layout_mode = 2
 theme_override_constants/separation = 4
 
-[node name="Play" parent="ScaleContainer/MarginContainer/VBoxContainer/CenterContainer/AspectRatioContainer/VBoxContainer" unique_id=1040218303 instance=ExtResource("2_o7i0r")]
+[node name="Play" parent="ScaleContainer/Control/MarginContainer/HBoxContainer/VBoxContainer/CenterContainer/AspectRatioContainer/VBoxContainer" unique_id=1040218303 instance=ExtResource("2_o7i0r")]
 layout_mode = 2
 text = "Play"
 
-[node name="Settings" parent="ScaleContainer/MarginContainer/VBoxContainer/CenterContainer/AspectRatioContainer/VBoxContainer" unique_id=2078336426 instance=ExtResource("2_o7i0r")]
+[node name="Settings" parent="ScaleContainer/Control/MarginContainer/HBoxContainer/VBoxContainer/CenterContainer/AspectRatioContainer/VBoxContainer" unique_id=2078336426 instance=ExtResource("2_o7i0r")]
 layout_mode = 2
 text = "Settings"
 
-[node name="Credits" parent="ScaleContainer/MarginContainer/VBoxContainer/CenterContainer/AspectRatioContainer/VBoxContainer" unique_id=7262703 instance=ExtResource("2_o7i0r")]
+[node name="Credits" parent="ScaleContainer/Control/MarginContainer/HBoxContainer/VBoxContainer/CenterContainer/AspectRatioContainer/VBoxContainer" unique_id=7262703 instance=ExtResource("2_o7i0r")]
 layout_mode = 2
 text = "Credits"
 
-[node name="Quit" parent="ScaleContainer/MarginContainer/VBoxContainer/CenterContainer/AspectRatioContainer/VBoxContainer" unique_id=583810831 instance=ExtResource("2_o7i0r")]
+[node name="Quit" parent="ScaleContainer/Control/MarginContainer/HBoxContainer/VBoxContainer/CenterContainer/AspectRatioContainer/VBoxContainer" unique_id=583810831 instance=ExtResource("2_o7i0r")]
 layout_mode = 2
 text = "Quit"
