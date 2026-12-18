@@ -36,15 +36,15 @@ func _on_friendship_changed(character_id: int, old_value: int, new_value: int) -
 		return
 	if t and t.is_running():
 		t.kill()
-	t = create_tween().set_trans(Tween.TRANS_QUINT).set_ease(Tween.EASE_OUT)
-	t.set_loops(3)
+	t = create_tween().set_trans(Tween.TRANS_QUINT).set_ease(Tween.EASE_IN_OUT)
+	t.set_loops(2)
 	if new_value > old_value:
 		t.tween_property(sprite, "modulate", Color.MEDIUM_SEA_GREEN, 0.3)
-		t.set_ease(Tween.EASE_IN)
+		t.set_ease(Tween.EASE_IN_OUT)
 		t.tween_property(sprite, "modulate", Color.WHITE, 0.3)
 	else:
 		t.tween_property(sprite, "modulate", Color.TOMATO, 0.3)
-		t.set_ease(Tween.EASE_IN)
+		t.set_ease(Tween.EASE_IN_OUT)
 		t.tween_property(sprite, "modulate", Color.WHITE, 0.3)
 
 
@@ -114,7 +114,9 @@ func _on_body_entered(body: Node) -> void:
 	_next_bump_msec = now + BUMP_COOLDOWN_MSEC
 	think("bumped", true)
 	if body is Player:
-		Global.start_npc_dialogue(npc_id, BUMPED_PLAYER)
+		var b := Global.start_npc_dialogue(npc_id, BUMPED_PLAYER)
+		state_machine.hold_movement()
+		b.dialogue_ended.connect(func(_r): state_machine.resume_movement())
 
 
 func _on_body_exited(body: Node) -> void:
