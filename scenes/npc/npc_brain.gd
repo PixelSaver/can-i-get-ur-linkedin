@@ -56,20 +56,21 @@ func choose_next_task() -> void:
 	if state_machine.state != NPCStateMachine.State.IDLE:
 		return
 
-	npc.log_thinking("Choosing a task: looking for a cubicle.")
-	if npc.memory.total_time_worked > 2 * npc.memory.total_time_on_break:
+	npc.log_thinking("Choosing a task")
+	var memory := npc.memory
+	var break_due := memory.total_time_worked > 2.0 * memory.total_time_on_break
+
+	if break_due:
+		if try_grab_coffee():
+			return
 		if start_break():
 			return
+
 	if try_start_work():
 		return
 	if start_break():
 		return
-	pause_before_next_task()  # if has_urgent_work():
-	# 	return do_work_task()
-	# if break_is_due() and coffee_is_available():
-	# 	return make_coffee_task()
-	# if has_work():
-	# 	return do_work_task()
+	pause_before_next_task()
 
 
 #region Break Task
@@ -83,6 +84,43 @@ func start_break() -> bool:
 		return false
 	_pending_break_seconds = break_length
 	return true
+
+
+#endregion
+
+#region Coffee Task
+var _coffee_task: NPCStateMachine.Task
+
+
+func try_grab_coffee() -> bool:
+	var coffee_station := StationManager.get_station(NPCStation.Type.COFFEE)
+	if coffee_station == null or not is_instance_valid(coffee_station):
+		return false
+	var task := NPCStateMachine.Task.new(
+		coffee_station, brew_coffee.bind(coffee_station.interactible_body)
+	)
+	if not state_machine.start_task(task):
+		return false
+	_coffee_task = task
+	npc.log_thinking("Grabbing a coffee")
+	return true
+
+
+func brew_coffee(coffee: CoffeeMachine) -> bool:
+	if not coffee:
+		return false
+	if coffee.has_coffee():
+		if coffee.grab_coffee():
+			npc.log_thinking("Coffee grabbed")
+			return true
+	if not coffee.brew_coffee():
+		return false
+	await coffee.coffee_brewed
+	if coffee.grab_coffee():
+		npc.log_thinking("Coffee grabbed")
+		return true
+	else:
+		return false
 
 
 #region Work task
@@ -102,6 +140,7 @@ func try_start_work() -> bool:
 		return false
 
 	_work_task = task
+	npc.log_thinking("Going to work")
 	return true
 
 
@@ -114,3 +153,4 @@ func do_work(desk: NPCStation) -> bool:
 	return is_instance_valid(desk)
 
 	# return NPCStateMachine.Task.new(station.global_position, station.interactible_body.interact)
+#endregion

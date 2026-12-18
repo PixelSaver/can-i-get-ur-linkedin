@@ -56,14 +56,14 @@ const SMALL_TALK_DIALOG: DialogueResource = preload("res://assets/dialog/convos.
 var has_dialog := false
 
 
-func start_npc_dialogue(npc_id: int, dialogue_resource: DialogueResource) -> bool:
+func start_npc_dialogue(npc_id: int, dialogue_resource: DialogueResource) -> CustomBalloon:
 	if has_dialog:
-		return false
+		return null
 	has_dialog = true
 	var npc := RelationshipManager.get_character(npc_id)
 	if npc == null:
 		push_warning("No character registered for ID %s" % npc_id)
-		return false
+		return null
 	var balloon = (
 		DialogueManager
 		. show_dialogue_balloon(
@@ -73,7 +73,6 @@ func start_npc_dialogue(npc_id: int, dialogue_resource: DialogueResource) -> boo
 				{
 					"npc_id": npc_id,
 					"npc": npc,
-					"relations": RelationshipManager,
 				}
 			]
 		)
@@ -84,7 +83,7 @@ func start_npc_dialogue(npc_id: int, dialogue_resource: DialogueResource) -> boo
 				has_dialog = false,
 		CONNECT_ONE_SHOT
 	)
-	return true
+	return balloon
 
 
 #region animation

@@ -16,6 +16,8 @@ var _navigation_elapsed := 0.0
 var _wander_time_left := 0.0
 var _wander_leg_time_left := 0.0
 
+var _station_anchor: Marker2D
+
 @export var npc: NPC
 @export var movement_speed := 100.
 @export_range(0.0, 1.0) var wander_speed_ratio := 0.5
@@ -67,6 +69,12 @@ func wander(wander_time: float) -> void:
 	_set_command_mode(MoveMode.WANDER)
 	_wander_time_left = maxf(wander_time, 0.0)
 	_wander_leg_time_left = 0.0
+
+
+## Setting anchor so that npc walks back if pushed.
+## Set it to null to clear
+func set_anchor(anchor: Marker2D) -> void:
+	_station_anchor = anchor
 
 
 ## Function to make npc stop and hold position
@@ -128,7 +136,9 @@ func _end_move(success: bool) -> void:
 func _physics_process(delta: float) -> void:
 	match _mode:
 		MoveMode.IDLE:
-			return
+			if is_instance_valid(_station_anchor):
+				_steer_toward_anchor(_station_anchor.global_position)
+				return
 		MoveMode.HOLD:
 			_tick_hold()
 		MoveMode.WANDER:
@@ -144,15 +154,7 @@ func _physics_process(delta: float) -> void:
 
 
 func _tick_hold() -> void:
-	var offset := _hold_anchor - npc.global_position
-	var distance := offset.length()
-	var outside := distance - hold_radius
-
-	if outside <= 0.0:
-		_steer(Vector2.ZERO, 0.0)
-	else:
-		var speed := minf(hold_return_speed, outside * 5.0)
-		_steer(offset / distance, speed)
+	_steer_toward_anchor(_hold_anchor)
 
 
 func _tick_follow_path(delta: float) -> void:
@@ -333,6 +335,18 @@ func _steer(heading: Vector2, speed: float) -> void:
 	else:
 		_clear_avoidance_sample()
 		_apply_steering_force(desired_velocity)
+
+
+func _steer_toward_anchor(anchor_position: Vector2) -> void:
+	var offset := anchor_position - npc.global_position
+	var distance := offset.length()
+	var outside := distance - hold_radius
+
+	if outside <= 0.0:
+		_steer(Vector2.ZERO, 0.0)
+	else:
+		var speed = minf(hold_return_speed, outside * 5.0)
+		_steer(offset / distance, speed)
 
 
 func _adjust_for_wall(heading: Vector2) -> Vector2:

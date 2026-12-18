@@ -20,11 +20,6 @@ position = Vector2(216, 105)
 [node name="NPCParent" type="Node2D" parent="Map" unique_id=971353389]
 y_sort_enabled = true
 
-[node name="NPCStation" type="Marker2D" parent="." unique_id=1127307274]
-position = Vector2(135, 138)
-script = ExtResource("3_tbgi4")
-metadata/_custom_type_script = "uid://bkuor7uml8g7g"
-
 [node name="NPCStation2" type="Marker2D" parent="." unique_id=975167980]
 position = Vector2(120, 87)
 script = ExtResource("3_tbgi4")

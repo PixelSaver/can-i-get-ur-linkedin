@@ -30,7 +30,7 @@ func _sync_animation(velocity: Vector2) -> void:
 	if not is_instance_valid(animated_sprite):
 		return
 
-	var moving := velocity.length_squared() >= 0.25
+	var moving := velocity.length_squared() >= 3
 	if moving:
 		_last_direction = velocity.normalized()
 
@@ -73,4 +73,10 @@ func log_thinking(message: String) -> void:
 
 func interact() -> void:
 	super()
-	Global.start_npc_dialogue(npc_id, Global.SMALL_TALK_DIALOG)
+	var balloon = Global.start_npc_dialogue(npc_id, Global.SMALL_TALK_DIALOG)
+	if balloon == null:
+		return
+	state_machine.hold_movement()
+	balloon.dialogue_ended.connect(
+		func(res: DialogueResource) -> void: state_machine.resume_movement()
+	)
