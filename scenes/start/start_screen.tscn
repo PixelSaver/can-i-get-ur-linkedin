@@ -55,7 +55,7 @@ anti_aliasing = false
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ltrpm"]
 
-[node name="StartScreen" type="Control" unique_id=213840777 node_paths=PackedStringArray("buttons")]
+[node name="StartScreen" type="Control" unique_id=213840777 node_paths=PackedStringArray("buttons", "name_edit", "bio_edit")]
 texture_filter = 1
 layout_mode = 3
 anchors_preset = 15
@@ -65,6 +65,12 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_o7i0r")
 buttons = [NodePath("ScaleContainer/Control/MarginContainer/HBoxContainer/VBoxContainer/CenterContainer/AspectRatioContainer/VBoxContainer/Play"), NodePath("ScaleContainer/Control/MarginContainer/HBoxContainer/VBoxContainer/CenterContainer/AspectRatioContainer/VBoxContainer/Settings"), NodePath("ScaleContainer/Control/MarginContainer/HBoxContainer/VBoxContainer/CenterContainer/AspectRatioContainer/VBoxContainer/Credits"), NodePath("ScaleContainer/Control/MarginContainer/HBoxContainer/VBoxContainer/CenterContainer/AspectRatioContainer/VBoxContainer/Quit")]
+name_edit = NodePath("ScaleContainer/Control/MarginContainer/HBoxContainer/MarginContainer/VBoxContainer2/LineEdit")
+bio_edit = NodePath("ScaleContainer/Control/MarginContainer/HBoxContainer/MarginContainer/VBoxContainer2/HBoxContainer/TextEdit")
+intro_cutscene = "as a new intern in the company, you must now
+survive the next round of layoffs, in [color=dark_red][shake level=2]7 days[/shake][/color].
+make as many friends as you can to stay on the playroll.
+have fun! [tornado radius=0.3]E to interact, WASD to move[/tornado]"
 metadata/_custom_type_script = "uid://e0s6oeo4pcwr"
 
 [node name="BG" type="TextureRect" parent="." unique_id=350214782]

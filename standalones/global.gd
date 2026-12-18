@@ -8,8 +8,7 @@ enum Scene {
 	SPLASH,
 	START,
 	MAIN,
-	INTRO,
-	OUTRO,
+	CUTSCENE,
 	CREDITS,
 }
 const DEFAULT_SCENE = Scene.START
@@ -19,8 +18,7 @@ var scenes: Dictionary[Scene, PackedScene] = {
 	Scene.SPLASH: preload("res://scenes/splash/splash_screen.tscn"),
 	Scene.START: preload("res://scenes/start/start_screen.tscn"),
 	Scene.MAIN: preload("res://scenes/main.tscn"),
-	# Scene.INTRO: preload("res://scenes/.ts"),
-	# Scene.OUTRO: preload("res://scenes/.ts"),
+	Scene.CUTSCENE: preload("res://scenes/cutscene/cutscene_screen.tscn"),
 	# Scene.CREDITS: preload("res://scenes/.ts"),
 }
 var map: Map
@@ -45,19 +43,26 @@ func get_scene(scene: Scene) -> PackedScene:
 var current_scene_node: Node = null
 
 
-func go_to_scene(scene_id: Scene) -> void:
-	current_scene = scene_id
-	for child in get_tree().root.get_children():
-		if child == current_scene_node and child is PixelMenu:
-			child.end_anim()
-		else:
-			child.queue_free()
+func go_to_scene(scene_id: Scene) -> Node:
+	var tree := get_tree()
+	var outgoing = current_scene_node
+	if not is_instance_valid(outgoing):
+		outgoing = tree.current_scene
 
-	var new_scene = get_scene(scene_id).instantiate()
-	current_scene_node = new_scene
-	get_tree().root.add_child(new_scene)
-	if new_scene is PixelMenu:
-		new_scene.start_anim()
+	current_scene = scene_id
+	var incoming = get_scene(scene_id).instantiate()
+	tree.root.add_child(incoming)
+	tree.current_scene = incoming
+
+	if is_instance_valid(outgoing) and not outgoing.is_queued_for_deletion():
+		if outgoing is PixelMenu:
+			outgoing.end_anim()
+		else:
+			outgoing.queue_free()
+
+	if incoming is PixelMenu:
+		incoming.start_anim()
+	return incoming
 
 
 #endregion

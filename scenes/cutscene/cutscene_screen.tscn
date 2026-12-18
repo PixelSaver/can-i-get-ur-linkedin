@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://dwk51701mvxns"]
+
+[ext_resource type="Script" uid="uid://dohtq22u7tumo" path="res://scenes/cutscene/cutscene_screen.gd" id="1_dqw4l"]
+[ext_resource type="Script" uid="uid://cpnip1butlmjt" path="res://utilities/ui/scale_container.gd" id="2_bmrxa"]
+
+[node name="CutsceneScreen" type="Control" unique_id=1202024388 node_paths=PackedStringArray("text_label")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_dqw4l")
+text_label = NodePath("ScaleContainer/AspectRatioContainer/RichTextLabel")
+metadata/_custom_type_script = "uid://e0s6oeo4pcwr"
+
+[node name="ScaleContainer" type="Container" parent="." unique_id=811115345]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_bmrxa")
+content_scale = 4.0
+metadata/_custom_type_script = "uid://cpnip1butlmjt"
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="ScaleContainer" unique_id=24147630]
+layout_mode = 2
+stretch_mode = 1
+
+[node name="RichTextLabel" type="RichTextLabel" parent="ScaleContainer/AspectRatioContainer" unique_id=1093308954]
+layout_mode = 2
+bbcode_enabled = true
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1

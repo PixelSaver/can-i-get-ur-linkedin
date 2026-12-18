@@ -4,6 +4,7 @@ class_name StartScreen
 @export var buttons: Array[CustomButton]
 @export var name_edit: LineEdit
 @export var bio_edit: TextEdit
+@export_multiline() var intro_cutscene := ""
 var all_t: Array[Tweenable] = []
 var t: Tween
 
@@ -22,7 +23,8 @@ func _on_text_changed(new_string: String) -> void:
 func _on_button_pressed(_name: String) -> void:
 	match _name.to_lower():
 		"play":
-			Global.go_to_scene(Global.Scene.MAIN)
+			var cutscene: Cutscene = Global.go_to_scene(Global.Scene.CUTSCENE)
+			cutscene.start_cutscene(intro_cutscene, func(): Global.go_to_scene(Global.Scene.MAIN))
 		"settings":
 			pass
 		"credits":
@@ -38,4 +40,5 @@ func start_anim() -> void:
 
 
 func end_anim() -> void:
-	pass
+	await get_tree().process_frame
+	queue_free()
