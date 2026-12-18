@@ -25,8 +25,10 @@ func _ready() -> void:
 	PromiseManager.promise_started.connect(func(_p): update_friendship_label())
 	PromiseManager.promise_progressed.connect(func(_p): update_friendship_label())
 	PromiseManager.promise_resolved.connect(func(_p): update_friendship_label())
-	await get_tree().create_timer(0.3).timeout
-	Global.player.focused_changed.connect(func(_x): update_friendship_label())
+	SignalBus.day_changed.connect(func(_d): update_friendship_label())
+	await get_tree().process_frame
+	if is_instance_valid(Global.player):
+		Global.player.focused_changed.connect(func(_x): update_friendship_label())
 	update_friendship_label()
 
 
@@ -47,9 +49,14 @@ func update_friendship_label() -> void:
 		var mem := (Global.player.focused as NPC).memory
 		if mem != null:
 			lines.append("%s: %d" % [mem.character.first_name, mem.friendship])
-	if PromiseManager.active_promise != null:
-		lines.append("%s" % PromiseManager.active_promise.get_current_objective())
-		lines.append("due day %s" % PromiseManager.active_promise.deadline_day)
+	var p := PromiseManager.active_promise
+	if p != null and not p.is_finished():
+		lines.append("[font_size=10][/font_size]")
+		lines.append("%s" % p.favor.display_name)
+		lines.append("%s" % p.get_current_objective())
+		if p.deadline_day == _current_day:
+			lines.append("[color=tomato][shake level=3]due today![/shake][/color]")
+		lines.append("due day %s" % (p.deadline_day + 1))
 	var text := "\n".join(lines)
 	friendship_label.text = text
 

@@ -2,8 +2,19 @@
 extends RigidBody2D
 class_name InteractibleBody
 
+enum Tint {
+	WHITE,
+	YELLOW,
+	GREEN,
+	RED,
+}
+var colors: Dictionary[Tint, Color] = {
+	Tint.WHITE: Color("ffffff96"),
+	Tint.YELLOW: Color.GOLDENROD,
+	Tint.GREEN: Color.MEDIUM_SEA_GREEN,
+	Tint.RED: Color.TOMATO,
+}
 const OUTLINE_MATERIAL: ShaderMaterial = preload("res://shaders/2d_outline_material.tres")
-const OUTLINE_TINT := Color("ffffff96")
 var last_dir := Vector2.ZERO
 
 @export var sprite: Node2D:
@@ -125,7 +136,6 @@ func _sync_sprite_shader() -> void:
 		_bound_sprite = sprite
 		_original_material = sprite.material
 		_shader_material = OUTLINE_MATERIAL.duplicate() as ShaderMaterial
-		_shader_material.set_shader_parameter("outline_tint", OUTLINE_TINT)
 		_shader_material.set_shader_parameter(
 			"outline_width", animation_outline_width if Engine.is_editor_hint() else outline_width
 		)
@@ -151,10 +161,15 @@ func _sync_sprite_shader() -> void:
 		sprite.material = _shader_material
 
 
-func set_highlight(do_highlight: bool = false) -> void:
+func set_tint(tint: Tint) -> void:
+	_shader_material.set_shader_parameter("outline_tint", colors.get(tint))
+
+
+func set_highlight(do_highlight: bool = false, tint: Tint = Tint.WHITE) -> void:
 	if Engine.is_editor_hint():
 		return
 
+	set_tint(tint)
 	if _highlight_tween and _highlight_tween.is_running():
 		_highlight_tween.kill()
 
