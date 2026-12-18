@@ -18,6 +18,7 @@ var last_dir := Vector2.ZERO
 		animation_outline_width = value
 		if Engine.is_editor_hint() and _shader_material:
 			_shader_material.set_shader_parameter("outline_width", value)
+@export var e_marker: Marker2D
 # @export var station: NPCStation
 
 var outline_width: float = 0.0:
@@ -37,7 +38,7 @@ var _highlight_tween: Tween
 
 func _ready() -> void:
 	# if station:
-	# 	StationManager.register_station(station)
+	#	StationManager.register_station(station)
 	set_process(Engine.is_editor_hint() or sprite is AnimatedSprite2D)
 	_sync_sprite_shader()
 
@@ -53,6 +54,11 @@ func _process(_delta: float) -> void:
 func _exit_tree() -> void:
 	_unbind_sprite()
 	request_ready()
+
+
+## Function to get the final position of the e button interact for an interactible
+func get_e_position() -> Vector2:
+	return e_marker.position if e_marker != null else Vector2.ZERO
 
 
 func _unbind_sprite() -> void:
@@ -153,6 +159,7 @@ func set_highlight(do_highlight: bool = false) -> void:
 		_highlight_tween.kill()
 
 	_highlight_tween = create_tween().set_ease(Tween.EASE_OUT)
+	Global.toggle_node_hover_e(self, do_highlight)
 	if do_highlight:
 		_highlight_tween.set_trans(Tween.TRANS_ELASTIC)
 		_highlight_tween.tween_property(self, "outline_width", animation_outline_width, 0.6)

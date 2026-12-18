@@ -85,3 +85,20 @@ func start_npc_dialogue(npc_id: int, dialogue_resource: DialogueResource) -> boo
 		CONNECT_ONE_SHOT
 	)
 	return true
+
+
+#region animation
+const hover_e: PackedScene = preload("res://scenes/dialog/hover_e.tscn")
+
+
+func toggle_node_hover_e(node: InteractibleBody, toggle_value: bool = true) -> void:
+	if toggle_value == false:
+		for child in node.get_children():
+			if child is HoverE:
+				child.hover(false)
+	else:
+		var inst = hover_e.instantiate() as HoverE
+		inst.position = node.get_e_position()
+		node.add_child(inst)
+		inst.hover(true)
+#endregion

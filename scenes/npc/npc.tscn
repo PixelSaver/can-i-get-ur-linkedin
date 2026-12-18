@@ -333,7 +333,7 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="NPC" type="RigidBody2D" unique_id=63528861 node_paths=PackedStringArray("nav_agent", "state_machine", "sprite")]
+[node name="NPC" type="RigidBody2D" unique_id=63528861 node_paths=PackedStringArray("nav_agent", "state_machine", "sprite", "e_marker")]
 collision_layer = 12
 mass = 10.0
 physics_material_override = SubResource("PhysicsMaterial_sugp2")
@@ -346,6 +346,7 @@ nav_agent = NodePath("NavigationAgent2D")
 state_machine = NodePath("NPCStateMachine")
 sprite = NodePath("AnimatedSprite2D")
 animation_outline_width = 1.0
+e_marker = NodePath("EPosition")
 metadata/_custom_type_script = "uid://b4ssan1s231bg"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1679891808]
@@ -383,3 +384,6 @@ movement_component = NodePath("../MovementComponent")
 script = ExtResource("5_woxlu")
 npc = NodePath("..")
 metadata/_custom_type_script = "uid://5mdwf3kehc8o"
+
+[node name="EPosition" type="Marker2D" parent="." unique_id=421667398]
+position = Vector2(0, -21)

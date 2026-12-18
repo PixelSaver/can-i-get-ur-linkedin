@@ -15,6 +15,7 @@ shader_parameter/outline_tint = Color(1, 1, 1, 0.5882353)
 shader_parameter/atlas_region_pos = Vector2(0, 0)
 shader_parameter/atlas_region_size = Vector2(32, 32)
 shader_parameter/draw_size = Vector2(32, 32)
+shader_parameter/uv_orientation = Vector2(1, 1)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8t4cp"]
 atlas = ExtResource("1_cc4hm")
@@ -131,3 +132,6 @@ metadata/_custom_type_script = "uid://bkuor7uml8g7g"
 [node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="." unique_id=879996387]
 vertices = PackedVector2Array(-3, -7, 21, -7, 21, 7, -3, 7)
 affect_navigation_mesh = true
+
+[node name="EPosition" type="Marker2D" parent="." unique_id=2025349581]
+position = Vector2(8, -17)
