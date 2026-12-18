@@ -33,6 +33,7 @@
 % {{npc.first_name}}: a right way to do work implies there's a left way. i'm going to find it
 % {{npc.first_name}}: [shake]work hard, they said. chase your dreams, they said.[/shake]
 % {{npc.first_name}}: ai took my dog. my job, wife, and kids too, but how could he take my dog?
+$> RelationshipManager.change_friendship(npc_id, 2)
 => END
 
 ~ personality
@@ -63,7 +64,6 @@ if npc.personality == null
 
 
 ~ high_impulsiveness
-% {{npc.first_name}}: almost got caught playing [[stardew valley|minecraft|valorant|tic-tac-toe|with my food|in the pool|league|resident evil]] the other day
 % {{npc.first_name}}: just a few hundred off the company card, who's to say it was me?
 => END
 
@@ -74,17 +74,27 @@ if npc.personality == null
 
 
 ~ high_jealousy
-
+% [if RelationshipManager.get_total_friendship() - RelationshipManager.get_friendship(npc_id) >= 50] {{npc.first_name}}: [[oh|huh|right|yeah]], you've been [[talking|hanging out|getting lunch]] with the others [[a lot|quite a bit|pretty often]] [[lately|this week|these days]][[.|, huh?|...]] [[i noticed|just an observation|kinda hard to miss]][[.|...|, that's all.]]
+% [if RelationshipManager.get_total_friendship() - RelationshipManager.get_friendship(npc_id) >= 100] {{npc.first_name}}: [[oh|huh|wow|well]], you've [[really |sure |definitely |]]been [[making|finding|collecting]] [[new|more]] friends [[lately|recently|this week|already]], [[huh|yeah|right]]? [[hope|guess]] you [[still |at least |]]remember me[[.|...|?]]
+% [if RelationshipManager.get_total_friendship() - RelationshipManager.get_friendship(npc_id) >= 150] {{npc.first_name}}: you've [[made|become]] friends with so many other people... i kinda liked having you all to myself  [$> RelationshipManager.change_friendship(npc_id, -3)]
+% {{npc.first_name}}: [[next time|tomorrow|at lunch]], you could [[sit with me|come say hi first|save me a spot]] too, yk.
+% {{npc.first_name}}: [[wait|hold on|sorry]], that [[guy|girl|person|intern]]'s [[plant|assignemnt|intern work|presentation]] got more [[compliments|attention|recognition]] than my [[report|presentation|entire project]]?
+$> RelationshipManager.change_friendship(npc_id, -3)
 => END
 
 
 ~ low_jealousy
-
+% {{npc.first_name}}: [[oh nice|that's cool|good for them]], they got the [[corner desk|good chair|window seat]].
+% {{npc.first_name}}: heard [[someone|one of my coworkers|the new hire]] got [[a raise|a promotion|employee of the month]]. [[that's pretty cool|they earned it|i'm happy for them]].
+$> RelationshipManager.change_friendship(npc_id, 2)
 => END
 
 
 ~ high_extraversion
-
+% {{npc.first_name}}: [[hey|heyy|hi|hiii|hello|oh hey|yo|howdy|hey twin!|twinn|wsp|twin|hola]][[!|!!|!!!| :P| :D| :3| uwu| ^o^| ^u^| (^-^)| meow| o7]]
+% {{npc.first_name}}: [[it's|things are|the office is]] [[so|way too|weirdly|kinda|suspiciously|a little too]] [[quiet|silent|calm|still|dead]] [[in here|around here|on this floor|around the office|over here]] [[today|right now|this morning|this afternoon|for once]]
+% {{npc.first_name}}: [[brb|one sec|gimme a sec]], gonna [[say hi to everyone|go bother my friends|go find ppl to motivate]] [[real quick|for a bit|before i lock in]]
+$> RelationshipManager.change_friendship(npc_id, 3)
 => END
 
 
@@ -95,7 +105,7 @@ if npc.personality == null
 % {{npc.first_name}}: that [[conference|meeting|assembly|session]] [[could've|should've]] been an [[email|sticky note message]]
 % {{npc.first_name}}: my [[area|corner|desk|table|cubicle|station]]'s [[pretty good|actually perfect|kind of underrated]]. nobody comes [[over|]] unless [[they're lost|they need a stapler|i took their stapler|the stapler's missing|no one else has a stapler]]
 % {{npc.first_name}}: wanna [[sit here|look out the window|get some air]] for [[a minute|a bit|like five minutes]]? we can just [[hang out|be quiet|watch people miss their parking spots|sit]]
-$> RelationshipManager.change_friendship(npc_id, 2)
+$> RelationshipManager.change_friendship(npc_id, 1)
 => END
 
 ~ high_busyness
@@ -106,5 +116,6 @@ $> RelationshipManager.change_friendship(npc_id, 2)
 
 
 ~ low_busyness
-
+% {{npc.first_name}}: [[almost]] got caught [[playing|on]] [[stardew valley|minecraft|valorant|tic-tac-toe|with my food|in the pool|league|resident evil]] [[the other day|this morning|last [[afternoon|evening|lunch|break|morning]]]] [[lol|lmao|haha|hahahah|ROFLL|smh|hahaha|]]
+$> RelationshipManager.change_friendship(npc_id, 2)
 => END
