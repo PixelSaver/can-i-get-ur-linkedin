@@ -81,6 +81,7 @@ offset_transform_scale = Vector2(0.25, 0.25)
 script = ExtResource("1_53dgn")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1115671594]
+self_modulate = Color(1.952, 1.72, 1.832, 1)
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
@@ -93,8 +94,11 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = 1.0
+offset_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_colors/default_color = Color(0.2509804, 0.2509804, 0.34901962, 1)
 bbcode_enabled = true
 text = "[font bt=5][font_size=20] [/font_size][font_size=25]E"
 fit_content = true
@@ -106,6 +110,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="TextureRect2" type="TextureRect" parent="." unique_id=669594978]
+self_modulate = Color(1.951586, 1.7203654, 1.8322463, 1)
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
@@ -118,8 +123,11 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = 1.0
+offset_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_colors/default_color = Color(0.2509804, 0.2509804, 0.34901962, 1)
 bbcode_enabled = true
 text = "[font bt=][font_size=20] [/font_size][font_size=25]E"
 fit_content = true
