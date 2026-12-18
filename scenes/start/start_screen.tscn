@@ -139,7 +139,7 @@ size_flags_horizontal = 3
 size_flags_stretch_ratio = 1.4
 theme_override_constants/margin_left = 15
 theme_override_constants/margin_top = 15
-theme_override_constants/margin_right = 15
+theme_override_constants/margin_right = 12
 theme_override_constants/margin_bottom = 0
 
 [node name="VBoxContainer2" type="VBoxContainer" parent="ScaleContainer/Control/MarginContainer/HBoxContainer/MarginContainer" unique_id=1474592653]
@@ -153,7 +153,7 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_placeholder_color = Color(0, 0, 0, 0.25490198)
 theme_override_styles/normal = SubResource("StyleBoxFlat_caj3f")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_caj3f")
-placeholder_text = "first name last name"
+placeholder_text = "your name here (click)"
 flat = true
 
 [node name="HBoxContainer" type="HBoxContainer" parent="ScaleContainer/Control/MarginContainer/HBoxContainer/MarginContainer/VBoxContainer2" unique_id=2098733900]
@@ -172,7 +172,8 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_placeholder_color = Color(0, 0, 0, 0.25490198)
 theme_override_styles/normal = SubResource("StyleBoxFlat_mwmi3")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_ltrpm")
-placeholder_text = "your bio here"
+placeholder_text = "your bio here 
+no, really."
 context_menu_enabled = false
 emoji_menu_enabled = false
 

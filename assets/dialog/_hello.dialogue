@@ -4,16 +4,16 @@
 - Suggest a weird photo => photo
 - Ask them to leave their shift early => shift
 - End the conversation 
-	You: [[Bye.|Goodbye.|Oops.|Adios.]]
+	{{Global.player_name}}: [[Bye.|Goodbye.|Oops.|Adios.]]
 	=> END
 
 ~ group
-You: Want to meet my people?
+{{Global.player_name}}: Want to meet my people?
 if RelationshipManager.get_friendship(npc_id) <= -35:
 	{{npc.first_name}}: So you can make me the punchline again? [[No|Absolutely not|Forget about it]].
 	- Back off
 	- Apologize
-		You: I made you the joke last time. That was mean. I'm sorry.
+		{{Global.player_name}}: I made you the joke last time. That was mean. I'm sorry.
 		{{npc.first_name}}: Thanks for saying it. I'm still not coming.
 		$> RelationshipManager.change_friendship(npc_id, 1 + roll_dice(2))
 else:
@@ -23,46 +23,46 @@ else:
 		{{npc.first_name}}: Maybe bring one over? Looks like too many people...
 	- Take them up on their offer
 		if npc.personality.extraversion >= 0.6:
-			You: Hey, we've got seats over here!
+			{{Global.player_name}}: Hey, we've got seats over here!
 			{{npc.first_name}}: I'll pull up another chair.
 		else:
-			You: I'll grab one, just one.
+			{{Global.player_name}}: I'll grab one, just one.
 			{{npc.first_name}}: Cool, cool. See you then.
 		$> RelationshipManager.change_friendship(npc_id, 1 + roll_dice(2))
 	- Leave it
-		You: No rush. [[I'll catch you later|I'll see you later|Bye now|Bye bye]].
+		{{Global.player_name}}: No rush. [[I'll catch you later|I'll see you later|Bye now|Bye bye]].
 => END
 
 ~ photo
-You: Want to take a photo where we pose like chickens?
+{{Global.player_name}}: Want to take a photo where we pose like chickens?
 if npc.personality.openness >= 0.6:
 	{{npc.first_name}}: Only if I get to be the one in front.
 else:
 	{{npc.first_name}}: Let's get a normal one first... We don't have a single good one yet.
 - Go with their idea
 	if npc.personality.openness >= 0.6:
-		You: You got it. Up close and personal!
+		{{Global.player_name}}: You got it. Up close and personal!
 	else:
-		You: Fair. Can you check if I'm in frame?
+		{{Global.player_name}}: Fair. Can you check if I'm in frame?
 	$> RelationshipManager.change_friendship(npc_id, 4 + roll_dice(3))
 => END
 
 ~ shift
-You: Want to play hooky and grab fries?
+{{Global.player_name}}: Want to play hooky and grab fries?
 if npc.personality.conscientiousness >= 0.6:
 	{{npc.first_name}}: I told the boss I'd stay till nine. Bring fries here?
 else:
 	{{npc.first_name}}: Maybe I can slip by if I do work fast enough... Help me out?
 - Help make it work
 	if npc.personality.conscientiousness >= 0.6:
-		You: I'll bring enough for the both of us.
+		{{Global.player_name}}: I'll bring enough for the both of us.
 		{{npc.first_name}}: Extra ketchup if they've got it.
 	else:
-		You: If we can't make it, at least you got your work done.
+		{{Global.player_name}}: If we can't make it, at least you got your work done.
 		{{npc.first_name}}: Deal. Thanks, by the way.
 	$> RelationshipManager.change_friendship(npc_id, 5 + roll_dice(3))
 - Tell them to just leave
-	You: Oh come on, the fries are waiting!
+	{{Global.player_name}}: Oh come on, the fries are waiting!
 	{{npc.first_name}}: I'm getting paid for this job. Go without me.
 	$> RelationshipManager.change_friendship(npc_id, -3 - roll_dice(2))
 => END
@@ -70,7 +70,7 @@ else:
 if RelationshipManager.has_flag(npc_id, "wants_space")
 	{{npc.first_name}}: Oh. It's you.
 	- I'm sorry I snapped at you.
-		You: That was rude. You didn't deserve it.
+		{{Global.player_name}}: That was rude. You didn't deserve it.
 		$> RelationshipManager.set_flag(npc_id, "wants_space", false)
 		$> RelationshipManager.change_friendship(npc_id, 2)
 		{{npc.first_name}}: Thanks for saying that. Let's start over another time.
@@ -80,13 +80,13 @@ if RelationshipManager.has_flag(npc_id, "wants_space")
 {{npc.first_name}}: [[Hi|Hello|Howdy]].
 - Say hi
 	if RelationshipManager.has_flag(npc_id, "introduced")
-		You: Hey, good to see you again,  {{npc.first_name}}.
+		{{Global.player_name}}: Hey, good to see you again,  {{npc.first_name}}.
 		if RelationshipManager.get_friendship(npc_id) >= 60
 			{{npc.first_name}}: There you are. I was looking for you.
 		else
 			{{npc.first_name}}: Hey! How's it going?
 	else
-		You: Hey, I don't think we've met.
+		{{Global.player_name}}: Hey, I don't think we've met.
 		$> RelationshipManager.set_flag(npc_id, "introduced", true)
 
 => END
