@@ -1,0 +1,14 @@
+[remap]
+
+importer="aseprite_wizard.plugin.noop"
+type="PackedDataContainer"
+uid="uid://dh0h3wuewkoqq"
+path="res://.godot/imported/linkedin_page.aseprite-f4423871640154ad3d2f4fe2c1f2c020.res"
+
+[deps]
+
+source_file="res://assets/ui/linkedin_page/linkedin_page.aseprite"
+dest_files=["res://.godot/imported/linkedin_page.aseprite-f4423871640154ad3d2f4fe2c1f2c020.res"]
+
+[params]
+
