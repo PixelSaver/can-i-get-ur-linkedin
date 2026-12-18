@@ -22,11 +22,13 @@ func register_station(station: NPCStation) -> void:
 func get_station(type: NPCStation.Type) -> NPCStation:
 	for index in range(stations.size() - 1, -1, -1):
 		if not is_instance_valid(stations[index]):
-			push_warning("StationManager.get_station: Removing an invalid station from the registry.")
+			push_warning(
+				"StationManager.get_station: Removing an invalid station from the registry."
+			)
 			stations.remove_at(index)
 	var filtered = stations.filter(
-		func(station: NPCStation) -> bool:
-			return station.station_type == type and not station.is_occupied()
+		func(_station: NPCStation) -> bool:
+			return _station.station_type == type and not _station.is_occupied()
 	)
 	if filtered.is_empty():
 		return null

@@ -67,7 +67,7 @@ func consider_favor(current_day: int) -> void:
 	chance += p.extraversion * 0.15
 	chance += p.impulsiveness * 0.1
 	if randf() < chance:
-		m.choose_favor()
+		m.wanted_favor = m.choose_favor()
 
 
 func _credit_work(seconds: float) -> void:

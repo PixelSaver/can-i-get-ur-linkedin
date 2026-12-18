@@ -52,8 +52,9 @@ func get_las_promise() -> Promise:
 func choose_favor() -> Favor:
 	if wanted_favor != null:
 		return wanted_favor
-	var available: Array[Favor] = character.possible_favors
-	available.filter(func(f: Favor) -> bool: return can_request_favor(f))
+	var available: Array[Favor] = character.possible_favors.filter(
+		func(f: Favor) -> bool: return can_request_favor(f)
+	)
 
 	if available.is_empty():
 		return null

@@ -80,7 +80,7 @@ func bubble(node: Node2D, message: String) -> ThoughtBubble:
 	return inst
 
 
-const SMALL_TALK_DIALOG: DialogueResource = preload("res://assets/dialog/hi.dialogue")
+const SMALL_TALK_DIALOG: DialogueResource = preload("res://assets/dialog/revamped_hi.dialogue")
 # const SMALL_TALK_DIALOG: DialogueResource = preload("res://assets/dialog/friendship_test.dialogue")
 var has_dialog := false
 
@@ -92,6 +92,7 @@ func start_npc_dialogue(
 		return null
 	has_dialog = true
 	var character_data := RelationshipManager.get_character(npc_id)
+	var memory := RelationshipManager.get_memory(npc_id)
 	if character_data == null:
 		push_warning("No character registered for ID %s" % npc_id)
 		return null
@@ -102,7 +103,7 @@ func start_npc_dialogue(
 			{
 				"npc_id": npc_id,
 				"npc": character_data,
-				"memory": character_data.memory,
+				"memory": memory,
 				"p": character_data.personality
 			}
 		]

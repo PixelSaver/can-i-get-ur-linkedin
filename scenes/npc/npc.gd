@@ -1,21 +1,70 @@
 @tool
 extends InteractibleBody
 class_name NPC
+enum Accessory {
+	ALL_ACCESSORIES,
+	ANTENNAE,
+	AVIATORS,
+	BANDANA,
+	BOW_BLUE,
+	BOW_GREEN,
+	BOW_PINK,
+	BOWLHAT_GRAY,
+	BOWLHAT_RED,
+	CAT_EARS,
+	CROWN,
+	DAISIES,
+	FLOWERS,
+	HAT,
+	HEADPHONES,
+	PARTYHAT_BLUE,
+	WIZARD,
+}
+const ACCESSORIES: Dictionary[Accessory, Texture2D] = {
+	Accessory.ALL_ACCESSORIES:
+	preload("res://assets/characters/master-npc-char/all accessories.png"),
+	Accessory.ANTENNAE: preload("res://assets/characters/master-npc-char/antannae.png"),
+	Accessory.AVIATORS: preload("res://assets/characters/master-npc-char/aviators.png"),
+	Accessory.BANDANA: preload("res://assets/characters/master-npc-char/bandana.png"),
+	Accessory.BOW_BLUE: preload("res://assets/characters/master-npc-char/bow-blue.png"),
+	Accessory.BOW_GREEN: preload("res://assets/characters/master-npc-char/bow-green.png"),
+	Accessory.BOW_PINK: preload("res://assets/characters/master-npc-char/bow-pink.png"),
+	Accessory.BOWLHAT_GRAY: preload("res://assets/characters/master-npc-char/bowlhat-gray.png"),
+	Accessory.BOWLHAT_RED: preload("res://assets/characters/master-npc-char/bowlhat-red.png"),
+	Accessory.CAT_EARS: preload("res://assets/characters/master-npc-char/cat-ears.png"),
+	Accessory.CROWN: preload("res://assets/characters/master-npc-char/crown.png"),
+	Accessory.DAISIES: preload("res://assets/characters/master-npc-char/daisies.png"),
+	Accessory.FLOWERS: preload("res://assets/characters/master-npc-char/flowers.png"),
+	Accessory.HAT: preload("res://assets/characters/master-npc-char/hat.png"),
+	Accessory.HEADPHONES: preload("res://assets/characters/master-npc-char/headphones.png"),
+	Accessory.PARTYHAT_BLUE: preload("res://assets/characters/master-npc-char/partyhat-blue.png"),
+	Accessory.WIZARD: preload("res://assets/characters/master-npc-char/wizard.png"),
+}
 
 const LOG_NPC_THINKING := true
-const THOUGHTS: DialogueResource = preload("res://assets/dialog/thoughts.dialogue")
 const BUMPED_PLAYER: DialogueResource = preload("res://assets/dialog/bumped_player.dialogue")
 const BUMP_CONTACT_SECONDS := 1.0
 const BUMP_COOLDOWN_MSEC := 4000
+@export var worn_accessories: Array[Accessory] = []:
+	set(val):
+		worn_accessories = val
+		_apply_appearance()
+@export var accessory_parent: Node2D
 
+#TODO apply clothing to the lil buds
+# @export var wear_clothing := false:
+# 	set(val):
+# 		wear_clothing = val
+# 		_apply_appearance()
 @export var npc_id := -1
 @export var nav_agent: NavigationAgent2D
 @export var state_machine: NPCStateMachine
-var _thought_bubble: ThoughtBubble
+# var _thought_bubble: ThoughtBubble
 var _bump_timers: Dictionary[int, SceneTreeTimer] = {}
 var _next_bump_msec := 0
 var memory: NPCMemory
 var _last_direction := Vector2.DOWN
+var _accessory_sprites: Array[Sprite2D] = []
 var t: Tween
 
 
@@ -23,12 +72,41 @@ func _ready() -> void:
 	if not Engine.is_editor_hint():
 		body_entered.connect(_on_body_entered)
 		body_exited.connect(_on_body_exited)
+		RelationshipManager.friendship_changed.connect(_on_friendship_changed)
+	_apply_appearance()
 	var animated_sprite := sprite as AnimatedSprite2D
 	if not is_instance_valid(animated_sprite):
 		return
 	animated_sprite.animation_changed.connect(_sync_sprite_shader)
 	animated_sprite.frame_changed.connect(_sync_sprite_shader)
-	RelationshipManager.friendship_changed.connect(_on_friendship_changed)
+
+
+func add_accessory(a: Accessory) -> void:
+	if not worn_accessories.has(a):
+		worn_accessories.append(a)
+		_apply_appearance()
+
+
+func clear_accessories() -> void:
+	worn_accessories.clear()
+	_apply_appearance()
+
+
+func _apply_appearance() -> void:
+	var animated_sprite := sprite as AnimatedSprite2D
+	if not is_node_ready() or not is_instance_valid(animated_sprite):
+		return
+
+	for overlay in _accessory_sprites:
+		overlay.hide()
+		overlay.queue_free()
+	_accessory_sprites.clear()
+
+	for accessory in worn_accessories:
+		var overlay := Sprite2D.new()
+		overlay.texture = ACCESSORIES[accessory]
+		accessory_parent.add_child(overlay)
+		_accessory_sprites.append(overlay)
 
 
 func _on_friendship_changed(character_id: int, old_value: int, new_value: int) -> void:
@@ -76,11 +154,21 @@ func _sync_animation(velocity: Vector2) -> void:
 	else:
 		facing = "back"
 
-	animated_sprite.flip_h = facing.ends_with("right") and _last_direction.x < 0.0
+	var flip_h := facing.ends_with("right") and _last_direction.x < 0.0
+	animated_sprite.flip_h = flip_h
+	for overlay in _accessory_sprites:
+		overlay.flip_h = flip_h
 	var animation_name := StringName(("walk-" if moving else "idle-") + facing)
 	if animated_sprite.animation != animation_name or not animated_sprite.is_playing():
 		animated_sprite.play(animation_name)
 	animated_sprite.speed_scale = maxf(1.0, self.linear_velocity.length() / 50.0)
+
+	# the accessory stuff
+	var f := animated_sprite.frame
+	if moving:
+		accessory_parent.position.y = 1 if f % 2 == 0 else 0
+	else:
+		accessory_parent.position.y = 1 if f == 1 or f == 2 else 0
 
 
 func initialize_npc(mem: NPCMemory) -> void:
@@ -91,6 +179,7 @@ func initialize_npc(mem: NPCMemory) -> void:
 		push_error("NPC %s is missing it's state machine" % self.name)
 		return
 	memory = mem
+	worn_accessories = mem.character.worn_accessories.duplicate()
 	npc_id = mem.character.id
 	log_thinking("Ready to choose a task.")
 	state_machine.initialize_state_machine(mem)
@@ -125,19 +214,19 @@ func _on_body_exited(body: Node) -> void:
 	_bump_timers.erase(body.get_instance_id())
 
 
-func think(cue: String, interrupt: bool = false) -> void:
+func think(_cue: String, _interrupt: bool = false) -> void:
 	return
-	@warning_ignore("unreachable_code")
-	if Engine.is_editor_hint() or (not interrupt and is_instance_valid(_thought_bubble)):
-		return
-	var line := await DialogueManager.get_next_dialogue_line(THOUGHTS, cue)
-	if line == null or not is_inside_tree():
-		return
-	if is_instance_valid(_thought_bubble):
-		if not interrupt:
-			return
-		_thought_bubble.queue_free()
-	_thought_bubble = Global.bubble(self, line.text)
+	# @warning_ignore("unreachable_code")
+	# if Engine.is_editor_hint() or (not interrupt and is_instance_valid(_thought_bubble)):
+	# 	return
+	# var line := await DialogueManager.get_next_dialogue_line(THOUGHTS, cue)
+	# if line == null or not is_inside_tree():
+	# 	return
+	# if is_instance_valid(_thought_bubble):
+	# 	if not interrupt:
+	# 		return
+	# 	_thought_bubble.queue_free()
+	# _thought_bubble = Global.bubble(self, line.text)
 
 
 ## Writes NPC thoughts to the debug output.

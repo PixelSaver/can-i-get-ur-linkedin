@@ -1,12 +1,19 @@
 class_name CharacterData
 extends Resource
 
+var first: PackedStringArray = (
+	FileAccess.get_file_as_string("res://assets/characters/first.txt").split("\n", false)
+)
+var last: PackedStringArray = (
+	FileAccess.get_file_as_string("res://assets/characters/first.txt").split("\n", false)
+)
 @export var id: int = -1
 @export var first_name: String
 @export var last_name: String
 @export var personality: Personality
 @export var starting_memory: NPCMemory
 @export var possible_favors: Array[Favor]
+@export var worn_accessories: Array[NPC.Accessory] = []
 
 
 func randomize() -> void:
@@ -16,15 +23,20 @@ func randomize() -> void:
 		personality = Personality.new()
 		personality.randomize()
 	if possible_favors.is_empty():
-		FavorDatabase.generate_favors(personality)
+		possible_favors = FavorDatabase.generate_favors(personality)
+
+	var random_queue := NPC.ACCESSORIES.keys()
+	random_queue.shuffle()
+	for i in range(clampi(round(randfn(1.5, 0.5)), 1, random_queue.size())):
+		worn_accessories.append(random_queue[i])
 
 
 #TODO Add the character visual customization
 
 
 func generate_first_name() -> String:
-	return ""
+	return first[randi_range(0, first.size() - 1)]
 
 
 func generate_last_name() -> String:
-	return ""
+	return last[randi_range(0, last.size() - 1)]

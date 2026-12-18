@@ -31,7 +31,7 @@ func interact() -> void:
 	super()
 	if grab_coffee():
 		PromiseManager.perform_action(Favor.Action.GET_COFFEE)
-		SignalBus.cofeee_taken.emit()
+		SignalBus.coffee_taken.emit()
 		Global.bubble(self, "hot coffee!")
 	elif not has_coffee() and brew_coffee():
 		Global.bubble(self, "no coffee, brewing")

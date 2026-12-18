@@ -333,7 +333,7 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="NPC" type="RigidBody2D" unique_id=63528861 node_paths=PackedStringArray("nav_agent", "state_machine", "sprite", "e_marker")]
+[node name="NPC" type="RigidBody2D" unique_id=63528861 node_paths=PackedStringArray("accessory_parent", "nav_agent", "state_machine", "sprite", "e_marker")]
 collision_layer = 12
 mass = 10.0
 physics_material_override = SubResource("PhysicsMaterial_sugp2")
@@ -344,6 +344,7 @@ contact_monitor = true
 max_contacts_reported = 4
 linear_damp = 3.0
 script = ExtResource("1_sspvn")
+accessory_parent = NodePath("AnimatedSprite2D/Node2D")
 nav_agent = NodePath("NavigationAgent2D")
 state_machine = NodePath("NPCStateMachine")
 sprite = NodePath("AnimatedSprite2D")
@@ -359,7 +360,11 @@ shape = SubResource("CircleShape2D_pcwmf")
 material = ExtResource("6_evswx")
 position = Vector2(0, -24)
 sprite_frames = SubResource("SpriteFrames_lvnn6")
-animation = &"walk-right"
+animation = &"idle-back"
+frame = 3
+frame_progress = 0.19898134
+
+[node name="Node2D" type="Node2D" parent="AnimatedSprite2D" unique_id=1788730863]
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=314832486]
 avoidance_enabled = true

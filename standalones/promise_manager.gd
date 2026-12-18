@@ -35,6 +35,15 @@ func accept_favor(npc_id: int, favor: Favor) -> bool:
 	return true
 
 
+func decline_favor(npc_id: int) -> bool:
+	var m := RelationshipManager.get_memory(npc_id)
+	if m == null or m.wanted_favor == null:
+		return false
+	m.wanted_favor = null
+	m.last_favor_declined_day = _current_day
+	return true
+
+
 ## performs action if it's next in the list, otherwise nothing
 func perform_action(action: Favor.Action) -> bool:
 	if active_promise == null:
@@ -75,6 +84,18 @@ func deliver(npc_id: int) -> bool:
 
 
 #region Convenience stuff
+## Accepts the npc's current wanted favor
+func accept_wanted_favor(npc_id: int) -> bool:
+	var m = RelationshipManager.get_memory(npc_id)
+	if not m or not m.wanted_favor:
+		return false
+	if not accept_favor(npc_id, m.wanted_favor):
+		return false
+	m.wanted_favor = null
+	m.last_favor_day = _current_day
+	return true
+
+
 func has_promise_for(npc_id: int) -> bool:
 	return active_promise != null and active_promise.npc_id == npc_id
 

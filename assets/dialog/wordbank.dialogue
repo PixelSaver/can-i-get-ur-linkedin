@@ -131,6 +131,6 @@ $> RelationshipManager.change_friendship(npc_id, 1)
 
 
 ~ low_busyness
-% {{npc.first_name}}: [[almost]] got caught [[playing|on]] [[stardew valley|minecraft|valorant|tic-tac-toe|with my food|in the pool|league|resident evil]] [[the other day|this morning|last [[afternoon|evening|lunch|break|morning]]]] [[lol|lmao|haha|hahahah|ROFLL|smh|hahaha|]]
+% {{npc.first_name}}: [[almost]] got caught [[playing|on]] [[stardew valley|minecraft|valorant|tic-tac-toe|with my food|in the pool|league|resident evil]] [[the other day|this morning|last [[afternoon|evening|lunch|break|morning]] ]] [[lol|lmao|haha|hahahah|ROFLL|smh|hahaha|]]
 $> RelationshipManager.change_friendship(npc_id, 2)
 => END
