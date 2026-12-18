@@ -29,7 +29,7 @@ func reset_run() -> void:
 func accept_favor(npc_id: int, favor: Favor) -> bool:
 	if active_promise != null:
 		return false
-	if favor == null or favor.actions.is_empty():
+	if favor == null or favor.steps.is_empty():
 		return false
 	var memory := RelationshipManager.get_memory(npc_id)
 

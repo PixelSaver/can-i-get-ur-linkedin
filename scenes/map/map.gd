@@ -20,6 +20,7 @@ func _enter_tree() -> void:
 
 
 func _ready() -> void:
+	await get_parent().ready
 	var map_rid := nav_region.get_navigation_map()
 	while NavigationServer2D.map_get_iteration_id(map_rid) == 0:
 		await get_tree().physics_frame

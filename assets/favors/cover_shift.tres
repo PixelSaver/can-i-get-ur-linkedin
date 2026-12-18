@@ -1,6 +1,22 @@
 [gd_resource type="Resource" script_class="Favor" format=3 uid="uid://vdo54i3wj3nh"]
 
 [ext_resource type="Script" uid="uid://ku0yotvy73dj" path="res://scenes/npc/favor.gd" id="1_favor"]
+[ext_resource type="Script" path="res://scenes/npc/favor_step.gd" id="2_step"]
+
+[sub_resource type="Resource" id="FavorStep_1"]
+script = ExtResource("2_step")
+action = 7
+objective = "Finish the invoices at {npc}’s desk"
+
+[sub_resource type="Resource" id="FavorStep_2"]
+script = ExtResource("2_step")
+action = 1
+objective = "Pick up the printout"
+
+[sub_resource type="Resource" id="FavorStep_3"]
+script = ExtResource("2_step")
+action = 4
+objective = "Return to {npc}"
 
 [resource]
 script = ExtResource("1_favor")
@@ -10,7 +26,7 @@ description = "my kid's in the school play. first tree on the left. could you fi
 enabled = false
 minimum_friendship = 15
 requires_trust = true
-actions = Array[int]([7, 1, 4])
+steps = Array[ExtResource("2_step")]([SubResource("FavorStep_1"), SubResource("FavorStep_2"), SubResource("FavorStep_3")])
 friendship_reward = 14
 friendship_failure = -10
 friendship_cancel = -3

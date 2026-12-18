@@ -7,6 +7,8 @@ class_name HUD
 @export_group("Hud tweaks")
 ## Length of one day in seconds
 @export_range(0., 3600,) var length_of_day: float = 30
+var _feedback := ""
+var _feedback_time := 0.
 
 var _day_timer := 0.0
 var _current_day := 0:
@@ -20,19 +22,42 @@ var _current_day := 0:
 func _ready() -> void:
 	Global.hud = self
 	RelationshipManager.friendship_changed.connect(func(_x, _y, _z): update_friendship_label())
-	await get_tree().create_timer(1.0).timeout
+	await get_tree().create_timer(0.3).timeout
+	Global.player.focused_changed.connect(func(_x): update_friendship_label())
+	update_friendship_label()
+	PromiseManager.promise_started.connect(func(_p): update_friendship_label())
+	PromiseManager.promise_progressed.connect(func(_p): update_friendship_label())
+	PromiseManager.promise_resolved.connect(func(_p): update_friendship_label())
+
+
+func _on_friendship_changed(id: int, old_value: int, new_value: int) -> void:
+	var who := RelationshipManager.get_character(id)
+	_feedback = "%s %+d (%d)" % [who.first_name, new_value - old_value, new_value]
+	_feedback_time = 2.5
 	update_friendship_label()
 
 
 func update_friendship_label() -> void:
-	friendship_label.text = (
-		"Total Friendship: %d/%d" % [RelationshipManager.get_total_friendship(), Global.goal]
-	)
+	var lines := PackedStringArray()
+	var total := RelationshipManager.get_total_friendship()
+	lines.append("total friendship: %d/%d" % [total, Global.goal])
+	if _feedback_time > 0.:
+		lines.append(_feedback)
+	elif is_instance_valid(Global.player) and Global.player.focused is NPC:
+		var mem := (Global.player.focused as NPC).memory
+		if mem != null:
+			lines.append("%s: %d" % [mem.character.first_name, mem.friendship])
+	if PromiseManager.active_promise != null:
+		lines.append("\n%s" % PromiseManager.active_promise.get_current_objective())
+	var text := "\n".join(lines)
+	friendship_label.text = text
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	_day_timer += delta
+	if not Global.has_dialog:
+		_day_timer += delta
+		_feedback_time -= delta
 	_current_day = floor(_day_timer / length_of_day)
 	var day_progress = fmod(_day_timer, length_of_day) / length_of_day
 

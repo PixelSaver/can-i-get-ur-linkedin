@@ -4,7 +4,13 @@ class_name Player
 const SPEED = 500.0
 
 @export var interaction_range: Area2D
-var focused: InteractibleBody
+signal focused_changed(new_focus: InteractibleBody)
+var focused: InteractibleBody:
+	set(val):
+		if focused == val:
+			return
+		focused_changed.emit(val)
+		focused = val
 
 var interactibles: Array[InteractibleBody] = []
 

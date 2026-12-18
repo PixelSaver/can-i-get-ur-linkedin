@@ -1,6 +1,17 @@
 [gd_resource type="Resource" script_class="Favor" format=3 uid="uid://qwo8egnmembg"]
 
 [ext_resource type="Script" uid="uid://ku0yotvy73dj" path="res://scenes/npc/favor.gd" id="1_favor"]
+[ext_resource type="Script" path="res://scenes/npc/favor_step.gd" id="2_step"]
+
+[sub_resource type="Resource" id="FavorStep_1"]
+script = ExtResource("2_step")
+action = 5
+objective = "Get the green mystery novel"
+
+[sub_resource type="Resource" id="FavorStep_2"]
+script = ExtResource("2_step")
+action = 4
+objective = "Return to {npc}"
 
 [resource]
 script = ExtResource("1_favor")
@@ -8,7 +19,7 @@ id = &"borrow_book"
 display_name = "last chapter"
 description = "there's a green mystery novel on the break room shelf. could you bring it over? i'm one chapter away from finding out who did it."
 enabled = false
-actions = Array[int]([5, 4])
+steps = Array[ExtResource("2_step")]([SubResource("FavorStep_1"), SubResource("FavorStep_2")])
 friendship_reward = 7
 friendship_failure = -3
 friendship_betrayal = -9

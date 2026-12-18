@@ -33,7 +33,11 @@ func _on_wander_ended(completed: bool) -> void:
 	pause_before_next_task()
 
 
-func _on_task_ended(_task: NPCStateMachine.Task, success: bool) -> void:
+func _on_task_ended(task: NPCStateMachine.Task, success: bool) -> void:
+	if task == _coffee_task:
+		if is_instance_valid(task.destination):
+			StationManager.occupy_station(task.destination as NPCStation, false)
+		_coffee_task = null
 	if not success:
 		pause_before_next_task()
 	elif state_machine.state == NPCStateMachine.State.IDLE:

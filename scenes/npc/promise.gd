@@ -37,14 +37,16 @@ func is_overdue(day: int) -> bool:
 
 
 func is_finished() -> bool:
-	return current_step >= favor.actions.size()
+	return current_step >= favor.steps.size()
 
 
 ## checks whether the next action is indeed given action
 func expects(action: Favor.Action) -> bool:
-	if not is_active() or is_finished():
+	var step := get_current_step()
+	if step == null:
 		return false
-	return favor.actions[current_step] == action
+
+	return step.action == action
 
 
 func advance(action: Favor.Action) -> bool:
@@ -62,6 +64,20 @@ func resolve(result: Status, current_day: int) -> bool:
 	status = result
 	resolved_day = current_day
 	return true
+
+
+func get_current_step() -> FavorStep:
+	if not is_active() or is_finished():
+		return null
+	return favor.steps[current_step]
+
+
+func get_current_objective() -> String:
+	var step := get_current_step()
+	if step == null:
+		return ""
+	var npc := RelationshipManager.get_character(npc_id)
+	return step.objective.format({"npc": npc.first_name})
 
 
 func get_friendship_change() -> int:

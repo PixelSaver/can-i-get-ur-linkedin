@@ -23,5 +23,9 @@ func _ready() -> void:
 	StationManager.register_station(self)
 
 
+func _exit_tree() -> void:
+	StationManager.stations.erase(self)
+
+
 func is_occupied() -> bool:
 	return occupied

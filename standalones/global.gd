@@ -13,8 +13,8 @@ enum Scene {
 }
 const DEFAULT_SCENE = Scene.START
 var current_scene: Scene = Scene.START
-var goal := 1
-var total_days: int = 1
+var goal := 100
+var total_days: int = 7
 
 var scenes: Dictionary[Scene, PackedScene] = {
 	Scene.SPLASH: preload("res://scenes/splash/splash_screen.tscn"),
