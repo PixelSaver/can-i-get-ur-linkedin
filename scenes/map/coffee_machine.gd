@@ -23,8 +23,6 @@ func _on_anim_finished(anim_name: String) -> void:
 		state = CoffeeState.HAS_COFFEE
 		coffee_brewed.emit()
 		Global.bubble(self, "coffee brewed!")
-	elif anim_name == "RESET":
-		state = CoffeeState.NO_COFFEE
 
 
 func interact() -> void:
@@ -49,6 +47,7 @@ func has_coffee() -> bool:
 func grab_coffee() -> bool:
 	if state == CoffeeState.HAS_COFFEE:
 		anim_player.play("RESET")
+		state = CoffeeState.NO_COFFEE
 		return true
 	return false
 

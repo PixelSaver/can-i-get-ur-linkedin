@@ -108,19 +108,21 @@ $> RelationshipManager.change_friendship(npc_id, 3)
 
 
 ~ low_extraversion
-% {{npc.first_name}}: [[finally|oh nice|oh hey]], it's [[quiet|almost empty|just us and the printer]] in here
-% {{npc.first_name}}: [[hey|hi|oh, hi]]. that took me [[three tries|a whole lap around the office|longer than you'd think]]
-% {{npc.first_name}}: best [[snack|lunch|break|eating]] [[location|area|spot|space]] in the [[office|building|entire company]] is [[right over there|right here|behind the cabinets|in the break room|in the corner]]. [[keep it a secret|you didn't hear it from me||]]
-% {{npc.first_name}}: that [[conference|meeting|assembly|session]] [[could've|should've]] been an [[email|sticky note message]]
-% {{npc.first_name}}: my [[area|corner|desk|table|cubicle|station]]'s [[pretty good|actually perfect|kind of underrated]]. nobody comes [[over|]] unless [[they're lost|they need a stapler|i took their stapler|the stapler's missing|no one else has a stapler]]
-% {{npc.first_name}}: wanna [[sit here|look out the window|get some air]] for [[a minute|a bit|like five minutes]]? we can just [[hang out|be quiet|watch people miss their parking spots|sit]]
-- yes
-	{{Global.player_name}}: sure
-	{{npc.first_name}}: great
-- no
-	{{Global.player_name}}: nah, i'm good
-	{{npc.first_name}}: shame...
-$> RelationshipManager.change_friendship(npc_id, 1)
+%
+    {{npc.first_name}}: [[finally|oh nice|oh hey]], it's [[quiet|almost empty|just us and the printer]] in here
+    {{npc.first_name}}: [[hey|hi|oh, hi]]. that took me [[three tries|a whole lap around the office|longer than you'd think]]
+    {{npc.first_name}}: best [[snack|lunch|break|eating]] [[location|area|spot|space]] in the [[office|building|entire company]] is [[right over there|right here|behind the cabinets|in the break room|in the corner]]. [[keep it a secret|you didn't hear it from me||]]
+    {{npc.first_name}}: that [[conference|meeting|assembly|session]] [[could've|should've]] been an [[email|sticky note message]]
+    {{npc.first_name}}: my [[area|corner|desk|table|cubicle|station]]'s [[pretty good|actually perfect|kind of underrated]]. nobody comes [[over|]] unless [[they're lost|they need a stapler|i took their stapler|the stapler's missing|no one else has a stapler]]
+% 
+    {{npc.first_name}}: wanna [[sit here|look out the window|get some air]] for [[a minute|a bit|like five minutes]]? we can just [[hang out|be quiet|watch people miss their parking spots|sit]]
+    - Yes
+        {{Global.player_name}}: sure
+        {{npc.first_name}}: great
+        $> RelationshipManager.change_friendship(npc_id, 1)
+    - No
+        {{Global.player_name}}: nah, i'm good
+        {{npc.first_name}}: shame...
 => END
 
 ~ high_busyness

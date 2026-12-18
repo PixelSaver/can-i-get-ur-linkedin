@@ -60,17 +60,11 @@ func perform_action(action: Favor.Action) -> bool:
 
 
 func cancel_active_promise() -> bool:
-	if active_promise == null:
-		return false
-	active_promise.resolve(Promise.Status.CANCELLED, _current_day)
-	return true
+	return resolve(Promise.Status.CANCELLED)
 
 
 func betray_active_promise() -> bool:
-	if active_promise == null:
-		return false
-	active_promise.resolve(Promise.Status.BETRAYED, _current_day)
-	return true
+	return resolve(Promise.Status.BETRAYED)
 
 
 ## end a promise with a status

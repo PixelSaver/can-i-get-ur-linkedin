@@ -48,7 +48,8 @@ func update_friendship_label() -> void:
 		if mem != null:
 			lines.append("%s: %d" % [mem.character.first_name, mem.friendship])
 	if PromiseManager.active_promise != null:
-		lines.append("\n%s" % PromiseManager.active_promise.get_current_objective())
+		lines.append("%s" % PromiseManager.active_promise.get_current_objective())
+		lines.append("due day %s" % PromiseManager.active_promise.deadline_day)
 	var text := "\n".join(lines)
 	friendship_label.text = text
 
@@ -57,7 +58,10 @@ func update_friendship_label() -> void:
 func _process(delta: float) -> void:
 	if not Global.has_dialog:
 		_day_timer += delta
-		_feedback_time -= delta
+		if _feedback_time > 0:
+			_feedback_time -= delta
+			if _feedback_time <= 0:
+				update_friendship_label()
 	_current_day = floor(_day_timer / length_of_day)
 	var day_progress = fmod(_day_timer, length_of_day) / length_of_day
 

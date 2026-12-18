@@ -72,6 +72,18 @@ func consider_favor(current_day: int) -> void:
 	chance += p.impulsiveness * 0.1
 	if randf() < chance:
 		m.wanted_favor = m.choose_favor()
+		Global.bubble(
+			npc,
+			(
+				[
+					"kinda need something",
+					"someone should talk to me",
+					"wish someone woudl help me",
+					"help would be nice"
+				]
+				. pick_random()
+			)
+		)
 
 
 func _credit_work(seconds: float) -> void:
