@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Favor" format=3 uid="uid://cj77sfb0o2xwc"]
+
+[ext_resource type="Script" uid="uid://ku0yotvy73dj" path="res://scenes/npc/favor.gd" id="1_favor"]
+
+[resource]
+script = ExtResource("1_favor")
+id = &"get_signature"
+display_name = "peace and quiet"
+description = "i'm trying to get one room where nobody takes calls. print my petition, convince our loudest coworker to sign, and bring it back."
+enabled = false
+minimum_friendship = 6
+actions = Array[int]([1, 10, 4])
+days_to_complete = 2
+friendship_reward = 11
+friendship_failure = -4
+friendship_betrayal = -10

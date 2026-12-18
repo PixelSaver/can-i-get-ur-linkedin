@@ -6,6 +6,7 @@ extends Resource
 @export var last_name: String
 @export var personality: Personality
 @export var starting_memory: NPCMemory
+@export var possible_favors: Array[Favor]
 
 
 func randomize() -> void:
@@ -14,6 +15,8 @@ func randomize() -> void:
 	if not personality:
 		personality = Personality.new()
 		personality.randomize()
+	if possible_favors.is_empty():
+		FavorDatabase.generate_favors(personality)
 
 
 #TODO Add the character visual customization

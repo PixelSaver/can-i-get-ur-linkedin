@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Favor" format=3 uid="uid://kgnhxsa1n07k"]
+
+[ext_resource type="Script" uid="uid://ku0yotvy73dj" path="res://scenes/npc/favor.gd" id="1_favor"]
+
+[resource]
+script = ExtResource("1_favor")
+id = &"peace_offering"
+display_name = "messenger"
+description = "i snapped at someone in the meeting. could you take them a coffee and tell them i'm sorry? let me know if they're ready to talk."
+enabled = false
+minimum_friendship = 8
+actions = Array[int]([0, 9, 4])
+friendship_reward = 9
+friendship_betrayal = -14

@@ -1,0 +1,77 @@
+## Quest class, stores status and deadline, as well as
+## favor and npc
+class_name Promise
+extends Resource
+enum Status {
+	ACTIVE,
+	COMPLETED,
+	FAILED,
+	CANCELLED,
+	BETRAYED,
+}
+
+@export var favor: Favor
+@export var npc_id := -1
+@export var status: Status = Status.ACTIVE
+@export var current_step := 0
+@export var started_day := 0
+@export var deadline_day := 0
+@export var resolved_day := -1
+
+
+static func create(req_favor: Favor, req_id: int, current_day: int) -> Promise:
+	var promise := Promise.new()
+	promise.favor = req_favor
+	promise.npc_id = req_id
+	promise.started_day = current_day
+	promise.deadline_day = current_day + req_favor.days_to_complete
+	return promise
+
+
+func is_active() -> bool:
+	return status == Status.ACTIVE
+
+
+func is_overdue(day: int) -> bool:
+	return is_active() and day > deadline_day
+
+
+func is_finished() -> bool:
+	return current_step >= favor.actions.size()
+
+
+## checks whether the next action is indeed given action
+func expects(action: Favor.Action) -> bool:
+	if not is_active() or is_finished():
+		return false
+	return favor.actions[current_step] == action
+
+
+func advance(action: Favor.Action) -> bool:
+	if not expects(action):
+		return false
+	current_step += 1
+	return true
+
+
+func resolve(result: Status, current_day: int) -> bool:
+	if not is_active() or result == Status.ACTIVE:
+		return false
+	if result == Status.COMPLETED and not is_finished():
+		return false
+	status = result
+	resolved_day = current_day
+	return true
+
+
+func get_friendship_change() -> int:
+	match status:
+		Status.COMPLETED:
+			return favor.friendship_reward
+		Status.FAILED:
+			return favor.friendship_failure
+		Status.CANCELLED:
+			return favor.friendship_cancel
+		Status.BETRAYED:
+			return favor.friendship_betrayal
+	return 0

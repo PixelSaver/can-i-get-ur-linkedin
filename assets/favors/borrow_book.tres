@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Favor" format=3 uid="uid://qwo8egnmembg"]
+
+[ext_resource type="Script" uid="uid://ku0yotvy73dj" path="res://scenes/npc/favor.gd" id="1_favor"]
+
+[resource]
+script = ExtResource("1_favor")
+id = &"borrow_book"
+display_name = "last chapter"
+description = "there's a green mystery novel on the break room shelf. could you bring it over? i'm one chapter away from finding out who did it."
+enabled = false
+actions = Array[int]([5, 4])
+friendship_reward = 7
+friendship_failure = -3
+friendship_betrayal = -9

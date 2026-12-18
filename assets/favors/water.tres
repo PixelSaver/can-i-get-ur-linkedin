@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Favor" format=3 uid="uid://v1qkmieb8poe"]
+
+[ext_resource type="Script" uid="uid://ku0yotvy73dj" path="res://scenes/npc/favor.gd" id="1_favor"]
+
+[resource]
+script = ExtResource("1_favor")
+id = &"water"
+display_name = "thirsty"
+description = "i've been practicing this speech all morning and now i sound like a door hinge. grab me some water from the cooler?"
+enabled = false
+minimum_friendship = -5
+repeatable = true
+actions = Array[int]([6, 4])
+friendship_reward = 4
+friendship_failure = -3
+friendship_cancel = -1
+friendship_betrayal = -6

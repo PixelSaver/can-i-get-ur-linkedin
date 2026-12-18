@@ -6,3 +6,5 @@ signal test(test: bool)
 signal trash_taken_out
 @warning_ignore("unused_signal")
 signal coffee_taken
+@warning_ignore("unused_signal")
+signal day_changed(new_day: int)

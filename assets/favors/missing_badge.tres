@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Favor" format=3 uid="uid://c7punpcuhpc7a"]
+
+[ext_resource type="Script" uid="uid://ku0yotvy73dj" path="res://scenes/npc/favor.gd" id="1_favor"]
+
+[resource]
+script = ExtResource("1_favor")
+id = &"missing_badge"
+display_name = "lost item"
+description = "my badge went in the bin with my lunch bag. look for the blue clip. and please, nobody else needs to see those bangs."
+minimum_friendship = 5
+actions = Array[int]([2, 4])
+friendship_reward = 10
+friendship_failure = -6

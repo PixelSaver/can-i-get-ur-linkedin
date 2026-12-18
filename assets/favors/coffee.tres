@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Favor" format=3 uid="uid://con3lj0a1xeoy"]
+
+[ext_resource type="Script" uid="uid://ku0yotvy73dj" path="res://scenes/npc/favor.gd" id="1_favor"]
+
+[resource]
+script = ExtResource("1_favor")
+id = &"coffee"
+display_name = "cuppa joe"
+description = "i've been staring at this spreadsheet so long the cells are moving. can you brew me a coffee and bring it back?"
+repeatable = true
+actions = Array[int]([0, 4])
+friendship_reward = 5
+friendship_failure = -4
+friendship_cancel = -1
+friendship_betrayal = -6

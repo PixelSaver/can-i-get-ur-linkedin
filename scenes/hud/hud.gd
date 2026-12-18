@@ -1,7 +1,6 @@
 extends CanvasLayer
 class_name HUD
 
-signal day_changed(new_days: int)
 @export_subgroup("Nodes")
 @export var friendship_label: RichTextLabel
 @export var time_label: RichTextLabel
@@ -15,7 +14,7 @@ var _current_day := 0:
 		if _current_day == val:
 			return
 		_current_day = val
-		day_changed.emit(val)
+		SignalBus.day_changed.emit(val)
 
 
 func _ready() -> void:

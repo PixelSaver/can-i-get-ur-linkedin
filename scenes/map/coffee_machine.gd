@@ -22,17 +22,24 @@ func _on_anim_finished(anim_name: String) -> void:
 	if anim_name == "coffee":
 		state = CoffeeState.HAS_COFFEE
 		coffee_brewed.emit()
+		Global.bubble(self, "coffee brewed!")
 	elif anim_name == "RESET":
 		state = CoffeeState.NO_COFFEE
 
 
 func interact() -> void:
 	super()
-	if state == CoffeeState.NO_COFFEE:
-		anim_player.play("coffee")
-	elif state == CoffeeState.HAS_COFFEE:
-		SignalBus.coffee_taken.emit()
-		anim_player.play("RESET")
+	if grab_coffee():
+		PromiseManager.perform_action(Favor.Action.GET_COFFEE)
+		SignalBus.cofeee_taken.emit()
+		Global.bubble(self, "hot coffee!")
+	elif not has_coffee() and brew_coffee():
+		Global.bubble(self, "no coffee, brewing")
+	# if state == CoffeeState.NO_COFFEE:
+	# 	anim_player.play("coffee")
+	# elif state == CoffeeState.HAS_COFFEE:
+	# 	SignalBus.coffee_taken.emit()
+	# 	anim_player.play("RESET")
 
 
 func has_coffee() -> bool:

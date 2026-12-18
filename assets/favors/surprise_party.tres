@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Favor" format=3 uid="uid://i0ej2wealhch"]
+
+[ext_resource type="Script" uid="uid://ku0yotvy73dj" path="res://scenes/npc/favor.gd" id="1_favor"]
+
+[resource]
+script = ExtResource("1_favor")
+id = &"surprise_party"
+display_name = "birthday "
+description = "the cake's stuck in the elevator. keep the birthday kid talking until we get it out, then come give me the all clear. no spoilers!"
+enabled = false
+minimum_friendship = 10
+requires_trust = true
+actions = Array[int]([12, 4])
+friendship_reward = 9
+friendship_failure = -4
+friendship_cancel = -1
+friendship_betrayal = -12

@@ -1,0 +1,88 @@
+extends Node
+
+signal promise_started(p: Promise)
+signal promise_progressed(p: Promise)
+signal promise_resolved(p: Promise)
+
+var active_promise: Promise
+var _current_day := 0
+
+
+func _ready() -> void:
+	SignalBus.day_changed.connect(_on_day_changed)
+
+
+func _on_day_changed(new_day: int) -> void:
+	_current_day = new_day
+	if active_promise == null:
+		return
+	if active_promise.is_overdue(new_day):
+		resolve(Promise.Status.FAILED)
+
+
+## check if npc can accept favor, and accept if can
+func accept_favor(npc_id: int, favor: Favor) -> bool:
+	if active_promise != null:
+		return false
+	if favor == null or favor.actions.is_empty():
+		return false
+	var memory := RelationshipManager.get_memory(npc_id)
+
+	if memory == null or not memory.can_request_favor(favor):
+		return false
+	active_promise = Promise.create(favor, npc_id, _current_day)
+	promise_started.emit(active_promise)
+	return true
+
+
+## performs action if it's next in the list, otherwise nothing
+func perform_action(action: Favor.Action) -> bool:
+	if active_promise == null:
+		return false
+	if not active_promise.advance(action):
+		return false
+	promise_progressed.emit(active_promise)
+	return true
+
+
+## end a promise with a status
+func resolve(status: Promise.Status) -> bool:
+	if active_promise == null:
+		return false
+	var promise := active_promise
+	var memory := RelationshipManager.get_memory(promise.npc_id)
+	if memory == null or not promise.resolve(status, _current_day):
+		return false
+
+	active_promise = null
+	memory.promise_history.append(promise)
+	if status == Promise.Status.BETRAYED:
+		memory.trust_broken = true
+	var delta = promise.get_friendship_change()
+	RelationshipManager.change_friendship(promise.npc_id, delta)
+	promise_resolved.emit(promise)
+	return true
+
+
+func deliver(npc_id: int) -> bool:
+	if active_promise == null:
+		return false
+	if active_promise.npc_id != npc_id:
+		return false
+	if not perform_action(Favor.Action.RETURN_TO_NPC):
+		return false
+	return resolve(Promise.Status.COMPLETED)
+
+
+#region Convenience stuff
+func has_promise_for(npc_id: int) -> bool:
+	return active_promise != null and active_promise.npc_id == npc_id
+
+
+func can_deliver(npc_id: int) -> bool:
+	return has_promise_for(npc_id) and active_promise.expects(Favor.Action.RETURN_TO_NPC)
+
+
+func is_doing(favor: Favor) -> bool:
+	return active_promise != null and active_promise.favor.id == favor.id
+#endregion

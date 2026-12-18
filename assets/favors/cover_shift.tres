@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Favor" format=3 uid="uid://vdo54i3wj3nh"]
+
+[ext_resource type="Script" uid="uid://ku0yotvy73dj" path="res://scenes/npc/favor.gd" id="1_favor"]
+
+[resource]
+script = ExtResource("1_favor")
+id = &"cover_shift"
+display_name = "clocked in locked out"
+description = "my kid's in the school play. first tree on the left. could you finish the invoices at my desk and print the totals before i get back?"
+enabled = false
+minimum_friendship = 15
+requires_trust = true
+actions = Array[int]([7, 1, 4])
+friendship_reward = 14
+friendship_failure = -10
+friendship_cancel = -3
+friendship_betrayal = -20

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Favor" format=3 uid="uid://by8ljiug7qvs2"]
+
+[ext_resource type="Script" uid="uid://ku0yotvy73dj" path="res://scenes/npc/favor.gd" id="1_favor"]
+
+[resource]
+script = ExtResource("1_favor")
+id = &"print_report"
+display_name = "printer report"
+description = "the projector died. grab my pitch from the printer? my name's on the last page. make sure it stays there."
+actions = Array[int]([1, 4])
+friendship_failure = -7
+friendship_betrayal = -18
