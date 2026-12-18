@@ -65,7 +65,7 @@ func bubble(node: Node2D, message: String) -> ThoughtBubble:
 	return inst
 
 
-const SMALL_TALK_DIALOG: DialogueResource = preload("res://assets/dialog/wordbank.dialogue")
+const SMALL_TALK_DIALOG: DialogueResource = preload("res://assets/dialog/hi.dialogue")
 # const SMALL_TALK_DIALOG: DialogueResource = preload("res://assets/dialog/friendship_test.dialogue")
 var has_dialog := false
 

@@ -403,8 +403,6 @@ grow_vertical = 2
 
 [node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/Control" unique_id=604290219]
 layout_mode = 0
-offset_right = 21.0
-offset_bottom = 15.0
 offset_right = 8.0
 offset_bottom = 8.0
 offset_transform_enabled = true

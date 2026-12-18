@@ -8,18 +8,11 @@ import "uid://xo8n7u3quc3f" as convos
 	=> talk
 	
 ~ talk
-% 
-	=>< wordbank/general
+#% 
+#	=>< wordbank/general
 % 
 	=>< wordbank/personality
-#%
-#	=>< convos/general
-#% 
-#	=>< wordbank/general
-#	=> convos/general
-#% 
-#	=>< wordbank/general
-#	=> convos/general
+
 => END
 ##
 ##

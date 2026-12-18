@@ -115,6 +115,8 @@ func _on_body_entered(body: Node) -> void:
 	think("bumped", true)
 	if body is Player:
 		var b := Global.start_npc_dialogue(npc_id, BUMPED_PLAYER)
+		if not b:
+			return
 		state_machine.hold_movement()
 		b.dialogue_ended.connect(func(_r): state_machine.resume_movement())
 
