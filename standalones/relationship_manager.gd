@@ -46,6 +46,13 @@ func get_friendship(npc_id: int) -> int:
 	return memory.friendship if memory != null else 0
 
 
+func get_total_friendship() -> int:
+	var out := 0
+	for memory in memory_by_id.values():
+		out += memory.friendship
+	return out
+
+
 func get_character(npc_id) -> CharacterData:
 	var memory := get_memory(npc_id)
 	return memory.character if memory != null else CharacterData.new()
