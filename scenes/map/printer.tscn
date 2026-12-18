@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cbefvdx0ufe8a"]
 
-[ext_resource type="Script" uid="uid://b4ssan1s231bg" path="res://scenes/map/interactible.gd" id="1_flvk1"]
+[ext_resource type="Script" uid="uid://bxni0mx05r8p6" path="res://scenes/map/printer.gd" id="1_wuikd"]
 [ext_resource type="Script" uid="uid://bkuor7uml8g7g" path="res://scenes/npc/npc_station.gd" id="3_vyvaj"]
 [ext_resource type="Texture2D" uid="uid://b02tc5ni1jmy0" path="res://assets/tilesets/Modern_Office_Revamped_v1.2/Modern_Office_16x16.png" id="3_wuikd"]
 
@@ -12,7 +12,7 @@ collision_layer = 0
 collision_mask = 0
 can_sleep = false
 freeze = true
-script = ExtResource("1_flvk1")
+script = ExtResource("1_wuikd")
 sprite = NodePath("CollisionShape2D/Sprite2D")
 e_marker = NodePath("EPosition")
 metadata/_custom_type_script = "uid://b4ssan1s231bg"

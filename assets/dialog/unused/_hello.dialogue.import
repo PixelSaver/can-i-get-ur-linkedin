@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://r4wyd3hs4s73"
+path="res://.godot/imported/_hello.dialogue-7bc8e79105ae61a9a9e80c48202086db.tres"
+
+[deps]
+
+source_file="res://assets/dialog/unused/_hello.dialogue"
+dest_files=["res://.godot/imported/_hello.dialogue-7bc8e79105ae61a9a9e80c48202086db.tres"]
+
+[params]
+
+defaults=true

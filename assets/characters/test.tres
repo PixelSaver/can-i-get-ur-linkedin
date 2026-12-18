@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://crrdo5yixfcja" path="res://scenes/relationships/character_data.gd" id="1_g0lqs"]
 [ext_resource type="Script" uid="uid://bqw7jywxoj06r" path="res://scenes/relationships/personality.gd" id="1_htk0h"]
+[ext_resource type="Script" uid="uid://ku0yotvy73dj" path="res://scenes/npc/favor.gd" id="2_874ia"]
 
 [sub_resource type="Resource" id="Resource_g0lqs"]
 script = ExtResource("1_htk0h")

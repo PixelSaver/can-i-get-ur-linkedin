@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://xo8n7u3quc3f"
+path="res://.godot/imported/convos.dialogue-1af8b4dcc6c476aff03c80f309977387.tres"
+
+[deps]
+
+source_file="res://assets/dialog/unused/convos.dialogue"
+dest_files=["res://.godot/imported/convos.dialogue-1af8b4dcc6c476aff03c80f309977387.tres"]
+
+[params]
+
+defaults=true

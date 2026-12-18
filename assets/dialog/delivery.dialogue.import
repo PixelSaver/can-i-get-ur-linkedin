@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://bqg41uwy25jcx"
+path="res://.godot/imported/delivery.dialogue-41134226c7d0ee0fe0c6ea0f6aa34073.tres"
+
+[deps]
+
+source_file="res://assets/dialog/delivery.dialogue"
+dest_files=["res://.godot/imported/delivery.dialogue-41134226c7d0ee0fe0c6ea0f6aa34073.tres"]
+
+[params]
+
+defaults=true

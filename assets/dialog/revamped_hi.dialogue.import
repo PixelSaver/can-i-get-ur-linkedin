@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://c14naa47ww7g2"
+path="res://.godot/imported/revamped_hi.dialogue-521cc0c368a75e4249520792a01cf72b.tres"
+
+[deps]
+
+source_file="res://assets/dialog/revamped_hi.dialogue"
+dest_files=["res://.godot/imported/revamped_hi.dialogue-521cc0c368a75e4249520792a01cf72b.tres"]
+
+[params]
+
+defaults=true

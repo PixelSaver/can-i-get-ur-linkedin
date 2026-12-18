@@ -91,22 +91,21 @@ func start_npc_dialogue(
 	if has_dialog:
 		return null
 	has_dialog = true
-	var npc := RelationshipManager.get_character(npc_id)
-	if npc == null:
+	var character_data := RelationshipManager.get_character(npc_id)
+	if character_data == null:
 		push_warning("No character registered for ID %s" % npc_id)
 		return null
-	var balloon = (
-		DialogueManager
-		. show_dialogue_balloon(
-			dialogue_resource,
-			cue,
-			[
-				{
-					"npc_id": npc_id,
-					"npc": npc,
-				}
-			]
-		)
+	var balloon = DialogueManager.show_dialogue_balloon(
+		dialogue_resource,
+		cue,
+		[
+			{
+				"npc_id": npc_id,
+				"npc": character_data,
+				"memory": character_data.memory,
+				"p": character_data.personality
+			}
+		]
 	)
 	balloon.dialogue_ended.connect(
 		func(res: DialogueResource):

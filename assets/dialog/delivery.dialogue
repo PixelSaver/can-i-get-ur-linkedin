@@ -1,0 +1,112 @@
+
+~ delivery
+if PromiseManager.active_promise.favor.id == "coffee"
+	=> deliver_coffee
+if PromiseManager.active_promise.favor.id == "print_report"
+	=> deliver_report
+if PromiseManager.active_promise.favor.id == "missing_badge"
+	=> deliver_badge
+if PromiseManager.active_promise.favor.id == "confidential_letter"
+	=> deliver_letter
+=> deliver_generic
+
+~ deliver_coffee
+{{npc.first_name}}: [[oh, coffee!|is that for me?|you got it!]]
+- hand them the coffee
+	$> PromiseManager.deliver(npc_id)
+	if p.busyness >= 0.65
+		{{npc.first_name}}: perfect timing.
+		$> RelationshipManager.change_friendship(npc_id, 2)
+	else
+		% {{npc.first_name}}: just what i needed.
+		% {{npc.first_name}}: oh thank god.
+		% {{npc.first_name}}: finally. caffeine.
+- hand it over and stay to chat
+	$> PromiseManager.deliver(npc_id)
+	if p.busyness >= 0.65
+		{{npc.first_name}}: listen, i'd love to, but...
+		{{npc.first_name}}: deadlines.
+		$> RelationshipManager.change_friendship(npc_id, -2)
+	elif p.extraversion >= 0.6
+		{{npc.first_name}}: yes!! sit down!
+		{{npc.first_name}}: you won't believe what happened yesterday.
+		$> RelationshipManager.change_friendship(npc_id, 3)
+	elif p.extraversion <= 0.35
+		{{npc.first_name}}: oh. you're staying.
+		$> RelationshipManager.change_friendship(npc_id, -1)
+	else
+		{{npc.first_name}}: sure, i've got a minute.
+=> END
+
+~ deliver_badge
+{{npc.first_name}}: you found it!!
+- hand it back face down
+	$> PromiseManager.deliver(npc_id)
+	{{npc.first_name}}: thanks for not looking.
+	{{npc.first_name}}: those were difficult years for my hair.
+- compliment their old haircut
+	$> PromiseManager.deliver(npc_id)
+	if p.impulsiveness >= 0.6
+		{{npc.first_name}}: right?! i'm thinking of bringing it back.
+		$> RelationshipManager.change_friendship(npc_id, 2)
+	else
+		{{npc.first_name}}: ...you looked?
+		$> RelationshipManager.change_friendship(npc_id, -2)
+- show everyone the photo
+	$> PromiseManager.betray_active_promise()
+	{{npc.first_name}}: ...
+	{{npc.first_name}}: i trusted you.
+=> END
+
+~ deliver_report
+{{npc.first_name}}: my report!
+- here you go
+	$> PromiseManager.deliver(npc_id)
+	% {{npc.first_name}}: beautiful. absolutely beautiful.
+	% {{npc.first_name}}: thanks! hopefully nobody actually reads it.
+	% {{npc.first_name}}: you're a lifesaver.
+	% {{npc.first_name}}: forty pages of pure corporate nonsense.
+- tell them you noticed a typo
+	$> PromiseManager.deliver(npc_id)
+	if p.agreeableness >= 0.55
+		{{npc.first_name}}: wait, really?
+		{{npc.first_name}}: oh my god, good catch.
+		$> RelationshipManager.change_friendship(npc_id, 2)
+	else
+		{{npc.first_name}}: didn't realize i asked for an editor.
+		$> RelationshipManager.change_friendship(npc_id, -2)
+=> END
+
+~ deliver_letter
+{{npc.first_name}}: is it gone?
+- completely gone. didn't read a word.
+	$> PromiseManager.deliver(npc_id)
+	{{npc.first_name}}: thank you.
+	{{npc.first_name}}: seriously. i mean it.
+- ask why they wanted to quit
+	$> PromiseManager.deliver(npc_id)
+	if memory.friendship >= 30
+		{{npc.first_name}}: ...you ever feel like you're going nowhere?
+		{{npc.first_name}}: yeah. that.
+		$> RelationshipManager.change_friendship(npc_id, 2)
+	else
+		{{npc.first_name}}: i'd rather not talk about it.
+		$> RelationshipManager.change_friendship(npc_id, -2)
+- tell them you shared it with the boss
+	$> PromiseManager.betray_active_promise()
+	{{npc.first_name}}: you did what?
+	{{npc.first_name}}: i could lose my job over this.
+	{{npc.first_name}}: don't talk to me.
+=> END
+
+~ deliver_generic
+$> PromiseManager.deliver(npc_id)
+if p.agreeableness >= 0.65
+	{{npc.first_name}}: thank you so much!!
+elif memory.friendship >= 25
+	{{npc.first_name}}: knew i could count on you.
+else
+	% {{npc.first_name}}: thanks.
+	% {{npc.first_name}}: appreciate it.
+	% {{npc.first_name}}: perfect.
+=> END

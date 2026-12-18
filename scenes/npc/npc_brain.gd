@@ -23,6 +23,7 @@ func _ready() -> void:
 	state_machine.task_ended.connect(_on_task_ended)
 	state_machine.wander_ended.connect(_on_wander_ended)
 	choose_next_task()
+	SignalBus.day_changed.connect(func(day: int): consider_favor(day))
 
 
 func _on_wander_ended(completed: bool) -> void:
@@ -47,6 +48,28 @@ func pause_before_next_task() -> void:
 		choose_next_task()
 
 
+## Rolls a favor each day
+func consider_favor(current_day: int) -> void:
+	var m := npc.memory
+	var p := m.character.personality
+
+	if m.has_wanted_favor():
+		return
+	if PromiseManager.has_promise_for(m.get_id()):
+		return
+	if m.last_favor_day == current_day:
+		return
+	if m.last_favor_declined_day == current_day:
+		return
+	var chance := 0.25
+
+	chance += p.busyness * 0.2
+	chance += p.extraversion * 0.15
+	chance += p.impulsiveness * 0.1
+	if randf() < chance:
+		m.choose_favor()
+
+
 func _credit_work(seconds: float) -> void:
 	npc.memory.total_time_worked += seconds
 
@@ -63,6 +86,14 @@ func choose_next_task() -> void:
 	npc.log_thinking("Choosing a task")
 	var memory := npc.memory
 	var break_due := memory.total_time_worked > 2.0 * memory.total_time_on_break
+	var p := memory.character.personality
+	if break_due and p.busyness >= 0.7:
+		if (
+			memory.wanted_favor == null
+			and memory.character.possible_favors.has(FavorDatabase.COFFEE)
+			and memory.can_request_favor(FavorDatabase.COFFEE)
+		):
+			memory.wanted_favor = FavorDatabase.COFFEE
 
 	if break_due:
 		if try_grab_coffee():
@@ -84,7 +115,9 @@ func choose_next_task() -> void:
 func start_break() -> bool:
 	var break_length = clampf(randfn(15, 3), 5, 25)
 	npc.log_thinking("Taking a break for %.0f seconds." % [break_length])
-	var cue: String = ["taking_a_break", "taking_a_break", "wandering", "shower_thoughts"].pick_random()
+	var cue: String = (
+		["taking_a_break", "taking_a_break", "wandering", "shower_thoughts"].pick_random()
+	)
 	if not state_machine.start_wander(break_length, cue):
 		return false
 	_pending_break_seconds = break_length

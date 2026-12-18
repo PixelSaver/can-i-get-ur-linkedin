@@ -18,23 +18,24 @@ const REPAIR_PRINTER: Favor = preload("res://assets/favors/repair_printer.tres")
 static func generate_favors(p: Personality) -> Array[Favor]:
 	var favors: Array[Favor] = []
 
+	var stdv := 0.2
 	favors.append(COFFEE)
 	favors.append(WATER)
-	if p.busyness >= 0.55:
+	if randfn(0., stdv) + p.busyness >= 0.55:
 		favors.append(PRINT_REPORT)
 		favors.append(COVER_SHIFT)
-	if p.impulsiveness >= 0.55:
+	if randfn(0., stdv) + p.impulsiveness >= 0.55:
 		favors.append(MISSING_BADGE)
 		favors.append(CONFIDENTIAL_LETTER)
-	if p.jealousy >= 0.6:
+	if randfn(0., stdv) + p.jealousy >= 0.6:
 		favors.append(ANGER_COWORKER)
-	if p.agreeableness >= 0.6:
+	if randfn(0., stdv) + p.agreeableness >= 0.6:
 		favors.append(PEACE_OFFERING)
-	if p.extraversion >= 0.6:
+	if randfn(0., stdv) + p.extraversion >= 0.6:
 		favors.append(SURPRISE_PARTY)
-	if p.extraversion <= 0.4:
+	if randfn(0., stdv) + p.extraversion <= 0.4:
 		favors.append(BORROW_BOOK)
 		favors.append(GET_SIGNATURE)
-	if p.agreeableness <= 0.4:
+	if randfn(0., stdv) + p.agreeableness <= 0.4:
 		favors.append(REPAIR_PRINTER)
 	return favors

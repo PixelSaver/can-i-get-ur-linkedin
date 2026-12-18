@@ -12,6 +12,10 @@ var character: CharacterData
 @export var has_apologized := false
 
 @export var has_met_player := false
+@export_group("Favors")
+@export var wanted_favor: Favor
+@export var last_favor_day := -1
+@export var last_favor_declined_day := -1
 var total_time_worked := 0.0
 var total_time_on_break := 0.0
 
@@ -44,6 +48,28 @@ func get_las_promise() -> Promise:
 	return promise_history.back()
 
 
+#region Favors
+func choose_favor() -> Favor:
+	if wanted_favor != null:
+		return wanted_favor
+	var available: Array[Favor] = character.possible_favors
+	available.filter(func(f: Favor) -> bool: return can_request_favor(f))
+
+	if available.is_empty():
+		return null
+	return available.pick_random()
+
+
+func has_wanted_favor() -> bool:
+	return wanted_favor != null
+
+
+func wants(favor_id: StringName) -> bool:
+	return wanted_favor != null and wanted_favor.id == favor_id
+
+
+## answers if favor is askable depending on friendship,
+## trust, and repeatability. no checks for if it's possible
 func can_request_favor(favor: Favor) -> bool:
 	if not favor.enabled or friendship < favor.minimum_friendship:
 		return false
@@ -52,6 +78,9 @@ func can_request_favor(favor: Favor) -> bool:
 	if not favor.repeatable and has_completed_favor(favor):
 		return false
 	return true
+
+
+#endregion
 
 
 func get_id() -> int:

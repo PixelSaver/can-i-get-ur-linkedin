@@ -1,0 +1,87 @@
+import "res://assets/dialog/wordbank.dialogue" as wordbank
+import "res://assets/dialog/favors.dialogue" as favors
+import "uid://bqg41uwy25jcx" as delivery
+
+
+~ start
+
+# Player has completed the objective
+if PromiseManager.can_deliver(npc_id)
+	=> delivery
+
+# Player is still working on a promise
+if PromiseManager.has_promise_for(npc_id)
+	=> favors/reminder
+
+# First time meeting
+if not memory.has_met_player
+	=> introduce
+
+# NPC wants something
+if memory.has_wanted_favor() and PromiseManager.active_promise == null
+	=> wants_favor
+
+=> normal
+
+
+~ introduce
+
+$> memory.has_met_player = true
+
+if p.extraversion >= 0.6
+	{{npc.first_name}}: [[hey!!|oh hey!|hiii!]] you're new here, right?
+	{{npc.first_name}}: i'm {{npc.first_name}}!
+elif p.extraversion <= 0.4
+	{{npc.first_name}}: oh, hi.
+	{{npc.first_name}}: {{npc.first_name}}, by the way.
+elif p.busyness >= 0.65
+	{{npc.first_name}}: hey, i'm {{npc.first_name}}. sorry, kinda busy.
+else
+	{{npc.first_name}}: [[hey|hello|hi]], i'm {{npc.first_name}}.
+
+$> RelationshipManager.change_friendship(npc_id, 1)
+
+=> END
+
+
+~ normal
+
+%2
+	=> wordbank/personality
+%
+	=> wordbank/general
+
+
+~ wants_favor
+
+if p.agreeableness <= 0.35
+	{{npc.first_name}}: hey. need you to do something.
+	=> favors/request
+
+if p.extraversion <= 0.35
+	{{npc.first_name}}: [[uh...|hey, um...|*sigh*]]
+	- everything okay?
+		=> favors/request
+	- leave them alone
+		=> END
+
+if p.busyness >= 0.65
+	{{npc.first_name}}: hey, quick favor?
+	=> favors/request
+
+if p.agreeableness >= 0.65
+	{{npc.first_name}}: hey, i don't wanna bother you, but...
+	- what's up?
+		=> favors/request
+	- i'm a little busy
+		{{npc.first_name}}: no worries!
+		=> END
+
+{{npc.first_name}}: [[hey, got a sec?|can i ask you something?|you busy?]]
+
+- what's up?
+	=> favors/request
+- just wanted to say hi
+	=> normal
+- gotta go
+	=> END

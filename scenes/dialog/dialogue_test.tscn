@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cm3mmg0u3ryoa"]
 
 [ext_resource type="Script" uid="uid://b5sipbi5vo1kn" path="res://scenes/dialog/dialogue_test.gd" id="1_mnjus"]
-[ext_resource type="Resource" uid="uid://r4wyd3hs4s73" path="res://assets/dialog/_hello.dialogue" id="2_whoc2"]
+[ext_resource type="Resource" uid="uid://r4wyd3hs4s73" path="res://assets/dialog/unused/_hello.dialogue" id="2_whoc2"]
 [ext_resource type="Script" uid="uid://cpnip1butlmjt" path="res://utilities/ui/scale_container.gd" id="3_7r3r6"]
 [ext_resource type="PackedScene" uid="uid://oaxife07j82g" path="res://scenes/custom_button.tscn" id="3_dnhml"]
 

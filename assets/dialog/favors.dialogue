@@ -1,0 +1,197 @@
+~ request
+if memory.wants("coffee")
+	=> coffee
+if memory.wants("print_report")
+	=> print_report
+if memory.wants("missing_badge")
+	=> missing_badge
+if memory.wants("confidential_letter")
+	=> confidential_letter
+=> generic
+
+~ generic
+{{npc.first_name}}: {{memory.wanted_favor.description}}
+=> decision
+
+~ decision
+- [[sure, i can do that|yea sure|of course|will do|on my todo list already]]
+	=> accept
+- [[maybe later|after a bit|i'm a little busy, later?|after this thing i've gotta do]]
+	=> later
+- [[no thanks|nah|walk away|i'm good|too much work]]
+	=> decline
+
+~ coffee
+if p.busyness >= 0.65
+	% {{npc.first_name}}: i've got [[three|four|six]] meetings today.
+	% {{npc.first_name}}: i haven't left my desk in [[two|three|four]] hours.
+	% {{npc.first_name}}: somehow everything's due today.
+	{{npc.first_name}}: could you grab me a coffee?
+elif p.agreeableness <= 0.35
+	% {{npc.first_name}}: get me a coffee, will you?
+	% {{npc.first_name}}: coffee. please. preferably today.
+	% {{npc.first_name}}: you're not doing anything, right? grab me a coffee.
+elif memory.friendship >= 25
+	{{npc.first_name}}: [[bestie|favorite coworker|absolute legend]].
+	{{npc.first_name}}: you know what would make my day?
+	{{npc.first_name}}: coffee.
+else
+	% {{npc.first_name}}: i think my blood is legally decaf.
+	% {{npc.first_name}}: i blinked and accidentally took a nap.
+	% {{npc.first_name}}: my spreadsheet's starting to move.
+	% {{npc.first_name}}: i've been awake for way too long.
+	{{npc.first_name}}: [[could you grab me a coffee?|mind getting me a coffee?|can you get me some coffee?]]
+=> decision
+
+
+~ reminder
+if p.busyness >= 0.65
+	% {{npc.first_name}}: any update?
+	% {{npc.first_name}}: got it yet?
+	% {{npc.first_name}}: hey, how's that going?
+elif p.agreeableness >= 0.65
+	% {{npc.first_name}}: no rush, by the way!
+	% {{npc.first_name}}: take your time, seriously.
+	% {{npc.first_name}}: whenever you get the chance!
+else
+	% {{npc.first_name}}: hey, what's up?
+	% {{npc.first_name}}: everything alright?
+	% {{npc.first_name}}: how's it going?
+- remind me what you needed
+	=> remind_objective
+- working on it
+	{{npc.first_name}}: [[alright|okay|cool]], thanks.
+	=> END
+- i can't do it anymore
+	=> cancel
+
+
+~ remind_objective
+if PromiseManager.active_promise.favor.id == "coffee"
+	{{npc.first_name}}: coffee. from the coffee machine.
+	{{npc.first_name}}: press it once to brew, then again to grab it.
+elif PromiseManager.active_promise.favor.id == "print_report"
+	{{npc.first_name}}: my report's at the printer.
+	{{npc.first_name}}: just grab it and bring it back.
+elif PromiseManager.active_promise.favor.id == "missing_badge"
+	{{npc.first_name}}: my badge. check the trash.
+	{{npc.first_name}}: blue clip. questionable haircut.
+elif PromiseManager.active_promise.favor.id == "confidential_letter"
+	if PromiseManager.active_promise.current_step == 0
+		{{npc.first_name}}: grab the letter from the printer first.
+	else
+		{{npc.first_name}}: you've got it? great.
+		{{npc.first_name}}: now throw it in the trash. please.
+else
+	{{npc.first_name}}: {{PromiseManager.active_promise.favor.description}}
+=> END
+
+~ cancel
+$> PromiseManager.cancel_active_promise()
+if p.agreeableness >= 0.65
+	{{npc.first_name}}: that's okay. thanks for letting me know.
+elif p.busyness >= 0.65
+	{{npc.first_name}}: you could've told me earlier.
+else
+	% {{npc.first_name}}: right. i'll figure something out.
+	% {{npc.first_name}}: oh. okay.
+	% {{npc.first_name}}: never mind then.
+=> END
+
+
+~ accept
+$> PromiseManager.accept_wanted_favor(npc_id)
+if not PromiseManager.has_promise_for(npc_id)
+	{{npc.first_name}}: actually, never mind. i'll figure it out.
+	=> END
+if p.agreeableness >= 0.65
+	% {{npc.first_name}}: seriously? thank you so much!
+	% {{npc.first_name}}: you're actually the best.
+	% {{npc.first_name}}: thank you!! i owe you one.
+elif p.busyness >= 0.65
+	% {{npc.first_name}}: great. sooner the better.
+	% {{npc.first_name}}: perfect. thanks.
+	% {{npc.first_name}}: amazing. gotta run.
+elif p.agreeableness <= 0.35
+	% {{npc.first_name}}: cool.
+	% {{npc.first_name}}: good.
+	% {{npc.first_name}}: took you long enough.
+else
+	% {{npc.first_name}}: thanks!
+	% {{npc.first_name}}: appreciate it.
+	% {{npc.first_name}}: you're a lifesaver.
+=> END
+
+~ later
+if p.busyness >= 0.65
+	{{npc.first_name}}: ...how much later?
+else
+	% {{npc.first_name}}: sure, just let me know.
+	% {{npc.first_name}}: alright, i'll be around.
+	% {{npc.first_name}}: no rush.
+=> END
+
+~ decline
+$> PromiseManager.decline_favor(npc_id)
+if p.agreeableness >= 0.65
+	{{npc.first_name}}: of course! no worries at all.
+elif p.agreeableness <= 0.35
+	% {{npc.first_name}}: right. forget i asked.
+	% {{npc.first_name}}: whatever.
+	% {{npc.first_name}}: figures.
+else
+	% {{npc.first_name}}: alright.
+	% {{npc.first_name}}: fair enough.
+	% {{npc.first_name}}: i'll ask someone else.
+=> END
+
+
+~ print_report
+if p.busyness >= 0.65
+	{{npc.first_name}}: i've got a presentation in like five minutes.
+	{{npc.first_name}}: and apparently we're still using paper.
+	{{npc.first_name}}: could you grab my report from the printer?
+elif p.extraversion <= 0.35
+	{{npc.first_name}}: there's people by the printer.
+	{{npc.first_name}}: ...a lot of people.
+	{{npc.first_name}}: could you grab my report for me?
+else
+	% {{npc.first_name}}: i finally finished that stupid report.
+	% {{npc.first_name}}: forty pages. twelve of them are actually useful.
+	% {{npc.first_name}}: the boss wants a physical copy. in this economy.
+	{{npc.first_name}}: mind grabbing it from the printer?
+=> decision
+
+~ missing_badge
+{{npc.first_name}}: okay, don't laugh.
+- no promises
+	if p.impulsiveness >= 0.6
+		{{npc.first_name}}: fair enough, actually.
+	else
+		{{npc.first_name}}: i'm serious.
+- i won't
+	{{npc.first_name}}: good.
+{{npc.first_name}}: i think i threw my employee badge away.
+% {{npc.first_name}}: with my sandwich.
+% {{npc.first_name}}: thought it was a receipt.
+% {{npc.first_name}}: don't ask how.
+% {{npc.first_name}}: this is the second time this month.
+{{npc.first_name}}: could you check the trash for me?
+if p.jealousy >= 0.6
+	{{npc.first_name}}: and please don't show anyone the photo.
+=> decision
+
+~ confidential_letter
+{{npc.first_name}}: hey, can i trust you with something?
+- of course
+	{{npc.first_name}}: okay. good.
+- depends
+	{{npc.first_name}}: ...not exactly reassuring.
+{{npc.first_name}}: i wrote a resignation letter yesterday.
+{{npc.first_name}}: i wasn't actually going to send it.
+{{npc.first_name}}: but i accidentally printed it.
+if p.impulsiveness >= 0.6
+	{{npc.first_name}}: i was having a really bad afternoon.
+{{npc.first_name}}: could you grab it from the printer and throw it away?
+{{npc.first_name}}: without reading it. please.
+=> decision

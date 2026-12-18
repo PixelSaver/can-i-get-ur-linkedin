@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://bk8b7vl1w802h"
+path="res://.godot/imported/favors.dialogue-864b0eb28ff3a2efdf62b77694043a86.tres"
+
+[deps]
+
+source_file="res://assets/dialog/favors.dialogue"
+dest_files=["res://.godot/imported/favors.dialogue-864b0eb28ff3a2efdf62b77694043a86.tres"]
+
+[params]
+
+defaults=true

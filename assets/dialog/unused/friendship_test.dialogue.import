@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://ddwgskpy1qc64"
+path="res://.godot/imported/friendship_test.dialogue-0b0bc5e4ad360cef0847fd96a2db0569.tres"
+
+[deps]
+
+source_file="res://assets/dialog/unused/friendship_test.dialogue"
+dest_files=["res://.godot/imported/friendship_test.dialogue-0b0bc5e4ad360cef0847fd96a2db0569.tres"]
+
+[params]
+
+defaults=true

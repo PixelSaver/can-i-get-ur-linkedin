@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://cllxdeijuta4a"
+path="res://.godot/imported/thoughts.dialogue-a9f49e0111002af38c2bba37fc8c3eca.tres"
+
+[deps]
+
+source_file="res://assets/dialog/unused/thoughts.dialogue"
+dest_files=["res://.godot/imported/thoughts.dialogue-a9f49e0111002af38c2bba37fc8c3eca.tres"]
+
+[params]
+
+defaults=true
