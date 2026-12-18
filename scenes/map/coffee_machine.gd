@@ -1,5 +1,6 @@
 @tool
 extends InteractibleBody
+class_name CoffeeMachine
 
 enum CoffeeState {
 	NO_COFFEE,
@@ -9,6 +10,7 @@ enum CoffeeState {
 @export var anim_player: AnimationPlayer
 
 var state := CoffeeState.NO_COFFEE
+signal coffee_brewed
 
 
 func _ready() -> void:
@@ -19,6 +21,7 @@ func _ready() -> void:
 func _on_anim_finished(anim_name: String) -> void:
 	if anim_name == "coffee":
 		state = CoffeeState.HAS_COFFEE
+		coffee_brewed.emit()
 	elif anim_name == "RESET":
 		state = CoffeeState.NO_COFFEE
 
@@ -30,3 +33,21 @@ func interact() -> void:
 	elif state == CoffeeState.HAS_COFFEE:
 		SignalBus.coffee_taken.emit()
 		anim_player.play("RESET")
+
+
+func has_coffee() -> bool:
+	return state == CoffeeState.HAS_COFFEE
+
+
+func grab_coffee() -> bool:
+	if state == CoffeeState.HAS_COFFEE:
+		anim_player.play("RESET")
+		return true
+	return false
+
+
+func brew_coffee() -> bool:
+	if state == CoffeeState.NO_COFFEE:
+		anim_player.play("coffee")
+		return true
+	return false

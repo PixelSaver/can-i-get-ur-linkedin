@@ -85,7 +85,7 @@ _data = {
 &"coffee": SubResource("Animation_8t4cp")
 }
 
-[node name="CoffeeMachine" type="RigidBody2D" unique_id=101003259 node_paths=PackedStringArray("anim_player", "sprite")]
+[node name="CoffeeMachine" type="RigidBody2D" unique_id=101003259 node_paths=PackedStringArray("anim_player", "sprite", "e_marker")]
 y_sort_enabled = true
 can_sleep = false
 lock_rotation = true
@@ -93,6 +93,7 @@ freeze = true
 script = ExtResource("1_gmv4y")
 anim_player = NodePath("CollisionShape2D/AnimationPlayer")
 sprite = NodePath("CollisionShape2D/Sprite2D")
+e_marker = NodePath("EPosition")
 metadata/_custom_type_script = "uid://b4ssan1s231bg"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=23698897]
@@ -134,4 +135,4 @@ vertices = PackedVector2Array(-3, -7, 21, -7, 21, 7, -3, 7)
 affect_navigation_mesh = true
 
 [node name="EPosition" type="Marker2D" parent="." unique_id=2025349581]
-position = Vector2(8, -17)
+position = Vector2(8, -23)

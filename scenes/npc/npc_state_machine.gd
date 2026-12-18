@@ -83,6 +83,8 @@ func _on_movement_ended(arrived: bool) -> void:
 		return
 
 	state = State.PERFORMING
+	if task.destination is NPCStation:
+		movement_component.set_anchor(task.destination)
 	_log_thinking("Arrived at %s." % task.destination.name)
 	var success: bool = await task.perform.call()
 	_complete_task(task, success)
@@ -99,6 +101,9 @@ class Task:
 		perform = action
 
 
+## Starting a task, where if the task destination is
+## a NPCStation, the npc will hover there and try to return if
+## pushed.
 func start_task(task: Task) -> bool:
 	if task == null or state != State.IDLE or not is_instance_valid(task.destination):
 		return false
@@ -116,6 +121,8 @@ func start_task(task: Task) -> bool:
 func _complete_task(task: Task, success: bool) -> void:
 	if task == null or task != _active_task:
 		return
+
+	movement_component.set_anchor(null)
 
 	if success and task.on_success.is_valid():
 		task.on_success.call()
