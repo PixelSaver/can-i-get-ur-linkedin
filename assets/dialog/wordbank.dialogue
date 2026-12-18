@@ -2,14 +2,12 @@
 % {{npc.first_name}}: some [[great|horrid|splendid|absolutely horrendous|pleasant|beautiful|mild|extreme]] weather we have today, innit?
 % {{npc.first_name}}: hey!!
 % {{npc.first_name}}: i bought [[an orange|a banana|a kiwi|an almond|a cashew|a book]] the other day. it tasted... [[odd|like my dictionary|scrumptious|like chocolate|interesting...|like the mystery meat from my elementary school|like a desk]]?
-% {{npc.first_name}}: so many deadlines :(
 % {{npc.first_name}}: i forgot why i walked over here.
 % {{npc.first_name}}: wait, what day is it?
 % {{npc.first_name}}: looks like it may [[hail|rain|get foggy]] later today
 % {{npc.first_name}}: working hard or hardly working?
 % {{npc.first_name}}: traffic was [[great|a nightmare|mid]] today
 % {{npc.first_name}}: i've been trying to compare apples to oranges lately. i think i'm [[making some progress|losing braincells|going to eat them]]
-% {{npc.first_name}}: i have so much pending paperwork to do
 % {{npc.first_name}}: sometime's life feels so repetetive... like we're just programmed to [[move around an office all day|repeat our tasks to no end|move like an NPC|]]
 % {{npc.first_name}}: hi, can i help you?
 % {{npc.first_name}}: *deep in thought*
@@ -20,8 +18,6 @@
 % {{npc.first_name}}: i really need a new stapler
 % {{npc.first_name}}: i found some [[ugly|interesting|cool|cute|odd|weird|cat]] paperweights on amazon last night. will be buying soon.
 % {{npc.first_name}}: my chairs been pretty squeaky lately...[[| squeaky clean, that is :P| maybe its turning into a mouse|i think this office needs a cat]]
-% {{npc.first_name}}: discovered a new restaurant yesterday, it was [[like prison food|great|mediocre]] to say the least
-% {{npc.first_name}}: almost got caught playing [[stardew valley |minecraft |valorant |tic-tac-toe |with my food |in the pool |league |resident evil |]]the otherday
 % {{npc.first_name}}: my girlfriend wants a [[puppy|kitten|snake|lizard|gecko|pet black widow]]... but [[i'm allergic|i dont like them|theyre.... icky|we don't have space]]...
 % {{npc.first_name}}: someone needs to start a petition for an office pet
 % {{npc.first_name}}: do you know what the "misc" folder is for? i've been putting everything in there
@@ -29,18 +25,86 @@
 % {{npc.first_name}}: somebody moved the stapler... i hope it's happy wherever it is
 % {{npc.first_name}}: is it bad if my [[orange juice|coffee|tea|hot cocoa|water|latte|burger|soda|milk|chai|boba|appple cider|guava extract|rambutan juice|goji berry tea]] has been in the microwave since [[nine|yesterday|monday]]?
 % {{npc.first_name}}: i really need a new stapler...
-#new bits
 % {{npc.first_name}}: last night i found a fork in my kitchen... [[suspicious...|you want it?|i wonder who put it there]]
 % {{npc.first_name}}: back in my day... yeah sorry just practicing for when i get older
 % {{npc.first_name}}: 100% of water drinkers will die
-% {{npc.first_name}}: just a few hundred off the company card, who's to say it was me?
 % {{npc.first_name}}: ever feel like you have a small, specific set of lines? and actions?
 % {{npc.first_name}}: feeling blue lately... this company ain't helpin' either
 % {{npc.first_name}}: a right way to do work implies there's a left way. i'm going to find it
 % {{npc.first_name}}: [shake]work hard, they said. chase your dreams, they said.[/shake]
 % {{npc.first_name}}: ai took my dog. my job, wife, and kids too, but how could he take my dog?
-
 => END
 
 ~ personality
+#ranodmly select route based on available traits
+if npc.personality == null
+	=> general
+% [if npc.personality.agreeableness >= 0.6] => high_agreeableness
+% [if npc.personality.agreeableness <= 0.4] => low_agreeableness
+% [if npc.personality.impulsiveness >= 0.6] => high_impulsiveness
+% [if npc.personality.impulsiveness <= 0.4] => low_impulsiveness
+% [if npc.personality.jealousy >= 0.6] => high_jealousy
+% [if npc.personality.jealousy <= 0.4] => low_jealousy
+% [if npc.personality.extraversion >= 0.6] => high_extraversion
+% [if npc.personality.extraversion <= 0.4] => low_extraversion
+% [if npc.personality.busyness >= 0.6] => high_busyness
+% [if npc.personality.busyness <= 0.4] => low_busyness
+=> general
+
+
+~ high_agreeableness
+
+=> END
+
+
+~ low_agreeableness
+
+=> END
+
+
+~ high_impulsiveness
+% {{npc.first_name}}: almost got caught playing [[stardew valley|minecraft|valorant|tic-tac-toe|with my food|in the pool|league|resident evil]] the other day
+% {{npc.first_name}}: just a few hundred off the company card, who's to say it was me?
+=> END
+
+
+~ low_impulsiveness
+
+=> END
+
+
+~ high_jealousy
+
+=> END
+
+
+~ low_jealousy
+
+=> END
+
+
+~ high_extraversion
+
+=> END
+
+
+~ low_extraversion
+% {{npc.first_name}}: [[finally|oh nice|oh hey]], it's [[quiet|almost empty|just us and the printer]] in here
+% {{npc.first_name}}: [[hey|hi|oh, hi]]. that took me [[three tries|a whole lap around the office|longer than you'd think]]
+% {{npc.first_name}}: best [[snack|lunch|break|eating]] [[location|area|spot|space]] in the [[office|building|entire company]] is [[right over there|right here|behind the cabinets|in the break room|in the corner]]. [[keep it a secret|you didn't hear it from me||]]
+% {{npc.first_name}}: that [[conference|meeting|assembly|session]] [[could've|should've]] been an [[email|sticky note message]]
+% {{npc.first_name}}: my [[area|corner|desk|table|cubicle|station]]'s [[pretty good|actually perfect|kind of underrated]]. nobody comes [[over|]] unless [[they're lost|they need a stapler|i took their stapler|the stapler's missing|no one else has a stapler]]
+% {{npc.first_name}}: wanna [[sit here|look out the window|get some air]] for [[a minute|a bit|like five minutes]]? we can just [[hang out|be quiet|watch people miss their parking spots|sit]]
+$> RelationshipManager.change_friendship(npc_id, 2)
+=> END
+
+~ high_busyness
+% {{npc.first_name}}: [[i|simply|just|really]] can't talk [[right now|at the moment]], [[so many deadlines|too many deadlines|everything's due today]]
+% {{npc.first_name}}: i [[have|still have|really need to get through|somehow still have]] [[so much|a ton of|way too much|a whole pile of|an unreasonable amount of]] [[paperwork to finish|paperwork to sort through|forms to fill out|reports to file|stuff to sign]] [[|before lunch|by the end of the day|and it's not even noon|and the pile keeps growing]]
+% {{npc.first_name}}: [[apologies|sorry|unfortunately]], i'm [[quite|kinda|very|super|a little|a tad bit|slightly]] [[busy|swamped|tied up|occupied|overloaded|backed up]] [[|right now|as of this moment|at the moment|right now|]] :(
+=> END
+
+
+~ low_busyness
+
 => END
