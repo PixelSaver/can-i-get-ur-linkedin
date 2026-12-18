@@ -16,6 +16,7 @@ var scenes: Dictionary[Scene, PackedScene] = {
 	Scene.START: preload("res://scenes/start/start_screen.tscn")
 }
 var map: Map
+var hud: HUD
 
 
 func get_scene(scene: Scene) -> PackedScene:
@@ -51,13 +52,27 @@ func go_to_scene(scene_id: Scene) -> void:
 
 
 #endregion
+const THOUGHT_PANEL: PackedScene = preload("res://scenes/npc/thought_panel.tscn")
+
+
+func bubble(node: Node2D, message: String) -> ThoughtBubble:
+	if not is_instance_valid(hud) or not is_instance_valid(node) or message.is_empty():
+		return null
+	var inst := THOUGHT_PANEL.instantiate() as ThoughtBubble
+	inst.follow_node(node)
+	hud.add_child(inst)
+	inst.show_message(message)
+	return inst
+
 
 const SMALL_TALK_DIALOG: DialogueResource = preload("res://assets/dialog/wordbank.dialogue")
 # const SMALL_TALK_DIALOG: DialogueResource = preload("res://assets/dialog/friendship_test.dialogue")
 var has_dialog := false
 
 
-func start_npc_dialogue(npc_id: int, dialogue_resource: DialogueResource) -> CustomBalloon:
+func start_npc_dialogue(
+	npc_id: int, dialogue_resource: DialogueResource, cue: String = ""
+) -> CustomBalloon:
 	if has_dialog:
 		return null
 	has_dialog = true
@@ -69,7 +84,7 @@ func start_npc_dialogue(npc_id: int, dialogue_resource: DialogueResource) -> Cus
 		DialogueManager
 		. show_dialogue_balloon(
 			dialogue_resource,
-			"",
+			cue,
 			[
 				{
 					"npc_id": npc_id,

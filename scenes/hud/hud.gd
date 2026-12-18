@@ -19,6 +19,7 @@ var _current_day := 0:
 
 
 func _ready() -> void:
+	Global.hud = self
 	RelationshipManager.friendship_changed.connect(func(_x, _y, _z): update_friendship_label())
 	await get_tree().create_timer(1.0).timeout
 	update_friendship_label()

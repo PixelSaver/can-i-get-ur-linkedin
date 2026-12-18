@@ -84,7 +84,8 @@ func choose_next_task() -> void:
 func start_break() -> bool:
 	var break_length = clampf(randfn(15, 3), 5, 25)
 	npc.log_thinking("Taking a break for %.0f seconds." % [break_length])
-	if not state_machine.start_wander(break_length):
+	var cue: String = ["taking_a_break", "taking_a_break", "wandering", "shower_thoughts"].pick_random()
+	if not state_machine.start_wander(break_length, cue):
 		return false
 	_pending_break_seconds = break_length
 	return true
@@ -113,8 +114,11 @@ func try_grab_coffee() -> bool:
 
 func brew_coffee(coffee: CoffeeMachine) -> bool:
 	if not is_instance_valid(coffee):
-		push_error("NPCBrain.brew_coffee: NPC %s has no valid coffee machine for this task." % npc.name)
+		push_error(
+			"NPCBrain.brew_coffee: NPC %s has no valid coffee machine for this task." % npc.name
+		)
 		return false
+	npc.think("coffee", true)
 	if coffee.has_coffee():
 		if coffee.grab_coffee():
 			npc.log_thinking("Coffee grabbed")
@@ -153,6 +157,7 @@ func try_start_work() -> bool:
 
 func do_work(desk: NPCStation) -> bool:
 	npc.log_thinking("Working at %s for %.0f seconds." % [desk.name, WORK_CHUNK])
+	npc.think("working", true)
 	# StationManager.occupy_station(desk)
 	await get_tree().create_timer(WORK_CHUNK, false).timeout
 

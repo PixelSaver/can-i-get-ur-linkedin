@@ -35,20 +35,24 @@ func begin_move(destination: Vector2) -> bool:
 	state = State.MOVING
 	_log_thinking("Walking to %s." % destination)
 	movement_component.move_to_position(destination)
+	movement_component.npc.think("walking")
 	return true
 
 
-func start_wander(seconds: float = 8.0) -> bool:
+func start_wander(seconds: float = 8.0, thought_cue: String = "wandering") -> bool:
 	if state != State.IDLE or memory == null or seconds <= 0.0:
 		return false
 	state = State.WANDERING
 	_log_thinking("Wandering for %s seconds" % seconds)
 	movement_component.wander(seconds)
+	movement_component.npc.think(thought_cue)
 	return true
 
 
 ## Holds NPC at that position
 func hold_movement() -> void:
+	if state != State.IDLE:
+		movement_component.npc.think("interrupted", true)
 	movement_component.hold_position()
 
 
@@ -86,8 +90,11 @@ func _on_movement_ended(arrived: bool) -> void:
 		return
 
 	state = State.PERFORMING
-	if task.destination is NPCStation:
-		movement_component.set_anchor(task.destination)
+	var station := task.destination as NPCStation
+	if station != null:
+		movement_component.set_anchor(station)
+		if station.station_type == NPCStation.Type.PRINTER:
+			movement_component.npc.think("printer", true)
 	_log_thinking("Arrived at %s." % task.destination.name)
 	var success: bool = await task.perform.call()
 	_complete_task(task, success)
