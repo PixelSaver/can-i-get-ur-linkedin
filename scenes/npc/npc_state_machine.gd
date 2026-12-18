@@ -17,6 +17,9 @@ signal initialized
 
 
 func _ready() -> void:
+	if movement_component == null:
+		push_error("NPCStateMachine %s is missing its movement component." % get_path())
+		return
 	movement_component.movement_ended.connect(_on_movement_ended)
 
 
@@ -32,20 +35,24 @@ func begin_move(destination: Vector2) -> bool:
 	state = State.MOVING
 	_log_thinking("Walking to %s." % destination)
 	movement_component.move_to_position(destination)
+	movement_component.npc.think("walking")
 	return true
 
 
-func start_wander(seconds: float = 8.0) -> bool:
+func start_wander(seconds: float = 8.0, thought_cue: String = "wandering") -> bool:
 	if state != State.IDLE or memory == null or seconds <= 0.0:
 		return false
 	state = State.WANDERING
 	_log_thinking("Wandering for %s seconds" % seconds)
 	movement_component.wander(seconds)
+	movement_component.npc.think(thought_cue)
 	return true
 
 
 ## Holds NPC at that position
 func hold_movement() -> void:
+	if state != State.IDLE:
+		movement_component.npc.think("interrupted", true)
 	movement_component.hold_position()
 
 
@@ -83,8 +90,11 @@ func _on_movement_ended(arrived: bool) -> void:
 		return
 
 	state = State.PERFORMING
-	if task.destination is NPCStation:
-		movement_component.set_anchor(task.destination)
+	var station := task.destination as NPCStation
+	if station != null:
+		movement_component.set_anchor(station)
+		if station.station_type == NPCStation.Type.PRINTER:
+			movement_component.npc.think("printer", true)
 	_log_thinking("Arrived at %s." % task.destination.name)
 	var success: bool = await task.perform.call()
 	_complete_task(task, success)
@@ -105,9 +115,13 @@ class Task:
 ## a NPCStation, the npc will hover there and try to return if
 ## pushed.
 func start_task(task: Task) -> bool:
-	if task == null or state != State.IDLE or not is_instance_valid(task.destination):
+	if task == null or not is_instance_valid(task.destination):
+		push_error("NPCStateMachine %s: Cannot start a task without a valid destination." % get_path())
 		return false
 	if not task.perform.is_valid():
+		push_error("NPCStateMachine %s: Task for %s has no valid action." % [get_path(), task.destination.name])
+		return false
+	if state != State.IDLE:
 		return false
 
 	_active_task = task

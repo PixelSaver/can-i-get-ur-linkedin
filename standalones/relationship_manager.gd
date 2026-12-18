@@ -43,7 +43,10 @@ func get_memory(npc_id: int) -> NPCMemory:
 
 func get_friendship(npc_id: int) -> int:
 	var memory := get_memory(npc_id)
-	return memory.friendship if memory != null else 0
+	if memory == null:
+		push_warning("RelationshipManager.get_friendship: NPC ID %s is not registered." % npc_id)
+		return 0
+	return memory.friendship
 
 
 func get_total_friendship() -> int:
@@ -55,12 +58,16 @@ func get_total_friendship() -> int:
 
 func get_character(npc_id) -> CharacterData:
 	var memory := get_memory(npc_id)
-	return memory.character if memory != null else CharacterData.new()
+	if memory == null:
+		push_warning("RelationshipManager.get_character: NPC ID %s is not registered." % npc_id)
+		return CharacterData.new()
+	return memory.character
 
 
 func change_friendship(npc_id: int, delta: int) -> void:
 	var memory := get_memory(npc_id)
 	if memory == null:
+		push_error("RelationshipManager.change_friendship: NPC ID %s is not registered (delta: %s)." % [npc_id, delta])
 		return
 	var old_value = memory.friendship
 	memory.friendship += delta

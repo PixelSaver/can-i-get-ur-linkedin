@@ -1,0 +1,4 @@
+~ start
+{{npc.first_name}}: Get out of my way.
+$> RelationshipManager.change_friendship(npc_id, -3)
+=> END

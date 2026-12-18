@@ -9,7 +9,7 @@ metadata/_custom_type_script = "uid://bqw7jywxoj06r"
 
 [resource]
 script = ExtResource("1_g0lqs")
-id = 0
+id = 1
 first_name = "Nathan"
 last_name = "Hoad Test"
 personality = SubResource("Resource_g0lqs")

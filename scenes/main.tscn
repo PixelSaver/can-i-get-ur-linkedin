@@ -58,6 +58,7 @@ friendship_label = NodePath("ScaleContainer/MarginContainer/VBoxContainer/Row2/M
 time_label = NodePath("ScaleContainer/MarginContainer/VBoxContainer/Row1/MarginContainer2/MarginContainer/TimeLabel")
 
 [node name="ScaleContainer" type="Container" parent="HUD" unique_id=356164185]
+z_index = 10
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0

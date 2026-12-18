@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://b6eei6s6vjymt"
+path="res://.godot/imported/bumped_player.dialogue-404db899fad0154ae7be97105ed66fb7.tres"
+
+[deps]
+
+source_file="res://assets/dialog/bumped_player.dialogue"
+dest_files=["res://.godot/imported/bumped_player.dialogue-404db899fad0154ae7be97105ed66fb7.tres"]
+
+[params]
+
+defaults=true

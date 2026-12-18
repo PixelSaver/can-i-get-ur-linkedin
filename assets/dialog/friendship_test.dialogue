@@ -1,0 +1,10 @@
+~ start
+Nathan: [[Hi|Hello|Howdy]], this is some dialogue.
+- Down 5
+	$> RelationshipManager.change_friendship(npc_id, -5)
+	Nathan: New friendship: {{RelationshipManager.get_friendship(npc_id)}}
+- Up 5
+	$> RelationshipManager.change_friendship(npc_id, 5)
+	Nathan: New friendship: {{RelationshipManager.get_friendship(npc_id)}}
+- End the conversation => END
+=> END

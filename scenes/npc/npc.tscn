@@ -340,6 +340,8 @@ physics_material_override = SubResource("PhysicsMaterial_sugp2")
 gravity_scale = 0.0
 can_sleep = false
 lock_rotation = true
+contact_monitor = true
+max_contacts_reported = 4
 linear_damp = 3.0
 script = ExtResource("1_sspvn")
 nav_agent = NodePath("NavigationAgent2D")
@@ -387,3 +389,33 @@ metadata/_custom_type_script = "uid://5mdwf3kehc8o"
 
 [node name="EPosition" type="Marker2D" parent="." unique_id=421667398]
 position = Vector2(0, -21)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1325792073]
+layer = 2
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=1212984702]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/Control" unique_id=604290219]
+layout_mode = 0
+offset_right = 21.0
+offset_bottom = 15.0
+offset_right = 8.0
+offset_bottom = 8.0
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -35)
+offset_transform_position_ratio = Vector2(-0.5, 0)
+
+[node name="ThoughtText" type="RichTextLabel" parent="CanvasLayer/Control/PanelContainer" unique_id=1661249629]
+layout_mode = 2
+bbcode_enabled = true
+text = "[font_size=5]Never"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+autowrap_trim_flags = 0
