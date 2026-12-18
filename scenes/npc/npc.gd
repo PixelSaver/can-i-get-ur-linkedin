@@ -30,7 +30,7 @@ func _sync_animation(velocity: Vector2) -> void:
 	if not is_instance_valid(animated_sprite):
 		return
 
-	var moving := velocity.length_squared() >= 0.25
+	var moving := velocity.length_squared() >= 3
 	if moving:
 		_last_direction = velocity.normalized()
 
