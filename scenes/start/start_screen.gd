@@ -36,7 +36,9 @@ func _on_button_pressed(_name: String) -> void:
 
 
 func start_anim() -> void:
-	pass
+	t = default_tween()
+	self.modulate.a = 0.0
+	t.tween_property(self, "modulate:a", 1.0, 0.7)
 
 
 func end_anim() -> void:

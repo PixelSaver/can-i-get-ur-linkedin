@@ -32,7 +32,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath(".:modulate:a")
+tracks/2/path = NodePath("MarginContainer:modulate:a")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -70,8 +70,8 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath(".:modulate:a")
-tracks/2/interp = 5
+tracks/2/path = NodePath("MarginContainer:modulate:a")
+tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
 "times": PackedFloat32Array(0, 0.33333334, 1.6, 1.8),
@@ -182,6 +182,9 @@ region = Rect2(1536, 256, 256, 128)
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_8ka5s")
 }, {
 "duration": 1.0,
@@ -247,20 +250,15 @@ animations = [{
 "duration": 1.5,
 "texture": SubResource("AtlasTexture_s505g")
 }, {
-"duration": 3.0,
+"duration": 12.0,
 "texture": SubResource("AtlasTexture_4igxj")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"bootup",
 "speed": 12.0
-}, {
-"frames": [],
-"loop": 1,
-"name": &"default",
-"speed": 5.0
 }]
 
-[node name="SplashScreen" type="Control" unique_id=767515860 node_paths=PackedStringArray("anim_player")]
+[node name="SplashScreen" type="Control" unique_id=767515860 node_paths=PackedStringArray("anim_player", "linkedin_anim")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -269,6 +267,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_pxl2w")
 anim_player = NodePath("AnimationPlayer")
+linkedin_anim = NodePath("CenterContainer/Control/AnimatedSprite2D")
 metadata/_custom_type_script = "uid://e0s6oeo4pcwr"
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=64150223]
@@ -320,7 +319,6 @@ scroll_active = false
 libraries/ = SubResource("AnimationLibrary_oj7jr")
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=798048536]
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -332,5 +330,7 @@ grow_vertical = 2
 layout_mode = 2
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CenterContainer/Control" unique_id=1366960110]
+position = Vector2(0, -2)
 scale = Vector2(5.7, 5.7)
 sprite_frames = SubResource("SpriteFrames_8mmgp")
+animation = &"bootup"
