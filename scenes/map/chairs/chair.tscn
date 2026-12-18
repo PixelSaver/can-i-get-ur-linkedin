@@ -1,22 +1,16 @@
 [gd_scene format=3 uid="uid://b0cr88rqkk2m1"]
 
-[ext_resource type="Script" uid="uid://b4ssan1s231bg" path="res://scenes/map/interactible.gd" id="1_ngm8h"]
-
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_lubsu"]
 radius = 4.0
 height = 12.0
 
-[node name="Chair" type="RigidBody2D" unique_id=634160665 node_paths=PackedStringArray("sprite", "e_marker")]
+[node name="Chair" type="RigidBody2D" unique_id=1862957357]
 collision_layer = 13
 collision_mask = 13
 gravity_scale = 0.0
 can_sleep = false
 lock_rotation = true
 linear_damp = 10.0
-script = ExtResource("1_ngm8h")
-sprite = NodePath("Sprite2D")
-e_marker = NodePath("EPosition")
-metadata/_custom_type_script = "uid://b4ssan1s231bg"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=582286848]
 position = Vector2(0, -10)

@@ -85,6 +85,33 @@ func start_break() -> bool:
 	return true
 
 
+#endregion
+
+#region Coffee Task
+var _coffee_task: NPCStateMachine.Task
+
+
+func try_grab_coffee() -> bool:
+	var coffee = StationManager.get_station(NPCStation.Type.COFFEE)
+	if coffee == null or not is_instance_valid(coffee):
+		return false
+	var task := NPCStateMachine.Task.new(coffee, brew_coffee.bind(coffee))
+	if not state_machine.start_task(task):
+		return false
+	_coffee_task = task
+	return true
+
+
+func brew_coffee(coffee: CoffeeMachine) -> bool:
+	if coffee.has_coffee():
+		if coffee.grab_coffee():
+			return true
+	if not coffee.brew_coffee():
+		return false
+	await coffee.coffee_brewed
+	return coffee.grab_coffee()
+
+
 #region Work task
 const WORK_CHUNK := 10.
 var _work_task: NPCStateMachine.Task
@@ -114,3 +141,4 @@ func do_work(desk: NPCStation) -> bool:
 	return is_instance_valid(desk)
 
 	# return NPCStateMachine.Task.new(station.global_position, station.interactible_body.interact)
+#endregion
