@@ -1,11 +1,10 @@
 [gd_resource type="Resource" script_class="Favor" format=3 uid="uid://kgnhxsa1n07k"]
 
 [ext_resource type="Script" uid="uid://ku0yotvy73dj" path="res://scenes/npc/favor.gd" id="1_favor"]
-[ext_resource type="Script" path="res://scenes/npc/favor_step.gd" id="2_step"]
+[ext_resource type="Script" uid="uid://bpxg5wvxcetn6" path="res://scenes/npc/favor_step.gd" id="2_step"]
 
 [sub_resource type="Resource" id="FavorStep_1"]
 script = ExtResource("2_step")
-action = 0
 objective = "Brew and pick up a coffee"
 
 [sub_resource type="Resource" id="FavorStep_2"]

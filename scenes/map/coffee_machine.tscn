@@ -122,6 +122,7 @@ texture = SubResource("AtlasTexture_dctqo")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="CollisionShape2D" unique_id=633340287]
 libraries/ = SubResource("AnimationLibrary_dctqo")
+speed_scale = 0.2
 
 [node name="NPCStation" type="Marker2D" parent="." unique_id=461505119 node_paths=PackedStringArray("interactible_body") groups=["navigation_obstacles"]]
 position = Vector2(8, -17)

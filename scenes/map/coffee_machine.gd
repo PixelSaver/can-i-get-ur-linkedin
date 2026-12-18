@@ -56,5 +56,6 @@ func grab_coffee() -> bool:
 func brew_coffee() -> bool:
 	if state == CoffeeState.NO_COFFEE:
 		anim_player.play("coffee")
+		state = CoffeeState.BREWING_COFFEE
 		return true
 	return false
