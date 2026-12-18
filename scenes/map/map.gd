@@ -9,7 +9,7 @@ const NPC_SCENE: PackedScene = preload("res://scenes/npc/npc.tscn")
 @export_category("Useful Tweaks")
 ## All characters that are manual need to be entered here
 @export var manual_characters: Array[CharacterData] = [
-	preload("res://assets/characters/test.tres"),
+# preload("res://assets/characters/test.tres"),
 ]
 @export var target_npc_count := 5
 

@@ -67,46 +67,14 @@ func get_character(npc_id) -> CharacterData:
 func change_friendship(npc_id: int, delta: int) -> void:
 	var memory := get_memory(npc_id)
 	if memory == null:
-		push_error("RelationshipManager.change_friendship: NPC ID %s is not registered (delta: %s)." % [npc_id, delta])
+		push_error(
+			(
+				"RelationshipManager.change_friendship: NPC ID %s is not registered (delta: %s)."
+				% [npc_id, delta]
+			)
+		)
 		return
 	var old_value = memory.friendship
 	memory.friendship += delta
 	if memory.friendship != old_value:
 		friendship_changed.emit(npc_id, old_value, memory.friendship)
-
-#
-#
-# var relationships: Dictionary = {}
-#
-#
-
-##
-#
-#
-#
-#
-# func set_flag(npc_id: int, flag_id: String, flag_value: bool) -> void:
-# 	if not relationships.has(npc_id):
-# 		push_error(
-# 			(
-# 				"Setting flag %s of value %s for NPC ID %s that doesn't exist (the id doesn't exist)"
-# 				% [flag_id, flag_value, npc_id]
-# 			)
-# 		)
-# 		return
-#
-# 	var flags: Dictionary = relationships[npc_id]["flags"]
-# 	if flag_value:
-# 		flags.set(flag_id, true)
-# 	else:
-# 		flags.erase(flag_id)
-#
-#
-# func has_flag(npc_id: int, flag: String) -> bool:
-# 	if not relationships.has(npc_id):
-# 		push_error(
-# 			"Checking flag %s NPC ID %s that doesn't exist (the id doesn't exist)" % [flag, npc_id]
-# 		)
-# 		return false
-# 	var flags: Dictionary = relationships[npc_id]["flags"]
-# 	return flags.get(flag, false)
