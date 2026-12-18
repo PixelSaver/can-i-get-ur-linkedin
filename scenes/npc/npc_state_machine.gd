@@ -17,6 +17,9 @@ signal initialized
 
 
 func _ready() -> void:
+	if movement_component == null:
+		push_error("NPCStateMachine %s is missing its movement component." % get_path())
+		return
 	movement_component.movement_ended.connect(_on_movement_ended)
 
 
@@ -105,9 +108,13 @@ class Task:
 ## a NPCStation, the npc will hover there and try to return if
 ## pushed.
 func start_task(task: Task) -> bool:
-	if task == null or state != State.IDLE or not is_instance_valid(task.destination):
+	if task == null or not is_instance_valid(task.destination):
+		push_error("NPCStateMachine %s: Cannot start a task without a valid destination." % get_path())
 		return false
 	if not task.perform.is_valid():
+		push_error("NPCStateMachine %s: Task for %s has no valid action." % [get_path(), task.destination.name])
+		return false
+	if state != State.IDLE:
 		return false
 
 	_active_task = task

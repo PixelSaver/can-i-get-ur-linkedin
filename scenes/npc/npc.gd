@@ -9,6 +9,7 @@ const LOG_NPC_THINKING := true
 @export var state_machine: NPCStateMachine
 var memory: NPCMemory
 var _last_direction := Vector2.DOWN
+var t: Tween
 
 
 func _ready() -> void:
@@ -17,6 +18,24 @@ func _ready() -> void:
 		return
 	animated_sprite.animation_changed.connect(_sync_sprite_shader)
 	animated_sprite.frame_changed.connect(_sync_sprite_shader)
+	RelationshipManager.friendship_changed.connect(_on_friendship_changed)
+
+
+func _on_friendship_changed(character_id: int, old_value: int, new_value: int) -> void:
+	if character_id != npc_id or old_value == new_value:
+		return
+	if t and t.is_running():
+		t.kill()
+	t = create_tween().set_trans(Tween.TRANS_QUINT).set_ease(Tween.EASE_OUT)
+	t.set_loops(3)
+	if new_value > old_value:
+		t.tween_property(sprite, "modulate", Color.MEDIUM_SEA_GREEN, 0.3)
+		t.set_ease(Tween.EASE_IN)
+		t.tween_property(sprite, "modulate", Color.WHITE, 0.3)
+	else:
+		t.tween_property(sprite, "modulate", Color.TOMATO, 0.3)
+		t.set_ease(Tween.EASE_IN)
+		t.tween_property(sprite, "modulate", Color.WHITE, 0.3)
 
 
 func _process(delta: float) -> void:
@@ -62,6 +81,7 @@ func initialize_npc(mem: NPCMemory) -> void:
 		push_error("NPC %s is missing it's state machine" % self.name)
 		return
 	memory = mem
+	npc_id = mem.character.id
 	log_thinking("Ready to choose a task.")
 	state_machine.initialize_state_machine(mem)
 
