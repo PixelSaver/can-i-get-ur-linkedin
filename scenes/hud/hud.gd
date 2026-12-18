@@ -21,13 +21,13 @@ var _current_day := 0:
 
 func _ready() -> void:
 	Global.hud = self
-	RelationshipManager.friendship_changed.connect(func(_x, _y, _z): update_friendship_label())
-	await get_tree().create_timer(0.3).timeout
-	Global.player.focused_changed.connect(func(_x): update_friendship_label())
-	update_friendship_label()
+	RelationshipManager.friendship_changed.connect(_on_friendship_changed)
 	PromiseManager.promise_started.connect(func(_p): update_friendship_label())
 	PromiseManager.promise_progressed.connect(func(_p): update_friendship_label())
 	PromiseManager.promise_resolved.connect(func(_p): update_friendship_label())
+	await get_tree().create_timer(0.3).timeout
+	Global.player.focused_changed.connect(func(_x): update_friendship_label())
+	update_friendship_label()
 
 
 func _on_friendship_changed(id: int, old_value: int, new_value: int) -> void:

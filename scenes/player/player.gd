@@ -9,8 +9,8 @@ var focused: InteractibleBody:
 	set(val):
 		if focused == val:
 			return
-		focused_changed.emit(val)
 		focused = val
+		focused_changed.emit(val)
 
 var interactibles: Array[InteractibleBody] = []
 
