@@ -1,5 +1,4 @@
 ~ general
-% {{npc.first_name}}: some [[great|horrid|splendid|absolutely horrendous|pleasant|beautiful|mild|extreme]] weather we have today, innit?
 % {{npc.first_name}}: hey!!
 % {{npc.first_name}}: i bought [[an orange|a banana|a kiwi|an almond|a cashew|a book]] the other day. it tasted... [[odd|like my dictionary|scrumptious|like chocolate|interesting...|like the mystery meat from my elementary school|like a desk]]?
 % {{npc.first_name}}: i forgot why i walked over here.
@@ -54,22 +53,32 @@ if npc.personality == null
 
 
 ~ high_agreeableness
-
+% {{npc.first_name}}: [[oh hey|wait|btw]], your [[outfit|sweater|shirt|jacket|hair]] looked [[really good|so nice|super cute|great]] [[yesterday|yesterday morning|the other day|last week|earlier this week|this morning]][[!|!!| :P]]
+% {{npc.first_name}}: [[hey|oh hey|hi]], nice job on the [[report|presentation|spreadsheet]] [[today|earlier|this morning]]. i [[meant to say that earlier|forgot to tell you|figured you should know]].
+$> RelationshipManager.change_friendship(npc_id, 2)
 => END
 
 
 ~ low_agreeableness
-
+% {{npc.first_name}}: [[no|nope|nah]], i didn't [[move|take|borrow]] your [[stapler|mug|charger]]. mine [[actually works|is right here|is better anyway]].   [$> RelationshipManager.change_friendship(npc_id, -2)]
+% {{npc.first_name}}: [[wait|hold on|sorry]], they asked [[you|the intern|the person who broke the printer]] to [[lead the meeting|train the new hire|run the project]]? [[oh, i have got to see this|save me a seat|this should be fun]].
+% {{npc.first_name}}: [[ugh|honestly|i swear|omg|dude]], [[girls|guys]] [[bring|cause|come with]] [[so much|way too much|nothing but|nonstop]] [[drama|chaos|gossip|bickering|stress|nonsense|petty arguing|back-and-forth|group chat beef]] [[lately|sometimes|this week|for no reason]][[.|...|, i swear.|, it's exhausting.]]
+% {{npc.first_name}}: [[ugh|dude|i swear]], people ask for my linkedin before they even [[say hi|ask my name|introduce themselves]]... [[wait, is that why you're here|you were about to ask, huh|you better not have linkedin open right now]]?
+$> RelationshipManager.change_friendship(npc_id, -2)
 => END
 
 
 ~ high_impulsiveness
 % {{npc.first_name}}: just a few hundred off the company card, who's to say it was me?
+$> RelationshipManager.change_friendship(npc_id, -1)
 => END
 
 
 ~ low_impulsiveness
-
+% {{npc.first_name}}: some [[great|horrid|splendid|absolutely horrendous|pleasant|beautiful|mild|extreme]] weather we have today, innit?
+% {{npc.first_name}}: looked like it might [[rain|drizzle|get windy]] [[this morning|earlier|on my way out]], so i brought my [[jacket|hoodie|umbrella]] just in case.
+% {{npc.first_name}}: that [[movie|show|documentary]] took [[a while|a good half hour|most of the first episode]] to get going. i'm [[glad i stuck with it|kinda into it now|gonna finish it tonight]].
+$> RelationshipManager.change_friendship(npc_id, 1)
 => END
 
 
@@ -79,7 +88,7 @@ if npc.personality == null
 % [if RelationshipManager.get_total_friendship() - RelationshipManager.get_friendship(npc_id) >= 150] {{npc.first_name}}: you've [[made|become]] friends with so many other people... i kinda liked having you all to myself  [$> RelationshipManager.change_friendship(npc_id, -3)]
 % {{npc.first_name}}: [[next time|tomorrow|at lunch]], you could [[sit with me|come say hi first|save me a spot]] too, yk.
 % {{npc.first_name}}: [[wait|hold on|sorry]], that [[guy|girl|person|intern]]'s [[plant|assignemnt|intern work|presentation]] got more [[compliments|attention|recognition]] than my [[report|presentation|entire project]]?
-$> RelationshipManager.change_friendship(npc_id, -3)
+$> RelationshipManager.change_friendship(npc_id, -2)
 => END
 
 
