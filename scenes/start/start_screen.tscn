@@ -6,6 +6,8 @@
 [ext_resource type="Texture2D" uid="uid://bdm7fhdjtv3cw" path="res://assets/ui/linkedin_page/Layer.png" id="3_ltrpm"]
 [ext_resource type="Texture2D" uid="uid://c58qoambvv2ml" path="res://assets/ui/linkedin_page/Anon pfp.png" id="4_caj3f"]
 [ext_resource type="Texture2D" uid="uid://c1aayk3nnixql" path="res://assets/ui/linkedin_page/Page base.png" id="4_las0u"]
+[ext_resource type="Script" uid="uid://b4pdlxyjxim6i" path="res://utilities/ui/tweenable.gd" id="7_caj3f"]
+[ext_resource type="PackedScene" uid="uid://tifntgosgrp2" path="res://utilities/ui/custom_slider.tscn" id="8_hj785"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4qitg"]
 atlas = ExtResource("4_las0u")
@@ -55,7 +57,7 @@ anti_aliasing = false
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ltrpm"]
 
-[node name="StartScreen" type="Control" unique_id=213840777 node_paths=PackedStringArray("buttons", "name_edit", "bio_edit")]
+[node name="StartScreen" type="Control" unique_id=213840777 node_paths=PackedStringArray("buttons", "name_edit", "bio_edit", "settings_tweenable")]
 texture_filter = 1
 layout_mode = 3
 anchors_preset = 15
@@ -64,9 +66,10 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_o7i0r")
-buttons = [NodePath("ScaleContainer/Control/MarginContainer/HBoxContainer/VBoxContainer/CenterContainer/AspectRatioContainer/VBoxContainer/Play"), NodePath("ScaleContainer/Control/MarginContainer/HBoxContainer/VBoxContainer/CenterContainer/AspectRatioContainer/VBoxContainer/Settings"), NodePath("ScaleContainer/Control/MarginContainer/HBoxContainer/VBoxContainer/CenterContainer/AspectRatioContainer/VBoxContainer/Credits"), NodePath("ScaleContainer/Control/MarginContainer/HBoxContainer/VBoxContainer/CenterContainer/AspectRatioContainer/VBoxContainer/Quit")]
+buttons = [NodePath("ScaleContainer/Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/PlayButtonCont/CenterContainer/AspectRatioContainer/VBoxContainer/Play"), NodePath("ScaleContainer/Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/PlayButtonCont/CenterContainer/AspectRatioContainer/VBoxContainer/Settings"), NodePath("ScaleContainer/Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/PlayButtonCont/CenterContainer/AspectRatioContainer/VBoxContainer/Credits"), NodePath("ScaleContainer/Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/PlayButtonCont/CenterContainer/AspectRatioContainer/VBoxContainer/Quit"), NodePath("ScaleContainer/Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/CenterContainer/AspectRatioContainer/SettingsButtonCont/SettingsBack")]
 name_edit = NodePath("ScaleContainer/Control/MarginContainer/HBoxContainer/MarginContainer/VBoxContainer2/LineEdit")
 bio_edit = NodePath("ScaleContainer/Control/MarginContainer/HBoxContainer/MarginContainer/VBoxContainer2/HBoxContainer/TextEdit")
+settings_tweenable = NodePath("ScaleContainer/Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/Tweenable")
 intro_cutscene = "as a new intern in the company, you must now
 survive the next round of layoffs, in [color=dark_red][shake level=2]7 days[/shake][/color].
 make as many friends as you can to stay on the playroll.
@@ -126,6 +129,7 @@ theme_override_constants/margin_right = 40
 
 [node name="Control" type="Control" parent="ScaleContainer" unique_id=1854205483]
 layout_mode = 2
+offset_transform_enabled = true
 
 [node name="MarginContainer" type="MarginContainer" parent="ScaleContainer/Control" unique_id=1038642243]
 layout_mode = 1
@@ -183,12 +187,37 @@ no, really."
 context_menu_enabled = false
 emoji_menu_enabled = false
 
-[node name="VBoxContainer" type="VBoxContainer" parent="ScaleContainer/Control/MarginContainer/HBoxContainer" unique_id=1225220536]
+[node name="ClipBox" type="Control" parent="ScaleContainer/Control/MarginContainer/HBoxContainer" unique_id=280714012]
+clip_contents = true
 layout_mode = 2
+size_flags_horizontal = 3
+offset_transform_enabled = true
+offset_transform_pivot_ratio = Vector2(0, 0)
+offset_transform_visual_only = false
+
+[node name="MovingComponent" type="Control" parent="ScaleContainer/Control/MarginContainer/HBoxContainer/ClipBox" unique_id=1240185122]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(-1, 0)
+offset_transform_pivot_ratio = Vector2(0, 0)
+offset_transform_visual_only = false
+
+[node name="PlayButtonCont" type="VBoxContainer" parent="ScaleContainer/Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent" unique_id=1225220536]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 size_flags_horizontal = 3
 alignment = 1
 
-[node name="RichTextLabel" type="RichTextLabel" parent="ScaleContainer/Control/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1296593716]
+[node name="RichTextLabel" type="RichTextLabel" parent="ScaleContainer/Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/PlayButtonCont" unique_id=1296593716]
 visible = false
 layout_mode = 2
 theme_override_font_sizes/normal_font_size = 40
@@ -200,30 +229,67 @@ scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="CenterContainer" type="CenterContainer" parent="ScaleContainer/Control/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1235535305]
+[node name="CenterContainer" type="CenterContainer" parent="ScaleContainer/Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/PlayButtonCont" unique_id=1235535305]
 layout_mode = 2
 
-[node name="AspectRatioContainer" type="AspectRatioContainer" parent="ScaleContainer/Control/MarginContainer/HBoxContainer/VBoxContainer/CenterContainer" unique_id=810887410]
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="ScaleContainer/Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/PlayButtonCont/CenterContainer" unique_id=810887410]
 layout_mode = 2
 ratio = 0.6
 stretch_mode = 1
 
-[node name="VBoxContainer" type="VBoxContainer" parent="ScaleContainer/Control/MarginContainer/HBoxContainer/VBoxContainer/CenterContainer/AspectRatioContainer" unique_id=1095077463]
+[node name="VBoxContainer" type="VBoxContainer" parent="ScaleContainer/Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/PlayButtonCont/CenterContainer/AspectRatioContainer" unique_id=1095077463]
 layout_mode = 2
 theme_override_constants/separation = 4
 
-[node name="Play" parent="ScaleContainer/Control/MarginContainer/HBoxContainer/VBoxContainer/CenterContainer/AspectRatioContainer/VBoxContainer" unique_id=1040218303 instance=ExtResource("2_o7i0r")]
+[node name="Play" parent="ScaleContainer/Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/PlayButtonCont/CenterContainer/AspectRatioContainer/VBoxContainer" unique_id=1040218303 instance=ExtResource("2_o7i0r")]
 layout_mode = 2
 text = "Play"
 
-[node name="Settings" parent="ScaleContainer/Control/MarginContainer/HBoxContainer/VBoxContainer/CenterContainer/AspectRatioContainer/VBoxContainer" unique_id=2078336426 instance=ExtResource("2_o7i0r")]
+[node name="Settings" parent="ScaleContainer/Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/PlayButtonCont/CenterContainer/AspectRatioContainer/VBoxContainer" unique_id=2078336426 instance=ExtResource("2_o7i0r")]
 layout_mode = 2
 text = "Settings"
 
-[node name="Credits" parent="ScaleContainer/Control/MarginContainer/HBoxContainer/VBoxContainer/CenterContainer/AspectRatioContainer/VBoxContainer" unique_id=7262703 instance=ExtResource("2_o7i0r")]
+[node name="Credits" parent="ScaleContainer/Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/PlayButtonCont/CenterContainer/AspectRatioContainer/VBoxContainer" unique_id=7262703 instance=ExtResource("2_o7i0r")]
 layout_mode = 2
 text = "Credits"
 
-[node name="Quit" parent="ScaleContainer/Control/MarginContainer/HBoxContainer/VBoxContainer/CenterContainer/AspectRatioContainer/VBoxContainer" unique_id=583810831 instance=ExtResource("2_o7i0r")]
+[node name="Quit" parent="ScaleContainer/Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/PlayButtonCont/CenterContainer/AspectRatioContainer/VBoxContainer" unique_id=583810831 instance=ExtResource("2_o7i0r")]
 layout_mode = 2
 text = "Quit"
+
+[node name="Tweenable" type="Node" parent="ScaleContainer/Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent" unique_id=1200182643]
+script = ExtResource("7_caj3f")
+tween_value = 1.0
+tween_mode = 3
+direction = Vector2(-1, 0)
+from_to = Vector2(0, 1)
+ot_pivot_ratio = Vector2(0, 0)
+metadata/_custom_type_script = "uid://b4pdlxyjxim6i"
+
+[node name="CenterContainer" type="CenterContainer" parent="ScaleContainer/Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent" unique_id=1962979612]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(1, 0)
+offset_transform_visual_only = false
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="ScaleContainer/Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/CenterContainer" unique_id=1786178382]
+layout_mode = 2
+ratio = 0.6
+stretch_mode = 1
+
+[node name="SettingsButtonCont" type="VBoxContainer" parent="ScaleContainer/Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/CenterContainer/AspectRatioContainer" unique_id=543965086]
+custom_minimum_size = Vector2(49, 0)
+layout_mode = 2
+alignment = 1
+
+[node name="AudioSlider" parent="ScaleContainer/Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/CenterContainer/AspectRatioContainer/SettingsButtonCont" unique_id=717530138 instance=ExtResource("8_hj785")]
+layout_mode = 2
+
+[node name="SettingsBack" parent="ScaleContainer/Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/CenterContainer/AspectRatioContainer/SettingsButtonCont" unique_id=1431751983 instance=ExtResource("2_o7i0r")]
+layout_mode = 2
+text = "Back"

@@ -27,6 +27,35 @@ stream_0/stream = ExtResource("1_ey1jl")
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fdur0"]
 
+[sub_resource type="Gradient" id="Gradient_8b02l"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0, 0, 0, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_a6c2q"]
+gradient = SubResource("Gradient_8b02l")
+width = 1
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ayf7i"]
+gradient = SubResource("Gradient_8b02l")
+width = 1
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_t5khu"]
+gradient = SubResource("Gradient_8b02l")
+width = 1
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_pybr3"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ey1jl"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+draw_center = false
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
 [resource]
 default_font = ExtResource("2_71rqx")
 default_font_size = 10
@@ -39,6 +68,13 @@ Button/styles/focus = SubResource("StyleBoxEmpty_plx5h")
 Button/styles/hover = SubResource("StyleBoxEmpty_c7qcy")
 Button/styles/normal = SubResource("StyleBoxEmpty_rfxp3")
 Button/styles/pressed = SubResource("StyleBoxEmpty_fdur0")
+HSlider/icons/grabber = SubResource("GradientTexture1D_a6c2q")
+HSlider/icons/grabber_disabled = SubResource("GradientTexture1D_a6c2q")
+HSlider/icons/grabber_highlight = SubResource("GradientTexture1D_ayf7i")
+HSlider/icons/tick = SubResource("GradientTexture1D_t5khu")
+HSlider/styles/grabber_area = SubResource("StyleBoxEmpty_pybr3")
+HSlider/styles/grabber_area_highlight = SubResource("StyleBoxFlat_ey1jl")
+HSlider/styles/slider = SubResource("StyleBoxFlat_ey1jl")
 MarginContainer/constants/margin_bottom = 5
 MarginContainer/constants/margin_left = 5
 MarginContainer/constants/margin_right = 5
