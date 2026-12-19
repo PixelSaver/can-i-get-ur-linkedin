@@ -21,11 +21,16 @@ func _enter_tree() -> void:
 
 func _ready() -> void:
 	await get_parent().ready
-	var map_rid := nav_region.get_navigation_map()
-	while NavigationServer2D.map_get_iteration_id(map_rid) == 0:
+	var region_rid := nav_region.get_rid()
+	while NavigationServer2D.region_get_iteration_id(region_rid) == 0:
 		await get_tree().physics_frame
 
 	spawn_all_npcs()
+
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("2") and OS.is_debug_build():
+		Global.go_to_scene(Global.Scene.START)
 
 
 func spawn_all_npcs() -> void:
