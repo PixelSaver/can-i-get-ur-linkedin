@@ -28,11 +28,14 @@ func _on_anim_finished(anim_name: String) -> void:
 func interact() -> void:
 	super()
 	if grab_coffee():
-		PromiseManager.perform_action(Favor.Action.GET_COFFEE)
+		var progressed := PromiseManager.perform_action(Favor.Action.GET_COFFEE)
+		print("Coffee promise progressed? %s" % progressed)
 		SignalBus.coffee_taken.emit()
 		Global.bubble(self, "hot coffee!")
 	elif not has_coffee() and brew_coffee():
 		Global.bubble(self, "no coffee, brewing")
+	else:
+		Global.bubble(self, "already brewing")
 	# if state == CoffeeState.NO_COFFEE:
 	# 	anim_player.play("coffee")
 	# elif state == CoffeeState.HAS_COFFEE:
