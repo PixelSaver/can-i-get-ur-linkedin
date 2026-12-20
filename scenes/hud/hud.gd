@@ -74,5 +74,5 @@ func _process(delta: float) -> void:
 
 	var hours = floori(day_progress * 24.)
 	var hour_str = "%s%s" % [(hours + 11) % 12 + 1, "am" if hours < 12 else "pm"]
-	var time_str = "Day %d/%d, %s" % [_current_day + 1, Global.total_days, hour_str]
+	var time_str = "day %d/%d, %s" % [_current_day + 1, Global.total_days, hour_str]
 	time_label.text = time_str

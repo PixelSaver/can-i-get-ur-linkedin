@@ -4,6 +4,7 @@ class_name StartScreen
 @export var buttons: Array[CustomButton]
 @export var name_edit: LineEdit
 @export var bio_edit: TextEdit
+@export var settings_tweenable: Tweenable
 @export_multiline() var intro_cutscene := ""
 var all_t: Array[Tweenable] = []
 var t: Tween
@@ -14,6 +15,7 @@ func _ready() -> void:
 	for but in buttons:
 		but.pressed.connect(_on_button_pressed.bind(but.name))
 	name_edit.text_changed.connect(_on_text_changed)
+	settings_tweenable.tween_value = 0.0
 
 
 func _on_text_changed(new_string: String) -> void:
@@ -26,11 +28,19 @@ func _on_button_pressed(_name: String) -> void:
 			var cutscene: Cutscene = Global.go_to_scene(Global.Scene.CUTSCENE)
 			cutscene.start_cutscene(intro_cutscene, func(): Global.go_to_scene(Global.Scene.MAIN))
 		"settings":
-			pass
+			if t and t.is_running():
+				t.kill()
+			t = default_tween()
+			t.tween_property(settings_tweenable, "tween_value", 1.0, 0.5)
 		"credits":
 			pass
 		"quit":
 			pass
+		"settingsback":
+			if t and t.is_running():
+				t.kill()
+			t = default_tween()
+			t.tween_property(settings_tweenable, "tween_value", 0.0, 0.5)
 		_:
 			push_warning("PixelMenu(%s) failed to find button name <%s>" % [self, _name])
 
