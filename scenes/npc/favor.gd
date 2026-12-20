@@ -20,7 +20,10 @@ enum Action {
 enum Target {
 	NONE,
 	REQUESTER,
-	COWORKER,
+	COWORKER_ANY,
+	COWORKER_RIVAL,
+	COWORKER_CRUSH,
+	COWORKER_BOSS,
 }
 
 @export var id: StringName
@@ -30,7 +33,7 @@ enum Target {
 @export var enabled := true
 
 @export_group("Requirements")
-@export var minimum_friendship: int = 0
+@export var friendship_required: int = 0
 @export var requires_trust := false
 @export var repeatable := false
 
@@ -39,24 +42,23 @@ enum Target {
 @export var days_to_complete := 1
 
 @export_group("consequences")
-@export var friendship_reward := 8
+@export var friendship_reward := 9
 @export var friendship_failure := -5
 @export var friendship_cancel := -2
 @export var friendship_betrayal := -15
 
 
+static func is_coworker(target: Target) -> bool:
+	return target != Target.REQUESTER and target != Target.NONE
+
+
 func needs_coworker() -> bool:
+	return not get_coworker_targets().is_empty()
+
+
+func get_coworker_targets() -> Array[Target]:
+	var targets: Array[Target] = []
 	for step in steps:
-		if get_action_target(step.action):
-			return true
-	return false
-
-
-static func get_action_target(action: Action) -> Target:
-	match action:
-		Action.RETURN_TO_NPC:
-			return Target.REQUESTER
-		Action.DELIVER_TO_COWORKER, Action.GET_SIGNATURE, Action.DISTRACT_COWORKER, Action.ANGER_COWORKER:
-			return Target.COWORKER
-		_:
-			return Target.NONE
+		if is_coworker(step.target) and not targets.has(step.target):
+			targets.append(step.target)
+	return targets

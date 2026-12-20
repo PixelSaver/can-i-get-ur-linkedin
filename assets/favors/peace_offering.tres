@@ -10,11 +10,13 @@ objective = "Brew and pick up a coffee"
 [sub_resource type="Resource" id="FavorStep_2"]
 script = ExtResource("2_step")
 action = 9
-objective = "Bring the coworker a coffee and apologize"
+target = 2
+objective = "Bring {coworker} a coffee and apologize"
 
 [sub_resource type="Resource" id="FavorStep_3"]
 script = ExtResource("2_step")
 action = 4
+target = 1
 objective = "Return to {npc}"
 
 [resource]
@@ -22,7 +24,7 @@ script = ExtResource("1_favor")
 id = &"peace_offering"
 display_name = "messenger"
 enabled = false
-minimum_friendship = 8
+friendship_required = 8
 steps = Array[ExtResource("2_step")]([SubResource("FavorStep_1"), SubResource("FavorStep_2"), SubResource("FavorStep_3")])
 friendship_reward = 9
 friendship_betrayal = -14

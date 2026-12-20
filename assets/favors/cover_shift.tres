@@ -16,6 +16,7 @@ objective = "Pick up the printout"
 [sub_resource type="Resource" id="FavorStep_3"]
 script = ExtResource("2_step")
 action = 4
+target = 1
 objective = "Return to {npc}"
 
 [resource]
@@ -23,7 +24,7 @@ script = ExtResource("1_favor")
 id = &"cover_shift"
 display_name = "clocked in locked out"
 enabled = false
-minimum_friendship = 15
+friendship_required = 15
 requires_trust = true
 steps = Array[ExtResource("2_step")]([SubResource("FavorStep_1"), SubResource("FavorStep_2"), SubResource("FavorStep_3")])
 friendship_reward = 14

@@ -16,13 +16,14 @@ objective = "tear up the printout at the bin"
 [sub_resource type="Resource" id="FavorStep_3"]
 script = ExtResource("2_step")
 action = 4
+target = 1
 objective = "return to {npc}"
 
 [resource]
 script = ExtResource("1_favor")
 id = &"confidential_letter"
 display_name = "don't read pls"
-minimum_friendship = 18
+friendship_required = 18
 requires_trust = true
 steps = Array[ExtResource("2_step")]([SubResource("FavorStep_1"), SubResource("FavorStep_2"), SubResource("FavorStep_3")])
 friendship_reward = 12

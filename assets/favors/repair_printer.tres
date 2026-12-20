@@ -16,6 +16,7 @@ objective = "Pick up the printout"
 [sub_resource type="Resource" id="FavorStep_3"]
 script = ExtResource("2_step")
 action = 4
+target = 1
 objective = "Return to {npc}"
 
 [resource]

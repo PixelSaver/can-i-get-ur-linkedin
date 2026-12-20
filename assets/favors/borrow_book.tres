@@ -11,6 +11,7 @@ objective = "get the green mystery novel"
 [sub_resource type="Resource" id="FavorStep_2"]
 script = ExtResource("2_step")
 action = 4
+target = 1
 objective = "return to {npc}"
 
 [resource]

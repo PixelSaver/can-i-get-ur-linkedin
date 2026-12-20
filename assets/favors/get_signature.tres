@@ -11,11 +11,13 @@ objective = "Pick up the printout"
 [sub_resource type="Resource" id="FavorStep_2"]
 script = ExtResource("2_step")
 action = 10
-objective = "Get the coworker to sign the petition"
+target = 5
+objective = "Get {coworker} to sign the petition"
 
 [sub_resource type="Resource" id="FavorStep_3"]
 script = ExtResource("2_step")
 action = 4
+target = 1
 objective = "Return to {npc}"
 
 [resource]
@@ -23,7 +25,7 @@ script = ExtResource("1_favor")
 id = &"get_signature"
 display_name = "peace and quiet"
 enabled = false
-minimum_friendship = 6
+friendship_required = 6
 steps = Array[ExtResource("2_step")]([SubResource("FavorStep_1"), SubResource("FavorStep_2"), SubResource("FavorStep_3")])
 days_to_complete = 2
 friendship_reward = 11

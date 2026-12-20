@@ -36,6 +36,8 @@ func accept_favor(npc_id: int, favor: Favor) -> bool:
 	if memory == null or not memory.can_request_favor(favor):
 		return false
 	active_promise = Promise.create(favor, npc_id, _current_day)
+	if active_promise == null:
+		return false
 	promise_started.emit(active_promise)
 	return true
 
@@ -50,10 +52,10 @@ func decline_favor(npc_id: int) -> bool:
 
 
 ## performs action if it's next in the list, otherwise nothing
-func perform_action(action: Favor.Action) -> bool:
+func perform_action(action: Favor.Action, target_id := -1) -> bool:
 	if active_promise == null:
 		return false
-	if not active_promise.advance(action):
+	if not active_promise.advance(action, target_id):
 		return false
 	promise_progressed.emit(active_promise)
 	return true
@@ -91,7 +93,7 @@ func deliver(npc_id: int) -> bool:
 		return false
 	if active_promise.npc_id != npc_id:
 		return false
-	if not perform_action(Favor.Action.RETURN_TO_NPC):
+	if not perform_action(Favor.Action.RETURN_TO_NPC, npc_id):
 		return false
 	return resolve(Promise.Status.COMPLETED)
 
@@ -108,12 +110,6 @@ func accept_wanted_favor(npc_id: int) -> bool:
 	m.last_favor_day = _current_day
 	return true
 
-
-## returns a coworker id that isn't the requester
-func pick_coworker(requester_id: int) -> int:
-	var candidates := RelationshipManager.memory_by_id.keys()
-	candidates.erase(requester_id)
-	return -1 if candidates.is_empty() else candidates.pick_random()
 
 
 func has_promise_for(npc_id: int) -> bool:

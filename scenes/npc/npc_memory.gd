@@ -56,7 +56,7 @@ func choose_favor() -> Favor:
 	if wanted_favor != null:
 		return wanted_favor
 	var available: Array[Favor] = character.possible_favors.filter(
-		func(f: Favor) -> bool: return can_request_favor(f)
+		func(f: Favor) -> bool: return can_request_favor(f) and has_favor_targets(f)
 	)
 
 	if available.is_empty():
@@ -75,7 +75,7 @@ func wants(favor_id: StringName) -> bool:
 ## answers if favor is askable depending on friendship,
 ## trust, and repeatability. no checks for if it's possible
 func can_request_favor(favor: Favor) -> bool:
-	if not favor.enabled or friendship < favor.minimum_friendship:
+	if not favor.enabled or friendship < favor.friendship_required:
 		return false
 	if favor.requires_trust and trust_broken:
 		return false
@@ -109,6 +109,36 @@ func populate_relationships() -> void:
 		crushes.append(candidates.pop_back())
 		if candidates.is_empty():
 			return
+
+
+func has_favor_targets(favor: Favor) -> bool:
+	for target in favor.get_coworker_targets():
+		if _coworker_candidates(target).is_empty():
+			return false
+	return true
+
+
+func _coworker_candidates(target: Favor.Target) -> Array[int]:
+	var candidates: Array[int] = []
+	match target:
+		Favor.Target.COWORKER_RIVAL:
+			candidates = rivals
+		Favor.Target.COWORKER_CRUSH:
+			candidates = crushes
+		Favor.Target.COWORKER_BOSS:
+			candidates.append(boss)
+		Favor.Target.COWORKER_ANY:
+			candidates.assign(RelationshipManager.memory_by_id.keys())
+	return candidates.filter(
+		func(id: int) -> bool: return id != get_id() and RelationshipManager.memory_by_id.has(id)
+	)
+
+
+func pick_target(target: Favor.Target) -> int:
+	if target == Favor.Target.REQUESTER:
+		return get_id()
+	var candidates := _coworker_candidates(target)
+	return -1 if candidates.is_empty() else candidates.pick_random()
 
 
 func get_rival_id() -> int:
