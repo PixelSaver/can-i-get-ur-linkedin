@@ -14,7 +14,7 @@ if memory.wants("get_signature"):
 if memory.wants("peace_offering"):
 	=> peace_offering
 if memory.wants("whiteboard"):
-	{{npc.first_name}}: hey, i forgot to to wipe the whiteboard after my presentation
+	{{npc.first_name}}: hey, i forgot to wipe the whiteboard after my presentation
 	{{npc.first_name}}: could you get that for me?
 	=> decision
 if memory.wants("water"):

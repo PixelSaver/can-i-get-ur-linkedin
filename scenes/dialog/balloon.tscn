@@ -119,6 +119,10 @@ auto_focus_first_item = false
 
 [node name="Button Entry" type="MarginContainer" parent="ScaleContainer/Balloon/VBoxContainer/Responses/CenterContainer/ResponsesMenu" unique_id=32541921]
 layout_mode = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 2
 script = ExtResource("5_2aicj")
 metadata/_custom_type_script = "uid://crflt3qysl3qd"
 

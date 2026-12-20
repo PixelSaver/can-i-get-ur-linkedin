@@ -333,7 +333,7 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_gmv4y"]
 radius = 13.0
 
-[node name="Player" type="RigidBody2D" unique_id=274410228 node_paths=PackedStringArray("interaction_range", "animated_sprite") groups=["navigation_obstacles"]]
+[node name="Player" type="RigidBody2D" unique_id=274410228 node_paths=PackedStringArray("interaction_range", "obj_arrow", "animated_sprite") groups=["navigation_obstacles"]]
 collision_layer = 11
 collision_mask = 11
 physics_material_override = SubResource("PhysicsMaterial_gmlin")
@@ -343,6 +343,7 @@ lock_rotation = true
 linear_damp = 5.0
 script = ExtResource("1_dovo2")
 interaction_range = NodePath("InteractionRange")
+obj_arrow = NodePath("SubViewportContainer/SubViewport/CenterContainer/Control/Polygon2D")
 animated_sprite = NodePath("AnimatedSprite2D")
 metadata/_custom_type_script = "uid://c6feep324svmi"
 
@@ -376,3 +377,29 @@ debug_color = Color(0.7365045, 0.38356295, 0.7027154, 0.41960785)
 [node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="." unique_id=7145194]
 position = Vector2(0, -2)
 radius = 5.0
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=531523723]
+show_behind_parent = true
+offset_right = 40.0
+offset_bottom = 40.0
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(-0.5, -0.5)
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=1530233582]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(320, 180)
+render_target_update_mode = 4
+
+[node name="CenterContainer" type="CenterContainer" parent="SubViewportContainer/SubViewport" unique_id=162783971]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Control" type="Control" parent="SubViewportContainer/SubViewport/CenterContainer" unique_id=225676219]
+layout_mode = 2
+
+[node name="Polygon2D" type="Polygon2D" parent="SubViewportContainer/SubViewport/CenterContainer/Control" unique_id=2000513302]
+polygon = PackedVector2Array(17, -5, 22, 0, 17, 5, 30, 0)

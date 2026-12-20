@@ -4,6 +4,7 @@ class_name Player
 const SPEED = 500.0
 
 @export var interaction_range: Area2D
+@export var obj_arrow: Node2D
 signal focused_changed(new_focus: InteractibleBody)
 var focused: InteractibleBody:
 	set(val):
@@ -18,11 +19,46 @@ var interactibles: Array[InteractibleBody] = []
 @export var animated_sprite: AnimatedSprite2D
 var facing := "front"
 var facing_left := false
+var target: NPC = null
 
 
 func _ready() -> void:
 	Global.player = self
 	update_animation(Vector2.ZERO)
+	PromiseManager.promise_started.connect(_on_promise)
+	PromiseManager.promise_progressed.connect(_on_promise)
+	PromiseManager.promise_resolved.connect(_on_promise)
+	obj_arrow.hide()
+	_on_promise(PromiseManager.active_promise)
+
+
+func _on_promise(p: Promise) -> void:
+	target = null
+	obj_arrow.hide()
+
+	if p == null or not p.is_active() or p.is_finished():
+		return
+
+	var target_id := p.get_target_npc_id()
+	if target_id < 0:
+		return
+
+	for child in Global.map.npc_parent.get_children():
+		if child is NPC and child.npc_id == target_id:
+			target = child
+			break
+
+
+func _process(_delta: float) -> void:
+	if not is_instance_valid(target) or Global.has_dialog:
+		obj_arrow.hide()
+		return
+	var dir = target.global_position - global_position
+	if dir.length() < 30:
+		obj_arrow.hide()
+		return
+	obj_arrow.show()
+	obj_arrow.rotation = dir.angle()
 
 
 func _physics_process(_delta: float) -> void:

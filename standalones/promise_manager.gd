@@ -113,11 +113,12 @@ func accept_wanted_favor(npc_id: int) -> bool:
 	if not m or not m.wanted_favor:
 		return false
 
-	if accept_favor(npc_id, m.wanted_favor):
-		if m.wanted_favor.has_action(Favor.Action.WIPE_BOARD):
-			SignalBus.fill_whiteboard.emit()
-		return true
-	return false
+	var favor: Favor = m.wanted_favor
+	if not accept_favor(npc_id, favor):
+		return false
+	if favor.has_action(Favor.Action.WIPE_BOARD):
+		SignalBus.fill_whiteboard.emit()
+	return true
 
 
 func is_coworker_target(npc_id: int) -> bool:
