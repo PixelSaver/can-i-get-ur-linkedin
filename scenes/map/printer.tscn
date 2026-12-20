@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bxni0mx05r8p6" path="res://scenes/map/printer.gd" id="1_wuikd"]
 [ext_resource type="Script" uid="uid://bkuor7uml8g7g" path="res://scenes/npc/npc_station.gd" id="3_vyvaj"]
-[ext_resource type="Texture2D" uid="uid://b02tc5ni1jmy0" path="res://assets/tilesets/Modern_Office_Revamped_v1.2/Modern_Office_16x16.png" id="3_wuikd"]
+[ext_resource type="Texture2D" uid="uid://cfikbjjx2bfgt" path="res://assets/tilesets/Modern_Office_Revamped_v1.2/Modern_Office_16x16.png" id="3_wuikd"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_i1h6v"]
 size = Vector2(25, 16)
