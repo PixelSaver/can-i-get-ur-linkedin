@@ -17,3 +17,7 @@ wasd to move, e to interact
 
 first last names:
 <https://gist.github.com/airborne-commando/aa284cb7145b3c7c74881b39d4a679bc>
+
+## ai usage
+
+ai was used in debugging the project and in generating some of the dialogue in a time crunch
