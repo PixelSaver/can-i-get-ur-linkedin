@@ -109,6 +109,13 @@ func accept_wanted_favor(npc_id: int) -> bool:
 	return true
 
 
+## returns a coworker id that isn't the requester
+func pick_coworker(requester_id: int) -> int:
+	var candidates := RelationshipManager.memory_by_id.keys()
+	candidates.erase(requester_id)
+	return -1 if candidates.is_empty() else candidates.pick_random()
+
+
 func has_promise_for(npc_id: int) -> bool:
 	return active_promise != null and active_promise.npc_id == npc_id
 

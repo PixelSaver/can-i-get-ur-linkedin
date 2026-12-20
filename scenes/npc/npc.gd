@@ -73,6 +73,9 @@ func _ready() -> void:
 		body_entered.connect(_on_body_entered)
 		body_exited.connect(_on_body_exited)
 		RelationshipManager.friendship_changed.connect(_on_friendship_changed)
+		PromiseManager.promise_started.connect(_on_promise)
+		PromiseManager.promise_progressed.connect(_on_promise)
+		PromiseManager.promise_resolved.connect(_on_promise)
 	_apply_appearance()
 	var animated_sprite := sprite as AnimatedSprite2D
 	if not is_instance_valid(animated_sprite):
@@ -107,6 +110,15 @@ func _apply_appearance() -> void:
 		overlay.texture = ACCESSORIES[accessory]
 		accessory_parent.add_child(overlay)
 		_accessory_sprites.append(overlay)
+
+
+func _on_promise(p: Promise) -> void:
+	if not is_instance_valid(p) or not p.is_active() or p.is_finished():
+		return
+	if p.get_target_npc_id() == self.npc_id:
+		set_tint(Tint.YELLOW)
+	else:
+		set_tint(Tint.WHITE)
 
 
 func _on_friendship_changed(character_id: int, old_value: int, new_value: int) -> void:

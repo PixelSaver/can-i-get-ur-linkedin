@@ -11,7 +11,10 @@ enum Status {
 }
 
 @export var favor: Favor
+## ID of who gave player the promise
 @export var npc_id := -1
+## ID of the target coworker for things like anger a coworker
+@export var coworker_id := -1
 @export var status: Status = Status.ACTIVE
 @export var current_step := 0
 @export var started_day := 0
@@ -66,6 +69,7 @@ func resolve(result: Status, current_day: int) -> bool:
 	return true
 
 
+## Returns the current [FavorStep]
 func get_current_step() -> FavorStep:
 	if not is_active() or is_finished():
 		return null
@@ -77,7 +81,23 @@ func get_current_objective() -> String:
 	if step == null:
 		return ""
 	var npc := RelationshipManager.get_character(npc_id)
-	return step.objective.format({"npc": npc.first_name})
+	var coworker := RelationshipManager.get_character(coworker_id)
+	return step.objective.format(
+		{"npc": npc.first_name, "coworker": coworker.first_name if coworker else "your coworker"}
+	)
+
+
+## Returns the current npc necessary to complete the promise's current action
+func get_target_npc_id() -> int:
+	var step = get_current_step()
+	if step == null:
+		return -1
+	match step.action:
+		Favor.Action.RETURN_TO_NPC:
+			return npc_id
+		Favor.Action.ANGER_COWORKER, Favor.Action.DELIVER_TO_COWORKER, Favor.Action.GET_SIGNATURE, Favor.Action.DISTRACT_COWORKER:
+			return coworker_id
+	return -1
 
 
 func get_friendship_change() -> int:
