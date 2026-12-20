@@ -5,7 +5,7 @@ var first: PackedStringArray = (
 	FileAccess.get_file_as_string("res://assets/characters/first.txt").split("\n", false)
 )
 var last: PackedStringArray = (
-	FileAccess.get_file_as_string("res://assets/characters/first.txt").split("\n", false)
+	FileAccess.get_file_as_string("res://assets/characters/last.txt").split("\n", false)
 )
 @export var id: int = -1
 @export var first_name: String

@@ -6,6 +6,7 @@ class_name NPCBrain
 var state_machine: NPCStateMachine
 var on_success: Callable
 var _pending_break_seconds := 0.0
+@onready var hour_favor_roll := randi_range(1, 23)
 
 
 func _ready() -> void:
@@ -23,7 +24,14 @@ func _ready() -> void:
 	state_machine.task_ended.connect(_on_task_ended)
 	state_machine.wander_ended.connect(_on_wander_ended)
 	choose_next_task()
-	SignalBus.day_changed.connect(func(day: int): consider_favor(day))
+	SignalBus.hour_changed.connect(_on_hour_changed)
+	if is_instance_valid(Global.hud):
+		_on_hour_changed(Global.hud.current_hour, PromiseManager.current_day)
+
+
+func _on_hour_changed(hour: int, _day: int) -> void:
+	if hour == hour_favor_roll:
+		consider_favor()
 
 
 func _on_wander_ended(completed: bool) -> void:
@@ -34,14 +42,12 @@ func _on_wander_ended(completed: bool) -> void:
 
 
 func _on_task_ended(task: NPCStateMachine.Task, success: bool) -> void:
-	match task:
-		_coffee_task:
-			if is_instance_valid(task.destination):
-				StationManager.occupy_station(task.destination as NPCStation, false)
-			_coffee_task = null
-			# so npc doesn't hog the station
-			if success and start_break():
-				return
+	if task.destination is NPCStation:
+		StationManager.occupy_station(task.destination, false)
+	if task == _coffee_task:
+		_coffee_task = null
+		if success and start_break():
+			return
 	if not success:
 		pause_before_next_task()
 	elif state_machine.state == NPCStateMachine.State.IDLE:
@@ -56,18 +62,12 @@ func pause_before_next_task() -> void:
 		choose_next_task()
 
 
-## Rolls a favor each day
-func consider_favor(current_day: int) -> void:
+## Rolls a favor each day at a certain time
+func consider_favor() -> void:
 	var m := npc.memory
 	var p := m.character.personality
 
-	if m.has_wanted_favor():
-		return
-	if PromiseManager.has_promise_for(m.get_id()):
-		return
-	if m.last_favor_day == current_day:
-		return
-	if m.last_favor_declined_day == current_day:
+	if not m.can_offer_favor():
 		return
 	var chance := 0.25
 
@@ -76,6 +76,8 @@ func consider_favor(current_day: int) -> void:
 	chance += p.impulsiveness * 0.1
 	if randf() < chance:
 		m.wanted_favor = m.choose_favor()
+		if m.wanted_favor == null:
+			return
 		Global.bubble(
 			npc,
 			(
@@ -109,7 +111,7 @@ func choose_next_task() -> void:
 	var p := memory.character.personality
 	if break_due and p.busyness >= 0.7:
 		if (
-			memory.wanted_favor == null
+			memory.can_offer_favor()
 			and memory.character.possible_favors.has(FavorDatabase.COFFEE)
 			and memory.can_request_favor(FavorDatabase.COFFEE)
 		):
@@ -172,10 +174,7 @@ func brew_coffee(coffee: CoffeeMachine) -> bool:
 		)
 		return false
 	npc.think("coffee", true)
-	if coffee.has_coffee():
-		if coffee.grab_coffee():
-			npc.log_thinking("Coffee grabbed")
-			return true
+	# Only take a cup this NPC brewed; a waiting cup belongs to the player.
 	if not coffee.brew_coffee():
 		return false
 	await coffee.coffee_brewed
@@ -188,7 +187,7 @@ func brew_coffee(coffee: CoffeeMachine) -> bool:
 
 #region Work task
 const WORK_CHUNK := 10.
-var _work_task: NPCStateMachine.Task
+
 
 
 func try_start_work() -> bool:
@@ -203,7 +202,7 @@ func try_start_work() -> bool:
 		StationManager.occupy_station(desk, false)
 		return false
 
-	_work_task = task
+
 	npc.log_thinking("Going to work")
 	return true
 
@@ -211,10 +210,7 @@ func try_start_work() -> bool:
 func do_work(desk: NPCStation) -> bool:
 	npc.log_thinking("Working at %s for %.0f seconds." % [desk.name, WORK_CHUNK])
 	npc.think("working", true)
-	# StationManager.occupy_station(desk)
 	await get_tree().create_timer(WORK_CHUNK, false).timeout
-
-	StationManager.occupy_station(desk, false)
 	return is_instance_valid(desk)
 
 	# return NPCStateMachine.Task.new(station.global_position, station.interactible_body.interact)

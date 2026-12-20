@@ -22,7 +22,8 @@ func _on_anim_finished(anim_name: String) -> void:
 	if anim_name == "coffee":
 		state = CoffeeState.HAS_COFFEE
 		coffee_brewed.emit()
-		Global.bubble(self, "coffee brewed!")
+		if has_coffee():
+			Global.bubble(self, "coffee brewed!")
 
 
 func interact() -> void:

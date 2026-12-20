@@ -84,12 +84,13 @@ if PromiseManager.active_promise.favor.id == "confidential_letter"
 	{{npc.first_name}}: thank you.
 	{{npc.first_name}}: seriously. i mean it.
 - ask why they wanted to quit
-	$> PromiseManager.deliver(npc_id)
 	if memory.friendship >= 30
+		$> PromiseManager.deliver(npc_id)
 		{{npc.first_name}}: ...you ever feel like you're going nowhere?
 		{{npc.first_name}}: yeah. that.
 		$> RelationshipManager.change_friendship(npc_id, 2)
 	else
+		$> PromiseManager.deliver(npc_id)
 		{{npc.first_name}}: i'd rather not talk about it.
 		$> RelationshipManager.change_friendship(npc_id, -2)
 - tell them you shared it with the boss

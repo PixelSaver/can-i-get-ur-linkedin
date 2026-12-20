@@ -17,6 +17,12 @@ var _current_day := 0:
 			return
 		_current_day = val
 		SignalBus.day_changed.emit(val)
+var current_hour := 0:
+	set(val):
+		if current_hour == val:
+			return
+		current_hour = val
+		SignalBus.hour_changed.emit(val, _current_day)
 
 
 func _ready() -> void:
@@ -73,6 +79,7 @@ func _process(delta: float) -> void:
 	var day_progress = fmod(_day_timer, length_of_day) / length_of_day
 
 	var hours = floori(day_progress * 24.)
+	current_hour = hours + 1
 	var hour_str = "%s%s" % [(hours + 11) % 12 + 1, "am" if hours < 12 else "pm"]
 	var time_str = "day %d/%d, %s" % [_current_day + 1, Global.total_days, hour_str]
 	time_label.text = time_str

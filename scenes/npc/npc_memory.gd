@@ -32,6 +32,15 @@ var total_time_worked := 0.0
 var total_time_on_break := 0.0
 
 
+func can_offer_favor() -> bool:
+	return (
+		wanted_favor == null
+		and not PromiseManager.has_promise_for(get_id())
+		and last_favor_day != PromiseManager.current_day
+		and last_favor_declined_day != PromiseManager.current_day
+	)
+
+
 func has_completed_favor(favor: Favor) -> bool:
 	for promise in promise_history:
 		if promise.favor.id != favor.id:
@@ -87,6 +96,8 @@ func can_request_favor(favor: Favor) -> bool:
 	if favor.requires_trust and trust_broken:
 		return false
 	if not favor.repeatable and has_completed_favor(favor):
+		return false
+	if PromiseManager.current_day + favor.days_to_complete >= Global.total_days:
 		return false
 	return true
 
@@ -149,14 +160,15 @@ func pick_target(target: Favor.Target) -> int:
 
 
 ## returns the chosen targets
-func get_coworker(target: Favor.Target = Favor.Target.COWORKER_ANY) -> CharacterData:
+func get_coworker(target: Favor.Target = Favor.Target.NONE) -> CharacterData:
 	if wanted_targets.is_empty():
 		return null
 	if target == Favor.Target.NONE:
 		target = wanted_targets.keys()[0]
-	if not wanted_targets.has(target):
+	var id: int = wanted_targets.get(target, -1)
+	if id == get_id() or not RelationshipManager.memory_by_id.has(id):
 		return null
-	return RelationshipManager.get_character(wanted_targets[target])
+	return RelationshipManager.get_character(id)
 
 
 func get_rival_id() -> int:

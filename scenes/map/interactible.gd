@@ -173,11 +173,15 @@ func set_highlight(do_highlight: bool = false, tint: Tint = Tint.WHITE) -> void:
 		do_highlight = false
 
 	set_tint(tint)
+	Global.toggle_node_hover_e(self, do_highlight)
+	_animate_outline(do_highlight)
+
+
+func _animate_outline(do_highlight: bool) -> void:
 	if _highlight_tween and _highlight_tween.is_running():
 		_highlight_tween.kill()
 
 	_highlight_tween = create_tween().set_ease(Tween.EASE_OUT)
-	Global.toggle_node_hover_e(self, do_highlight)
 	if do_highlight:
 		_highlight_tween.set_trans(Tween.TRANS_ELASTIC)
 		_highlight_tween.tween_property(self, "outline_width", animation_outline_width, 0.6)
@@ -190,5 +194,4 @@ func interact() -> void:
 	if not can_interact:
 		return
 	outline_width = 0.0
-	set_highlight(true)
-	pass
+	_animate_outline(true)

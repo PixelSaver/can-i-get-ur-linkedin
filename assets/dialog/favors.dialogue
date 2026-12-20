@@ -16,7 +16,7 @@ if memory.wants("peace_offering"):
 => generic
 
 ~ generic
-{{npc.first_name}}: {{PromiseManager.active_promise.get_current_objective()}}
+{{npc.first_name}}: could you help me with {{memory.wanted_favor.display_name}}?
 => decision
 
 ~ decision
@@ -164,13 +164,13 @@ elif PromiseManager.active_promise.favor.id == "confidential_letter":
 		{{npc.first_name}}: now throw it in the trash. please.
 elif PromiseManager.active_promise.favor.id == "anger_coworker":
 	if p.jealousy >= 0.6:
-		{{npc.first_name}}: {{memory.get_coworker().first_name}} [shake level=3]pissed me off.[/shake]
+		{{npc.first_name}}: {{PromiseManager.active_promise.get_coworker().first_name}} [shake level=3]pissed me off.[/shake]
 		{{npc.first_name}}: remind them their glory is undeserved.d
 	elif p.agreeableness >= 0.65:
 		{{npc.first_name}}: just wanted to check that i got my credit...
 		{{npc.first_name}}: happy they got promoted, haha
 	else:
-		{{npc.first_name}}: {{memory.get_coworker().first_name}} took my credit
+		{{npc.first_name}}: {{PromiseManager.active_promise.get_coworker().first_name}} took my credit
 		{{npc.first_name}}: ask them what they actually did.d
 elif PromiseManager.active_promise.favor.id == "get_signature":
 	if PromiseManager.active_promise.current_step == 0:
@@ -178,11 +178,11 @@ elif PromiseManager.active_promise.favor.id == "get_signature":
 	elif PromiseManager.active_promise.current_step == 1:
 		if p.extraversion >= 0.65:
 			{{npc.first_name}}: i've already got half the office on board
-			{{npc.first_name}}: just need {{memory.get_coworker().first_name}} to sign it
+			{{npc.first_name}}: just need {{PromiseManager.active_promise.get_coworker().first_name}} to sign it
 		elif p.extraversion <= 0.4:
-			{{npc.first_name}}: i've one signature so far, i was hoping {{memory.get_coworker().first_name}} could sign it
+			{{npc.first_name}}: i've one signature so far, i was hoping {{PromiseManager.active_promise.get_coworker().first_name}} could sign it
 		else:
-			{{npc.first_name}}: i care about my petition, and need {{memory.get_coworker().first_name}} to care about it too
+			{{npc.first_name}}: i care about my petition, and need {{PromiseManager.active_promise.get_coworker().first_name}} to care about it too
 
 else:
 	{{npc.first_name}}: {{PromiseManager.active_promise.get_current_objective()}}
@@ -358,4 +358,4 @@ elif p.extraversion <= 0.4:
 {{npc.first_name}}: i told {{memory.get_coworker().first_name}} [[their idea was terrible|they're dumb|their dog was right to leave|they should go for a run once in a while]], and i was muted
 {{npc.first_name}}: i mean... I wasn't muted
 {{npc.first_name}}: would you get {{memory.get_coworker().first_name}} a coffee and say sorry from me?
-=> END
+=> decision

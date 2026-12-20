@@ -66,7 +66,7 @@ metadata/_custom_type_script = "uid://bkuor7uml8g7g"
 script = ExtResource("5_o6xl0")
 friendship_label = NodePath("ScaleContainer/MarginContainer/VBoxContainer/Row2/MarginContainer2/MarginContainer/FriendshipLabel")
 time_label = NodePath("ScaleContainer/MarginContainer/VBoxContainer/Row1/MarginContainer2/MarginContainer/TimeLabel")
-length_of_day = 20.0
+length_of_day = 40.0
 
 [node name="ScaleContainer" type="Container" parent="HUD" unique_id=356164185]
 z_index = 10

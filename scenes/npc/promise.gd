@@ -114,7 +114,7 @@ func get_friendship_change() -> int:
 	return 0
 
 
-func get_coworker(target: Favor.Target = Favor.Target.COWORKER_ANY) -> CharacterData:
+func get_coworker(target: Favor.Target = Favor.Target.NONE) -> CharacterData:
 	if targets.is_empty():
 		return null
 	if target == Favor.Target.NONE:

@@ -33,9 +33,13 @@ func _on_button_pressed(_name: String) -> void:
 			t = default_tween()
 			t.tween_property(settings_tweenable, "tween_value", 1.0, 0.5)
 		"credits":
-			pass
+			var credits: Cutscene = Global.go_to_scene(Global.Scene.CUTSCENE)
+			credits.start_cutscene(
+				"can i get ur linkedin — PixelSaver\nart and UI — LimeZu, ToffeeCraft\nfonts — Linternet, Erytau\nSFX — Case Portman\nmade with Godot and Dialogue Manager",
+				func(): Global.go_to_scene(Global.Scene.START)
+			)
 		"quit":
-			pass
+			get_tree().quit()
 		"settingsback":
 			if t and t.is_running():
 				t.kill()

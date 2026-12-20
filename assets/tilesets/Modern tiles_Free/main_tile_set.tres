@@ -1,6 +1,6 @@
 [gd_resource type="TileSet" format=3 uid="uid://b6uaqrpyt8sa7"]
 
-[ext_resource type="Texture2D" uid="uid://w4f5s0v4k25x" path="res://assets/actually useful stuff/Modern tiles_Free/Interiors_free/32x32/Interiors_free_32x32.png" id="1_t2bcu"]
+[ext_resource type="Texture2D" uid="uid://w4f5s0v4k25x" path="res://assets/tilesets/Modern tiles_Free/Interiors_free/32x32/Interiors_free_32x32.png" id="1_t2bcu"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4xfga"]
 resource_name = "office"
