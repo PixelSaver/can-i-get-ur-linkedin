@@ -68,7 +68,7 @@ grow_vertical = 2
 script = ExtResource("1_o7i0r")
 buttons = [NodePath("ScaleContainer/Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/PlayButtonCont/CenterContainer/AspectRatioContainer/VBoxContainer/Play"), NodePath("ScaleContainer/Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/PlayButtonCont/CenterContainer/AspectRatioContainer/VBoxContainer/Settings"), NodePath("ScaleContainer/Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/PlayButtonCont/CenterContainer/AspectRatioContainer/VBoxContainer/Credits"), NodePath("ScaleContainer/Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/PlayButtonCont/CenterContainer/AspectRatioContainer/VBoxContainer/Quit"), NodePath("ScaleContainer/Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/MarginContainer/SettingsButtonCont/SettingsBack")]
 name_edit = NodePath("ScaleContainer/Control/MarginContainer/HBoxContainer/MarginContainer/VBoxContainer2/LineEdit")
-bio_edit = NodePath("ScaleContainer/Control/MarginContainer/HBoxContainer/MarginContainer/VBoxContainer2/HBoxContainer/TextEdit")
+bio_edit = NodePath("ScaleContainer/Control/MarginContainer/HBoxContainer/MarginContainer/VBoxContainer2/VBoxContainer/TextEdit")
 settings_tweenable = NodePath("ScaleContainer/Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/Tweenable")
 intro_cutscene = "as a new intern in the company, you must now
 survive the next round of layoffs, in [color=dark_red][shake level=2]7 days[/shake][/color].
@@ -166,26 +166,38 @@ theme_override_styles/focus = SubResource("StyleBoxEmpty_caj3f")
 placeholder_text = "your name here (click)"
 flat = true
 
-[node name="HBoxContainer" type="HBoxContainer" parent="ScaleContainer/Control/MarginContainer/HBoxContainer/MarginContainer/VBoxContainer2" unique_id=2098733900]
+[node name="VBoxContainer" type="VBoxContainer" parent="ScaleContainer/Control/MarginContainer/HBoxContainer/MarginContainer/VBoxContainer2" unique_id=138310959]
+visible = false
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Control" type="Control" parent="ScaleContainer/Control/MarginContainer/HBoxContainer/MarginContainer/VBoxContainer2/HBoxContainer" unique_id=430646690]
+[node name="Control" type="Control" parent="ScaleContainer/Control/MarginContainer/HBoxContainer/MarginContainer/VBoxContainer2/VBoxContainer" unique_id=430646690]
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_stretch_ratio = 0.55
+size_flags_vertical = 3
+size_flags_stretch_ratio = 1.15
 
-[node name="TextEdit" type="TextEdit" parent="ScaleContainer/Control/MarginContainer/HBoxContainer/MarginContainer/VBoxContainer2/HBoxContainer" unique_id=609638913]
+[node name="TextEdit" type="TextEdit" parent="ScaleContainer/Control/MarginContainer/HBoxContainer/MarginContainer/VBoxContainer2/VBoxContainer" unique_id=609638913]
 layout_mode = 2
 size_flags_horizontal = 3
+size_flags_vertical = 3
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_placeholder_color = Color(0, 0, 0, 0.25490198)
+theme_override_font_sizes/font_size = 5
 theme_override_styles/normal = SubResource("StyleBoxFlat_mwmi3")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_ltrpm")
-placeholder_text = "your bio here 
-no, really."
+placeholder_text = "your bio here "
 context_menu_enabled = false
 emoji_menu_enabled = false
+
+[node name="RichTextLabel" type="RichTextLabel" parent="ScaleContainer/Control/MarginContainer/HBoxContainer/MarginContainer/VBoxContainer2" unique_id=507314285]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0.8235294, 0.8, 0.75686276, 1)
+text = "New Port, California
+
+
+  Friendless. Needs to find new ways to network/form connection."
 
 [node name="ClipBox" type="Control" parent="ScaleContainer/Control/MarginContainer/HBoxContainer" unique_id=280714012]
 clip_contents = true
@@ -234,11 +246,13 @@ layout_mode = 2
 
 [node name="AspectRatioContainer" type="AspectRatioContainer" parent="ScaleContainer/Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/PlayButtonCont/CenterContainer" unique_id=810887410]
 layout_mode = 2
+size_flags_horizontal = 17
 ratio = 0.6
-stretch_mode = 1
+stretch_mode = 3
 
 [node name="VBoxContainer" type="VBoxContainer" parent="ScaleContainer/Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/PlayButtonCont/CenterContainer/AspectRatioContainer" unique_id=1095077463]
 layout_mode = 2
+size_flags_horizontal = 17
 theme_override_constants/separation = 4
 
 [node name="Play" parent="ScaleContainer/Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/PlayButtonCont/CenterContainer/AspectRatioContainer/VBoxContainer" unique_id=1040218303 instance=ExtResource("2_o7i0r")]
