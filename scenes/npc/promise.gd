@@ -31,7 +31,7 @@ static func create(req_favor: Favor, req_id: int, current_day: int) -> Promise:
 	promise.favor = req_favor
 	promise.npc_id = req_id
 	promise.started_day = current_day
-	promise.deadline_day = current_day + req_favor.days_to_complete
+	promise.deadline_day = mini(current_day + req_favor.days_to_complete, Global.total_days - 1)
 	return promise
 
 

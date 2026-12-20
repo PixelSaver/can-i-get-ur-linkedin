@@ -112,9 +112,12 @@ func accept_wanted_favor(npc_id: int) -> bool:
 	var m = RelationshipManager.get_memory(npc_id)
 	if not m or not m.wanted_favor:
 		return false
-	if m.wanted_favor.has_action(Favor.Action.WIPE_BOARD):
-		SignalBus.fill_whiteboard.emit()
-	return accept_favor(npc_id, m.wanted_favor)
+
+	if accept_favor(npc_id, m.wanted_favor):
+		if m.wanted_favor.has_action(Favor.Action.WIPE_BOARD):
+			SignalBus.fill_whiteboard.emit()
+		return true
+	return false
 
 
 func is_coworker_target(npc_id: int) -> bool:
@@ -134,7 +137,11 @@ func has_promise_for(npc_id: int) -> bool:
 
 
 func can_deliver(npc_id: int) -> bool:
-	return has_promise_for(npc_id) and active_promise.expects(Favor.Action.RETURN_TO_NPC)
+	return (
+		has_promise_for(npc_id)
+		and active_promise.expects(Favor.Action.RETURN_TO_NPC)
+		and active_promise.get_target_npc_id() == npc_id
+	)
 
 
 func is_doing(favor: Favor) -> bool:

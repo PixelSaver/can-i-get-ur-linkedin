@@ -79,6 +79,10 @@ func change_friendship(npc_id: int, delta: int) -> void:
 			)
 		)
 		return
+
+	# clear unwanted favors on friendship change
+	if memory.wanted_favor and not memory.can_request_favor(memory.wanted_favor):
+		memory.wanted_favor = null
 	var old_value = memory.friendship
 	memory.friendship += delta
 	if memory.friendship != old_value:

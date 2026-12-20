@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="Godot Template"
+config/name="can i get ur linkedin"
 run/main_scene="uid://4ga8t2v6q00c"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 boot_splash/bg_color=Color(0.2509804, 0.2509804, 0.34901962, 1)

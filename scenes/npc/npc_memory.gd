@@ -97,8 +97,6 @@ func can_request_favor(favor: Favor) -> bool:
 		return false
 	if not favor.repeatable and has_completed_favor(favor):
 		return false
-	if PromiseManager.current_day + favor.days_to_complete >= Global.total_days:
-		return false
 	return true
 
 
