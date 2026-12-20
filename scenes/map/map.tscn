@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cwlhrvuokde3m" path="res://scenes/map/map.gd" id="1_ph54e"]
 [ext_resource type="TileSet" uid="uid://dy7sw2hw34gli" path="res://assets/tilesets/office_tile_set.tres" id="2_paxxb"]
+[ext_resource type="PackedScene" uid="uid://djjxycv546b6g" path="res://standalones/background_music.tscn" id="3_a2pkv"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_pf4se"]
 vertices = PackedVector2Array(360, 88, 360, 184, 344, 161, 344, 100, 216, 88, 248, 100, 216, 8, 200, 72, 200, 24, 206.5, 184, 312, 161, 195, 24, 195, 20, 42, 20, 42, 24, 37, 24, 24, 8, -58, 108, 37, 72, 42, 72, 42, 85, -24, 104, 195, 85, 195, 72, 280, 161, 280, 149, 312, 149, 248, 161, 206.5, 152, 216, 152, 216, 104, 184, 104, 168, 99, 184, 171, 133, 171, 133, 169, 136, 149, 168, 149, 104, 169, 104, 138, 122, 142, 122, 138, 136, 142, 136, 99, 136, 112, 133, 112, 133, 104, -24, 200, 56, 200, 56, 328, -136, 277, -216, 328, -216, 271, -184, 277, -200, 237, -216, 237, -216, 200, -168, 200, -168, 245, -184, 245, -200, 271, -136, 141, -58, 141, -91, 108, -91, 104, -86, 62, -58, 62, -120, 104, -120, 56, -86, 56, -58, 56, 24, 56)
@@ -80,3 +81,5 @@ tile_set = ExtResource("2_paxxb")
 
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=1199297788]
 navigation_polygon = SubResource("NavigationPolygon_pf4se")
+
+[node name="BackgroundMusic" parent="." unique_id=469228848 instance=ExtResource("3_a2pkv")]
