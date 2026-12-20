@@ -195,6 +195,8 @@ func initialize_npc(mem: NPCMemory) -> void:
 	npc_id = mem.character.id
 	log_thinking("Ready to choose a task.")
 	state_machine.initialize_state_machine(mem)
+	await get_tree().process_frame
+	mem.populate_relationships()
 
 
 func _on_body_entered(body: Node) -> void:

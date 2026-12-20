@@ -50,8 +50,8 @@ func spawn_npc(data: CharacterData = null) -> void:
 		return
 
 	var scene: NPC = NPC_SCENE.instantiate()
-	scene.initialize_npc(RelationshipManager.get_memory(data.id))
 	npc_parent.add_child(scene)
+	scene.initialize_npc(RelationshipManager.get_memory(data.id))
 	scene.global_position = get_random_nav_point()
 
 

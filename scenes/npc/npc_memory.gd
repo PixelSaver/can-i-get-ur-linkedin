@@ -16,6 +16,9 @@ var character: CharacterData
 @export var wanted_favor: Favor
 @export var last_favor_day := -1
 @export var last_favor_declined_day := -1
+@export var rivals: Array[int] = []
+@export var crushes: Array[int] = []
+@export var boss: int = -1
 var total_time_worked := 0.0
 var total_time_on_break := 0.0
 
@@ -86,3 +89,35 @@ func can_request_favor(favor: Favor) -> bool:
 
 func get_id() -> int:
 	return character.id if character != null else -1
+
+
+## Fills in rivals, crushes, and boss
+func populate_relationships() -> void:
+	var candidates = RelationshipManager.memory_by_id.keys()
+	candidates.erase(get_id())
+	candidates.shuffle()
+	if candidates.is_empty():
+		return
+	boss = candidates.pop_back()
+	if candidates.is_empty():
+		return
+	for i in range(randi_range(1, 3)):
+		rivals.append(candidates.pop_back())
+		if candidates.is_empty():
+			return
+	for i in range(randi_range(1, 2)):
+		crushes.append(candidates.pop_back())
+		if candidates.is_empty():
+			return
+
+
+func get_rival_id() -> int:
+	return -1 if rivals.is_empty() else rivals.pick_random()
+
+
+func get_crush_id() -> int:
+	return -1 if crushes.is_empty() else crushes.pick_random()
+
+
+func get_boss_id() -> int:
+	return boss

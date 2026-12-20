@@ -10,7 +10,7 @@ if memory.wants("confidential_letter")
 => generic
 
 ~ generic
-{{npc.first_name}}: {{memory.wanted_favor.description}}
+{{npc.first_name}}: the devs forgot to put dialogue for this task...
 => decision
 
 ~ decision

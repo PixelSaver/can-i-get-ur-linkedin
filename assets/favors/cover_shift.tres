@@ -22,7 +22,6 @@ objective = "Return to {npc}"
 script = ExtResource("1_favor")
 id = &"cover_shift"
 display_name = "clocked in locked out"
-description = "my kid's in the school play. first tree on the left. could you finish the invoices at my desk and print the totals before i get back?"
 enabled = false
 minimum_friendship = 15
 requires_trust = true

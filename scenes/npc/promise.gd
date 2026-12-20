@@ -92,10 +92,10 @@ func get_target_npc_id() -> int:
 	var step = get_current_step()
 	if step == null:
 		return -1
-	match step.action:
-		Favor.Action.RETURN_TO_NPC:
+	match Favor.get_action_target(step.action):
+		Favor.Target.REQUESTER:
 			return npc_id
-		Favor.Action.ANGER_COWORKER, Favor.Action.DELIVER_TO_COWORKER, Favor.Action.GET_SIGNATURE, Favor.Action.DISTRACT_COWORKER:
+		Favor.Target.COWORKER:
 			return coworker_id
 	return -1
 
