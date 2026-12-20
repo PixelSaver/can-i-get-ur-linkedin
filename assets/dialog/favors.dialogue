@@ -13,6 +13,8 @@ if memory.wants("get_signature"):
 	=> get_signature
 if memory.wants("peace_offering"):
 	=> peace_offering
+if memory.wants("whiteboard")
+	=> whiteboard
 => generic
 
 ~ generic
@@ -186,6 +188,10 @@ elif PromiseManager.active_promise.favor.id == "get_signature":
 
 else:
 	{{npc.first_name}}: {{PromiseManager.active_promise.get_current_objective()}}
+elif PromiseManager.active_promise.favor.id == "whiteboard":
+	{{npc.first_name}}: wipe the board, remember?
+else
+	{{npc.first_name}}: {{PromiseManager.active_promise.favor.description}}
 => END
 
 ~ cancel
@@ -358,4 +364,8 @@ elif p.extraversion <= 0.4:
 {{npc.first_name}}: i told {{memory.get_coworker().first_name}} [[their idea was terrible|they're dumb|their dog was right to leave|they should go for a run once in a while]], and i was muted
 {{npc.first_name}}: i mean... I wasn't muted
 {{npc.first_name}}: would you get {{memory.get_coworker().first_name}} a coffee and say sorry from me?
+=> decision
+~ whiteboard
+{{npc.first_name}}: hey, i forgot to to wipe the whiteboard after my presentation
+{{npc.first_name}}: could you get that for me?
 => decision

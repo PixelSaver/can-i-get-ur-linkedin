@@ -61,7 +61,7 @@ func count_promises(status: Promise.Status) -> int:
 	return promise_history.filter(func(p: Promise) -> bool: return p.status == status).size()
 
 
-func get_las_promise() -> Promise:
+func get_last_promise() -> Promise:
 	if promise_history.is_empty():
 		return null
 	return promise_history.back()
