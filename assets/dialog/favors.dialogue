@@ -13,8 +13,18 @@ if memory.wants("get_signature"):
 	=> get_signature
 if memory.wants("peace_offering"):
 	=> peace_offering
-if memory.wants("whiteboard")
-	=> whiteboard
+if memory.wants("whiteboard"):
+	{{npc.first_name}}: hey, i forgot to to wipe the whiteboard after my presentation
+	{{npc.first_name}}: could you get that for me?
+	=> decision
+if memory.wants("water"):
+	{{npc.first_name}}: feeling thirsty
+	{{npc.first_name}}: could you grab a cuppa water for me?
+	=> decision
+if memory.wants("book"):
+	{{npc.first_name}}: i forgot to read the last chapter of a book, and now i really want to
+	{{npc.first_name}}: can you grab the book from the bookshelf
+	=> decision
 => generic
 
 ~ generic
@@ -185,13 +195,11 @@ elif PromiseManager.active_promise.favor.id == "get_signature":
 			{{npc.first_name}}: i've one signature so far, i was hoping {{PromiseManager.active_promise.get_coworker().first_name}} could sign it
 		else:
 			{{npc.first_name}}: i care about my petition, and need {{PromiseManager.active_promise.get_coworker().first_name}} to care about it too
+elif PromiseManager.active_promise.favor.id == "whiteboard":
+	{{npc.first_name}}: wipe the board, remember?
 
 else:
 	{{npc.first_name}}: {{PromiseManager.active_promise.get_current_objective()}}
-elif PromiseManager.active_promise.favor.id == "whiteboard":
-	{{npc.first_name}}: wipe the board, remember?
-else
-	{{npc.first_name}}: {{PromiseManager.active_promise.favor.description}}
 => END
 
 ~ cancel
@@ -365,7 +373,5 @@ elif p.extraversion <= 0.4:
 {{npc.first_name}}: i mean... I wasn't muted
 {{npc.first_name}}: would you get {{memory.get_coworker().first_name}} a coffee and say sorry from me?
 => decision
-~ whiteboard
-{{npc.first_name}}: hey, i forgot to to wipe the whiteboard after my presentation
-{{npc.first_name}}: could you get that for me?
-=> decision
+
+=> END

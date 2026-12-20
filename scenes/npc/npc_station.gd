@@ -7,6 +7,9 @@ enum Type {
 	PRINTER,
 	TRASH,
 	CUBICLE,
+	WHITEBOARD,
+	WATER,
+	BOOKSHELF,
 }
 
 @export var interactible_body: InteractibleBody

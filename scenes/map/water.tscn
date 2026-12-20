@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://m58thyhg4nmx"]
+
+[ext_resource type="Script" uid="uid://dvg44t7axu2or" path="res://scenes/map/water.gd" id="1_4kj7j"]
+[ext_resource type="Script" uid="uid://bkuor7uml8g7g" path="res://scenes/npc/npc_station.gd" id="2_14u54"]
+[ext_resource type="Texture2D" uid="uid://br6fypl3r67le" path="res://assets/tilesets/Modern_Office_Revamped_v1.2/4_Modern_Office_singles/16x16/Modern_Office_Singles_173.png" id="3_jgta3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fl4y8"]
+size = Vector2(14, 25.5)
+
+[node name="Water" type="RigidBody2D" unique_id=1583666744 node_paths=PackedStringArray("sprite", "e_marker")]
+collision_layer = 0
+collision_mask = 0
+can_sleep = false
+freeze = true
+script = ExtResource("1_4kj7j")
+sprite = NodePath("Sprite2D")
+e_marker = NodePath("EPosition")
+metadata/_custom_type_script = "uid://b4ssan1s231bg"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1063056203]
+position = Vector2(8, 0)
+texture = ExtResource("3_jgta3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=898676609]
+position = Vector2(0, 1.25)
+shape = SubResource("RectangleShape2D_fl4y8")
+
+[node name="NPCStation" type="Marker2D" parent="." unique_id=187289574 node_paths=PackedStringArray("interactible_body")]
+position = Vector2(0, 16)
+script = ExtResource("2_14u54")
+interactible_body = NodePath("..")
+station_type = 5
+metadata/_custom_type_script = "uid://bkuor7uml8g7g"
+
+[node name="EPosition" type="Marker2D" parent="." unique_id=726426226]
+position = Vector2(0, -23)

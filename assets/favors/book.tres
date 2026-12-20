@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="Favor" format=3 uid="uid://qwo8egnmembg"]
+
+[ext_resource type="Script" uid="uid://ku0yotvy73dj" path="res://scenes/npc/favor.gd" id="1_a0yqu"]
+[ext_resource type="Script" uid="uid://bpxg5wvxcetn6" path="res://scenes/npc/favor_step.gd" id="2_5psgy"]
+
+[sub_resource type="Resource" id="FavorStep_1"]
+script = ExtResource("2_5psgy")
+action = 5
+objective = "get the book"
+
+[sub_resource type="Resource" id="FavorStep_2"]
+script = ExtResource("2_5psgy")
+action = 4
+target = 1
+objective = "return to {npc}"
+
+[resource]
+script = ExtResource("1_a0yqu")
+id = &"book"
+display_name = "last chapter"
+steps = Array[ExtResource("2_5psgy")]([SubResource("FavorStep_1"), SubResource("FavorStep_2")])
+friendship_reward = 7
+friendship_failure = -3
+friendship_betrayal = -9

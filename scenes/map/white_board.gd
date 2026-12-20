@@ -7,25 +7,38 @@ enum BoardState {
 }
 
 var state := BoardState.EMPTY
-# func _ready() -> void:
-# 	super()
+
+
+func _ready() -> void:
+	super()
+	if Engine.is_editor_hint():
+		return
+	SignalBus.fill_whiteboard.connect(
+		func():
+			state = BoardState.FULL
+			update_board()
+	)
 
 
 func update_board() -> void:
 	if state == BoardState.EMPTY:
 		sprite.play("empty")
 	if state == BoardState.FULL:
-		pass
+		sprite.play("full")
 
 
 func interact() -> void:
 	super()
 	#TODO Get the animation synced with promise
-	if PromiseManager.perform_action(Favor.Action.WIPE_BOARD):
+	if state == BoardState.FULL and PromiseManager.perform_action(Favor.Action.WIPE_BOARD):
 		Global.bubble(self, "squeaky clean")
+		state = BoardState.EMPTY
+		update_board()
 		return
-	if PromiseManager.perform_action(Favor.Action.DO_PRESENTATION):
+	if state == BoardState.EMPTY and PromiseManager.perform_action(Favor.Action.DO_PRESENTATION):
 		Global.bubble(self, "wow im so smart")
+		state = BoardState.FULL
+		update_board()
 		return
 	match state:
 		BoardState.EMPTY:

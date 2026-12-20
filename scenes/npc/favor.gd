@@ -64,3 +64,10 @@ func get_coworker_targets() -> Array[Target]:
 		if is_coworker(step.target) and not targets.has(step.target):
 			targets.append(step.target)
 	return targets
+
+
+func has_action(action: Action) -> bool:
+	for step in steps:
+		if step.action == action:
+			return true
+	return false

@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://b2bouci25mped"]
+
+[ext_resource type="Script" uid="uid://bcr8gbv0mlnfq" path="res://scenes/map/bookshelf.gd" id="1_fl4y8"]
+[ext_resource type="Texture2D" uid="uid://b02tc5ni1jmy0" path="res://assets/tilesets/Modern_Office_Revamped_v1.2/Modern_Office_16x16.png" id="2_iddqt"]
+[ext_resource type="Script" uid="uid://bkuor7uml8g7g" path="res://scenes/npc/npc_station.gd" id="3_va2nn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5wah2"]
+size = Vector2(30, 29)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dwsyo"]
+atlas = ExtResource("2_iddqt")
+region = Rect2(112, 192, 32, 48)
+
+[node name="Bookshelf" type="RigidBody2D" unique_id=367966708 node_paths=PackedStringArray("sprite", "e_marker")]
+collision_layer = 0
+collision_mask = 0
+can_sleep = false
+freeze = true
+script = ExtResource("1_fl4y8")
+sprite = NodePath("CollisionShape2D/Sprite2D")
+e_marker = NodePath("CollisionShape2D/EPosition")
+metadata/_custom_type_script = "uid://b4ssan1s231bg"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=898676609]
+position = Vector2(8, -0.5)
+shape = SubResource("RectangleShape2D_5wah2")
+
+[node name="Sprite2D" type="Sprite2D" parent="CollisionShape2D" unique_id=1063056203]
+position = Vector2(0, 0.5)
+texture = SubResource("AtlasTexture_dwsyo")
+
+[node name="EPosition" type="Marker2D" parent="CollisionShape2D" unique_id=726426226]
+position = Vector2(0, -22.5)
+
+[node name="NPCStation" type="Marker2D" parent="CollisionShape2D" unique_id=187289574 node_paths=PackedStringArray("interactible_body")]
+position = Vector2(0, 16.5)
+script = ExtResource("3_va2nn")
+interactible_body = NodePath("../..")
+station_type = 6
+metadata/_custom_type_script = "uid://bkuor7uml8g7g"

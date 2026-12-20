@@ -65,31 +65,27 @@ func pause_before_next_task() -> void:
 ## Rolls a favor each day at a certain time
 func consider_favor() -> void:
 	var m := npc.memory
-	var p := m.character.personality
 
 	if not m.can_offer_favor():
 		return
-	var chance := 0.25
 
-	chance += p.busyness * 0.2
-	chance += p.extraversion * 0.15
-	chance += p.impulsiveness * 0.1
-	if randf() < chance:
-		m.wanted_favor = m.choose_favor()
-		if m.wanted_favor == null:
-			return
-		Global.bubble(
-			npc,
-			(
-				[
-					"kinda need something",
-					"someone should talk to me",
-					"wish someone woudl help me",
-					"help would be nice"
-				]
-				. pick_random()
-			)
+	m.wanted_favor = m.choose_favor()
+	if m.wanted_favor == null:
+		return
+	elif m.wanted_favor.has_action(Favor.Action.WIPE_BOARD):
+		SignalBus.fill_whiteboard.emit()
+	Global.bubble(
+		npc,
+		(
+			[
+				"kinda need something",
+				"someone should talk to me",
+				"wish someone woudl help me",
+				"help would be nice"
+			]
+			. pick_random()
 		)
+	)
 
 
 func _credit_work(seconds: float) -> void:
@@ -189,7 +185,6 @@ func brew_coffee(coffee: CoffeeMachine) -> bool:
 const WORK_CHUNK := 10.
 
 
-
 func try_start_work() -> bool:
 	var desk = StationManager.get_station(NPCStation.Type.CUBICLE)
 	if desk == null or not is_instance_valid(desk):
@@ -201,7 +196,6 @@ func try_start_work() -> bool:
 	if not state_machine.start_task(task):
 		StationManager.occupy_station(desk, false)
 		return false
-
 
 	npc.log_thinking("Going to work")
 	return true

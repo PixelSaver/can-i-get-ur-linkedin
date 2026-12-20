@@ -112,6 +112,8 @@ func accept_wanted_favor(npc_id: int) -> bool:
 	var m = RelationshipManager.get_memory(npc_id)
 	if not m or not m.wanted_favor:
 		return false
+	if m.wanted_favor.has_action(Favor.Action.WIPE_BOARD):
+		SignalBus.fill_whiteboard.emit()
 	return accept_favor(npc_id, m.wanted_favor)
 
 
