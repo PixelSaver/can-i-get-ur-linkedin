@@ -76,7 +76,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("5_tbgi4")
-content_scale = 4.0
+content_scale = 3.0
 metadata/_custom_type_script = "uid://cpnip1butlmjt"
 
 [node name="MarginContainer" type="MarginContainer" parent="HUD/ScaleContainer" unique_id=1952442102]
