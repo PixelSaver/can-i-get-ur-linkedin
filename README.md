@@ -1,5 +1,13 @@
 # can-i-get-ur-linkedin
 
+can i get ur linkedin is a game where you play as an intern to an unnamed company. as such, you must survive the first round of layoffs in a week. make friends and not enemies as you talk to your coworkers.
+
+wasd to move, e to interact
+
+[itch](https://pixelsaver.itch.io/can-i-get-ur-linkedin)
+
+## credits and assets
+
 <https://toffeecraft.itch.io/ui-user-interface-pack-fresh-and-modern>
 <https://linternet-user.itch.io/os-pixel-sans>
 <https://erytau.itch.io/pixuf>
