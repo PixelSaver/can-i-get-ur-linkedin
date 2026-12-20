@@ -331,6 +331,6 @@ layout_mode = 2
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CenterContainer/Control" unique_id=1366960110]
 position = Vector2(0, -2)
-scale = Vector2(5.7, 5.7)
+scale = Vector2(5, 5)
 sprite_frames = SubResource("SpriteFrames_8mmgp")
 animation = &"bootup"
