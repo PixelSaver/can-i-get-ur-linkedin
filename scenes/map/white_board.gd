@@ -6,7 +6,7 @@ enum BoardState {
 	FULL,
 }
 
-@onready var anim : AnimatedSprite2D = $CollisionShape2D/AnimatedSprite2D
+@onready var anim : AnimatedSprite2D = $AnimatedSprite2D
 var state := BoardState.EMPTY
 # func _ready() -> void:
 # 	super()

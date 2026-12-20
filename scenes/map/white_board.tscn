@@ -6,9 +6,6 @@
 [ext_resource type="Script" uid="uid://bkuor7uml8g7g" path="res://scenes/npc/npc_station.gd" id="4_6gq30"]
 [ext_resource type="Texture2D" uid="uid://bxtcfblik83h7" path="res://assets/tilesets/Modern_Office_Revamped_v1.2/4_Modern_Office_singles/16x16/Modern_Office_Singles_172.png" id="5_ejlc4"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_5wah2"]
-size = Vector2(30, 8)
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ejlc4"]
 shader = ExtResource("2_e1vby")
 shader_parameter/outline_width = 4.0
@@ -37,23 +34,30 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="WhiteBoard" type="RigidBody2D" unique_id=860694523]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5wah2"]
+size = Vector2(30, 24)
+
+[node name="WhiteBoard" type="RigidBody2D" unique_id=860694523 node_paths=PackedStringArray("sprite", "e_marker")]
 script = ExtResource("1_xkpg0")
+sprite = NodePath("AnimatedSprite2D")
+animation_outline_width = null
+e_marker = NodePath("EPosition")
 metadata/_custom_type_script = "uid://b4ssan1s231bg"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=898676609]
-position = Vector2(0, -4)
-shape = SubResource("RectangleShape2D_5wah2")
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CollisionShape2D" unique_id=88048349]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=88048349]
 show_behind_parent = true
 material = SubResource("ShaderMaterial_ejlc4")
-position = Vector2(0, -4)
+position = Vector2(0, -8)
 sprite_frames = SubResource("SpriteFrames_53im1")
 animation = &"empty"
 autoplay = "empty"
 
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=898676609]
+position = Vector2(0, 4)
+shape = SubResource("RectangleShape2D_5wah2")
+
 [node name="NPCStation" type="Marker2D" parent="." unique_id=187289574]
+position = Vector2(0, 16)
 script = ExtResource("4_6gq30")
 station_type = 2
 metadata/_custom_type_script = "uid://bkuor7uml8g7g"
