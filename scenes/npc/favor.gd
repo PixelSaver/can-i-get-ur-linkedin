@@ -17,7 +17,7 @@ enum Action {
 	REPAIR_PRINTER,
 	DISTRACT_COWORKER,
 	DO_PRESENTATION,
-	WIPE_BOARD
+	WIPE_BOARD,
 }
 @export var id: StringName
 @export var display_name: String

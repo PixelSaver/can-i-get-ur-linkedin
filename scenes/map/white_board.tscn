@@ -2,9 +2,10 @@
 
 [ext_resource type="Script" uid="uid://m4uqrw6n4gdf" path="res://scenes/map/white_board.gd" id="1_xkpg0"]
 [ext_resource type="Shader" uid="uid://cvx8tdceuf6gl" path="res://shaders/2d_outline.gdshader" id="2_e1vby"]
-[ext_resource type="Texture2D" uid="uid://bhy06huima4ln" path="res://assets/tilesets/Modern_Office_Revamped_v1.2/4_Modern_Office_singles/16x16/Modern_Office_Singles_170.png" id="3_xkpg0"]
+[ext_resource type="Texture2D" uid="uid://uy3j0jr21duo" path="res://assets/tilesets/Modern_Office_Revamped_v1.2/4_Modern_Office_singles/16x16/Modern_Office_Singles_170.png" id="3_xkpg0"]
 [ext_resource type="Script" uid="uid://bkuor7uml8g7g" path="res://scenes/npc/npc_station.gd" id="4_6gq30"]
-[ext_resource type="Texture2D" uid="uid://bxtcfblik83h7" path="res://assets/tilesets/Modern_Office_Revamped_v1.2/4_Modern_Office_singles/16x16/Modern_Office_Singles_172.png" id="5_ejlc4"]
+[ext_resource type="Texture2D" uid="uid://dhuo67068jii0" path="res://assets/tilesets/Modern_Office_Revamped_v1.2/4_Modern_Office_singles/16x16/Modern_Office_Singles_172.png" id="5_ejlc4"]
+[ext_resource type="Texture2D" uid="uid://b02tc5ni1jmy0" path="res://assets/tilesets/Modern_Office_Revamped_v1.2/Modern_Office_16x16.png" id="6_xkpg0"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ejlc4"]
 shader = ExtResource("2_e1vby")
@@ -35,12 +36,19 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5wah2"]
-size = Vector2(30, 24)
+size = Vector2(30, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5bpkf"]
+atlas = ExtResource("6_xkpg0")
+region = Rect2(144, 224, 32, 32)
 
 [node name="WhiteBoard" type="RigidBody2D" unique_id=860694523 node_paths=PackedStringArray("sprite", "e_marker")]
+collision_layer = 0
+collision_mask = 0
+can_sleep = false
+freeze = true
 script = ExtResource("1_xkpg0")
 sprite = NodePath("AnimatedSprite2D")
-animation_outline_width = null
 e_marker = NodePath("EPosition")
 metadata/_custom_type_script = "uid://b4ssan1s231bg"
 
@@ -53,7 +61,7 @@ animation = &"empty"
 autoplay = "empty"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=898676609]
-position = Vector2(0, 4)
+position = Vector2(0, 3)
 shape = SubResource("RectangleShape2D_5wah2")
 
 [node name="NPCStation" type="Marker2D" parent="." unique_id=187289574]
@@ -64,3 +72,22 @@ metadata/_custom_type_script = "uid://bkuor7uml8g7g"
 
 [node name="EPosition" type="Marker2D" parent="." unique_id=726426226]
 position = Vector2(0, -23)
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1209794956]
+visible = false
+offset_right = 10.0
+offset_bottom = 10.0
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(-0.5, -0.5)
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
+
+[node name="Blank" type="TextureRect" parent="MarginContainer" unique_id=1236600307]
+layout_mode = 2
+texture = SubResource("AtlasTexture_5bpkf")
+
+[node name="Full" type="TextureRect" parent="MarginContainer" unique_id=1297252619]
+layout_mode = 2
+texture = SubResource("AtlasTexture_5bpkf")

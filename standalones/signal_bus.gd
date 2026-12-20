@@ -11,6 +11,8 @@ signal day_changed(new_day: int)
 @warning_ignore("unused_signal")
 signal friendship_goal_reached
 @warning_ignore("unused_signal")
+signal fill_whiteboard
+@warning_ignore("unused_signal")
 signal whiteboard_erased
 @warning_ignore("unused_signal")
 signal presentation_done

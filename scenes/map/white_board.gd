@@ -6,14 +6,14 @@ enum BoardState {
 	FULL,
 }
 
-@onready var anim : AnimatedSprite2D = $AnimatedSprite2D
 var state := BoardState.EMPTY
 # func _ready() -> void:
 # 	super()
 
+
 func update_board() -> void:
 	if state == BoardState.EMPTY:
-		anim.play("empty")
+		sprite.play("empty")
 	if state == BoardState.FULL:
 		pass
 

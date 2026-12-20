@@ -7,6 +7,8 @@ if memory.wants("missing_badge")
 	=> missing_badge
 if memory.wants("confidential_letter")
 	=> confidential_letter
+if memory.wants("whiteboard")
+	=> whiteboard
 => generic
 
 ~ generic
@@ -82,6 +84,8 @@ elif PromiseManager.active_promise.favor.id == "confidential_letter"
 	else
 		{{npc.first_name}}: you've got it? great.
 		{{npc.first_name}}: now throw it in the trash. please.
+elif PromiseManager.active_promise.favor.id == "whiteboard":
+	{{npc.first_name}}: wipe the board, remember?
 else
 	{{npc.first_name}}: {{PromiseManager.active_promise.favor.description}}
 => END
@@ -194,4 +198,9 @@ if p.impulsiveness >= 0.6
 	{{npc.first_name}}: i was having a really bad afternoon.
 {{npc.first_name}}: could you grab it from the printer and throw it away?
 {{npc.first_name}}: without reading it. please.
+=> decision
+
+~ whiteboard
+{{npc.first_name}}: hey, i forgot to to wipe the whiteboard after my presentation
+{{npc.first_name}}: could you get that for me?
 => decision

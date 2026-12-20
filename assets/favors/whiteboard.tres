@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="Favor" format=3 uid="uid://b3285jteeaxvl"]
+
+[ext_resource type="Script" uid="uid://ku0yotvy73dj" path="res://scenes/npc/favor.gd" id="1_o8qy5"]
+[ext_resource type="Script" uid="uid://bpxg5wvxcetn6" path="res://scenes/npc/favor_step.gd" id="2_hkxc7"]
+
+[sub_resource type="Resource" id="Resource_o8qy5"]
+script = ExtResource("2_hkxc7")
+action = 14
+objective = "wipe the board"
+metadata/_custom_type_script = "uid://bpxg5wvxcetn6"
+
+[sub_resource type="Resource" id="Resource_43kfj"]
+script = ExtResource("2_hkxc7")
+action = 4
+objective = "return to {npc}"
+metadata/_custom_type_script = "uid://bpxg5wvxcetn6"
+
+[resource]
+script = ExtResource("1_o8qy5")
+id = &"whiteboard"
+display_name = "wipe the whiteboard"
+repeatable = true
+steps = Array[ExtResource("2_hkxc7")]([SubResource("Resource_o8qy5"), SubResource("Resource_43kfj")])
+friendship_reward = 5
+friendship_failure = -4
+friendship_betrayal = -8
+metadata/_custom_type_script = "uid://ku0yotvy73dj"
