@@ -53,14 +53,14 @@ func next_line() -> void:
 		return
 	text_label.text = lines[line_index]
 	text_label.visible_ratio = 0.0
-	var reveal_time := clampf(text_label.get_total_character_count() / 45., 0.15, 1.0)
+	var reveal_time := clampf(text_label.get_total_character_count() / 25., 0.15, 3.0)
 	t = default_tween()
 	t.tween_property(text_label, "visible_ratio", 1.0, reveal_time)
 	queue_next_line()
 
 
 func queue_next_line() -> void:
-	var reading_time := maxf(2.0, text_label.get_total_character_count() / 18.)
+	var reading_time := maxf(3.0, text_label.get_total_character_count() / 12.)
 	t.tween_callback(next_line).set_delay(reading_time)
 
 
