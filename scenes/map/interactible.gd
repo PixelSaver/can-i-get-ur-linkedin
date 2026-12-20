@@ -31,6 +31,7 @@ var last_dir := Vector2.ZERO
 			_shader_material.set_shader_parameter("outline_width", value)
 @export var e_marker: Marker2D
 # @export var station: NPCStation
+@export var can_interact := true
 
 var outline_width: float = 0.0:
 	set(value):
@@ -168,6 +169,8 @@ func set_tint(tint: Tint) -> void:
 func set_highlight(do_highlight: bool = false, tint: Tint = Tint.WHITE) -> void:
 	if Engine.is_editor_hint():
 		return
+	if not can_interact:
+		do_highlight = false
 
 	set_tint(tint)
 	if _highlight_tween and _highlight_tween.is_running():
@@ -184,6 +187,8 @@ func set_highlight(do_highlight: bool = false, tint: Tint = Tint.WHITE) -> void:
 
 
 func interact() -> void:
+	if not can_interact:
+		return
 	outline_width = 0.0
 	set_highlight(true)
 	pass

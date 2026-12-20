@@ -13,7 +13,16 @@ var character: CharacterData
 
 @export var has_met_player := false
 @export_group("Favors")
-@export var wanted_favor: Favor
+@export var wanted_targets: Dictionary[Favor.Target, int] = {}
+@export var wanted_favor: Favor:
+	set(val):
+		if wanted_favor == val:
+			return
+		wanted_favor = val
+		wanted_targets.clear()
+		if val != null:
+			for target in val.get_coworker_targets():
+				wanted_targets[target] = pick_target(target)
 @export var last_favor_day := -1
 @export var last_favor_declined_day := -1
 @export var rivals: Array[int] = []
@@ -40,9 +49,7 @@ func has_betrayed_player_trust() -> bool:
 
 
 func count_promises(status: Promise.Status) -> int:
-	var copy = promise_history.duplicate()
-	copy.filter(func(p: Promise) -> bool: return p.status == status)
-	return copy.size()
+	return promise_history.filter(func(p: Promise) -> bool: return p.status == status).size()
 
 
 func get_las_promise() -> Promise:
@@ -139,6 +146,17 @@ func pick_target(target: Favor.Target) -> int:
 		return get_id()
 	var candidates := _coworker_candidates(target)
 	return -1 if candidates.is_empty() else candidates.pick_random()
+
+
+## returns the chosen targets
+func get_coworker(target: Favor.Target = Favor.Target.COWORKER_ANY) -> CharacterData:
+	if wanted_targets.is_empty():
+		return null
+	if target == Favor.Target.NONE:
+		target = wanted_targets.keys()[0]
+	if not wanted_targets.has(target):
+		return null
+	return RelationshipManager.get_character(wanted_targets[target])
 
 
 func get_rival_id() -> int:

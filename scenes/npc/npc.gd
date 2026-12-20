@@ -258,3 +258,6 @@ func interact() -> void:
 	balloon.dialogue_ended.connect(
 		func(_res: DialogueResource) -> void: state_machine.resume_movement()
 	)
+	can_interact = false
+	await get_tree().create_timer(randfn(7, 0.5)).timeout
+	can_interact = true

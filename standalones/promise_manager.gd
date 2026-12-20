@@ -52,7 +52,7 @@ func decline_favor(npc_id: int) -> bool:
 
 
 ## performs action if it's next in the list, otherwise nothing
-func perform_action(action: Favor.Action, target_id := -1) -> bool:
+func perform_action(action: Favor.Action, target_id: int = -1) -> bool:
 	if active_promise == null:
 		return false
 	if not active_promise.advance(action, target_id):
@@ -110,6 +110,17 @@ func accept_wanted_favor(npc_id: int) -> bool:
 	m.last_favor_day = _current_day
 	return true
 
+
+func is_coworker_target(npc_id: int) -> bool:
+	if active_promise == null or npc_id < 0 or active_promise.npc_id == npc_id:
+		return false
+	return active_promise.get_target_npc_id() == npc_id
+
+
+func complete_coworker_step(npc_id: int) -> bool:
+	if not is_coworker_target(npc_id):
+		return false
+	return perform_action(active_promise.get_current_step().action, npc_id)
 
 
 func has_promise_for(npc_id: int) -> bool:

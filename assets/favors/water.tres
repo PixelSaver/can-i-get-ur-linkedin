@@ -6,13 +6,13 @@
 [sub_resource type="Resource" id="FavorStep_1"]
 script = ExtResource("2_step")
 action = 6
-objective = "Get water from the cooler"
+objective = "get water from the cooler"
 
 [sub_resource type="Resource" id="FavorStep_2"]
 script = ExtResource("2_step")
 action = 4
 target = 1
-objective = "Return to {npc}"
+objective = "return to {npc}"
 
 [resource]
 script = ExtResource("1_favor")

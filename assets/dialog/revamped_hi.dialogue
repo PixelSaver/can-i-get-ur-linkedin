@@ -13,6 +13,10 @@ if PromiseManager.can_deliver(npc_id)
 if PromiseManager.has_promise_for(npc_id)
 	=> favors/reminder
 
+# NPC is the coworker / target / love interest or whatever it is
+if PromiseManager.is_coworker_target(npc_id)
+	=> favors/coworker
+
 # First time meeting
 if not memory.has_met_player
 	=> introduce

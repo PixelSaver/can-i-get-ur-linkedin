@@ -27,11 +27,7 @@ static func create(req_favor: Favor, req_id: int, current_day: int) -> Promise:
 	if memory == null:
 		return null
 	var promise := Promise.new()
-	for target in req_favor.get_coworker_targets():
-		var target_id := memory.pick_target(target)
-		if target_id == -1:
-			return null
-		promise.targets[target] = target_id
+	promise.targets = memory.wanted_targets.duplicate()
 	promise.favor = req_favor
 	promise.npc_id = req_id
 	promise.started_day = current_day
@@ -116,3 +112,17 @@ func get_friendship_change() -> int:
 		Status.BETRAYED:
 			return favor.friendship_betrayal
 	return 0
+
+
+func get_coworker(target: Favor.Target = Favor.Target.COWORKER_ANY) -> CharacterData:
+	if targets.is_empty():
+		return null
+	if target == Favor.Target.NONE:
+		target = targets.keys()[0]
+	if not targets.has(target):
+		return null
+	return RelationshipManager.get_character(targets[target])
+
+
+func get_requester() -> CharacterData:
+	return RelationshipManager.get_character(npc_id)
