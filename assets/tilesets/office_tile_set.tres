@@ -1,11 +1,12 @@
 [gd_resource type="TileSet" format=3 uid="uid://dy7sw2hw34gli"]
 
-[ext_resource type="Texture2D" uid="uid://dn2wphfqaprva" path="res://assets/tilesets/Modern_Office_Revamped_v1.2/2_Modern_Office_Black_Shadow/Modern_Office_Black_Shadow.png" id="1_pf4se"]
-[ext_resource type="Texture2D" uid="uid://cd2de0yxorj0x" path="res://assets/tilesets/Modern_Office_Revamped_v1.2/1_Room_Builder_Office/Room_Builder_Office_16x16.png" id="2_3mffu"]
+[ext_resource type="Texture2D" uid="uid://8xcjq37xuhxm" path="res://assets/tilesets/Modern_Office_Revamped_v1.2/2_Modern_Office_Black_Shadow/Modern_Office_Black_Shadow.png" id="1_pf4se"]
+[ext_resource type="Texture2D" uid="uid://dsf181dd66rm3" path="res://assets/tilesets/Modern_Office_Revamped_v1.2/1_Room_Builder_Office/Room_Builder_Office_16x16.png" id="2_3mffu"]
 [ext_resource type="Texture2D" uid="uid://bjbd731dyb3ka" path="res://assets/tilesets/Modern tiles_Free/Interiors_free/16x16/Interiors_free_16x16.png" id="3_hj0ap"]
 [ext_resource type="PackedScene" uid="uid://dji24vxg5c5aj" path="res://scenes/map/coffee_machine.tscn" id="3_ol4xn"]
 [ext_resource type="PackedScene" uid="uid://cbefvdx0ufe8a" path="res://scenes/map/printer.tscn" id="4_jfq0g"]
 [ext_resource type="PackedScene" uid="uid://be6j5a3jwf88k" path="res://scenes/map/trash_can.tscn" id="5_pf4se"]
+[ext_resource type="PackedScene" uid="uid://bk4p8emxrmkwk" path="res://scenes/map/white_board.tscn" id="6_7g5nt"]
 [ext_resource type="PackedScene" uid="uid://ddvqxtyosm6f6" path="res://scenes/map/chairs/black_chair_back.tscn" id="7_mwmi3"]
 [ext_resource type="PackedScene" uid="uid://0wkbgspt6jxk" path="res://scenes/map/chairs/black_chair_back_meshed.tscn" id="8_7g5nt"]
 [ext_resource type="PackedScene" uid="uid://cr3mj1l6e1lrw" path="res://scenes/map/chairs/black_chair_front.tscn" id="9_8tv2q"]
@@ -1314,6 +1315,7 @@ resource_name = "Interactibles"
 scenes/1/scene = ExtResource("3_ol4xn")
 scenes/2/scene = ExtResource("4_jfq0g")
 scenes/3/scene = ExtResource("5_pf4se")
+scenes/4/scene = ExtResource("6_7g5nt")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ol4xn"]
 resource_name = "Ungrouped Furtniture"
