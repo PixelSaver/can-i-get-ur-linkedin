@@ -19,7 +19,7 @@ var _wander_leg_time_left := 0.0
 var _station_anchor: Marker2D
 
 @export var npc: NPC
-@export var movement_speed := 100.
+@export var movement_speed := 70.
 @export_range(0.0, 1.0) var wander_speed_ratio := 0.5
 @export var wander_radius := 80.0
 @export var hold_radius := 10.
