@@ -194,10 +194,11 @@ emoji_menu_enabled = false
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/default_color = Color(0.8235294, 0.8, 0.75686276, 1)
+bbcode_enabled = true
 text = "New Port, California
 
 
-  Friendless. Needs to find new ways to network/form connection."
+Friendless. Needs to figure out how to [s]connect/netowrk[/s] befriend."
 
 [node name="ClipBox" type="Control" parent="ScaleContainer/Control/MarginContainer/HBoxContainer" unique_id=280714012]
 clip_contents = true
@@ -292,7 +293,6 @@ offset_transform_position_ratio = Vector2(1, 0)
 offset_transform_visual_only = false
 
 [node name="AspectRatioContainer" type="AspectRatioContainer" parent="ScaleContainer/Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/MarginContainer" unique_id=1786178382]
-visible = false
 layout_mode = 2
 ratio = 0.6
 stretch_mode = 1
