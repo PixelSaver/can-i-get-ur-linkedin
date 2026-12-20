@@ -387,7 +387,7 @@ func _clear_avoidance_sample() -> void:
 func _apply_safe_velocity(safe_velocity: Vector2) -> void:
 	if not _submitted_avoidance_velocity:
 		return
-	if _mode == MoveMode.IDLE:
+	if _mode == MoveMode.IDLE and not is_instance_valid(_station_anchor):
 		return
 	_submitted_avoidance_velocity = false
 	_sample_requested_velocity = _submitted_velocity

@@ -6,24 +6,24 @@
 [sub_resource type="Resource" id="FavorStep_1"]
 script = ExtResource("2_step")
 action = 1
-objective = "Pick up the printout"
+objective = "pick up the printout"
 
 [sub_resource type="Resource" id="FavorStep_2"]
 script = ExtResource("2_step")
 action = 3
-objective = "Tear up the printout at the bin"
+objective = "tear up the printout at the bin"
 
 [sub_resource type="Resource" id="FavorStep_3"]
 script = ExtResource("2_step")
 action = 4
-objective = "Return to {npc}"
+target = 1
+objective = "return to {npc}"
 
 [resource]
 script = ExtResource("1_favor")
 id = &"confidential_letter"
 display_name = "don't read pls"
-description = "i printed my resignation letter instead of deleting it. tear it up at the bin and come tell me it's gone. just us, okay?"
-minimum_friendship = 18
+friendship_required = 18
 requires_trust = true
 steps = Array[ExtResource("2_step")]([SubResource("FavorStep_1"), SubResource("FavorStep_2"), SubResource("FavorStep_3")])
 friendship_reward = 12

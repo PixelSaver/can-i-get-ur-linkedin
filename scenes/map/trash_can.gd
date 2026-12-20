@@ -22,11 +22,14 @@ func update_trash() -> void:
 
 func interact() -> void:
 	super()
-	#TODO Get the animation synced with promise
 	if PromiseManager.perform_action(Favor.Action.DISPOSE_PRINT):
+		state = TrashState.OPEN_FULL
+		update_trash()
 		Global.bubble(self, "gone forever...")
 		return
 	if PromiseManager.perform_action(Favor.Action.SEARCH_TRASH):
+		state = TrashState.OPEN_EMPTY
+		update_trash()
 		Global.bubble(self, "found it!")
 		return
 	match state:

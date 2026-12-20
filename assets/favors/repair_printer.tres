@@ -6,25 +6,24 @@
 [sub_resource type="Resource" id="FavorStep_1"]
 script = ExtResource("2_step")
 action = 11
-objective = "Clear the printer jam"
+objective = "clear the printer jam"
 
 [sub_resource type="Resource" id="FavorStep_2"]
 script = ExtResource("2_step")
 action = 1
-objective = "Pick up the printout"
+objective = "pick up the printout"
 
 [sub_resource type="Resource" id="FavorStep_3"]
 script = ExtResource("2_step")
 action = 4
-objective = "Return to {npc}"
+target = 1
+objective = "return to {npc}"
 
 [resource]
 script = ExtResource("1_favor")
 id = &"repair_printer"
 display_name = "printer jam"
-description = "the printer ate my boarding pass. clear the jam and bring me a fresh copy? my flight's tonight."
 enabled = false
 steps = Array[ExtResource("2_step")]([SubResource("FavorStep_1"), SubResource("FavorStep_2"), SubResource("FavorStep_3")])
-friendship_reward = 9
 friendship_failure = -7
 friendship_betrayal = -12

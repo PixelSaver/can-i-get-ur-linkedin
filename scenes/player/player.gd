@@ -39,7 +39,9 @@ func _physics_process(_delta: float) -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if focused != null and event.is_action_pressed("interact"):
+	if Global.has_dialog or not is_instance_valid(focused) or not focused.can_interact:
+		return
+	if event.is_action_pressed("interact"):
 		focused.interact()
 
 

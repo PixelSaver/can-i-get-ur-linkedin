@@ -6,18 +6,18 @@
 [sub_resource type="Resource" id="FavorStep_1"]
 script = ExtResource("2_step")
 action = 5
-objective = "Get the green mystery novel"
+objective = "get the green mystery novel"
 
 [sub_resource type="Resource" id="FavorStep_2"]
 script = ExtResource("2_step")
 action = 4
-objective = "Return to {npc}"
+target = 1
+objective = "return to {npc}"
 
 [resource]
 script = ExtResource("1_favor")
 id = &"borrow_book"
 display_name = "last chapter"
-description = "there's a green mystery novel on the break room shelf. could you bring it over? i'm one chapter away from finding out who did it."
 enabled = false
 steps = Array[ExtResource("2_step")]([SubResource("FavorStep_1"), SubResource("FavorStep_2")])
 friendship_reward = 7

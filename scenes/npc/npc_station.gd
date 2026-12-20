@@ -17,9 +17,9 @@ var occupied := false
 func _ready() -> void:
 	if interactible_body == null:
 		interactible_body = get_parent() as InteractibleBody
-	if interactible_body == null:
+	if station_type != Type.CUBICLE and interactible_body == null:
 		push_error("Station couldn't find interactible body.")
-		# return
+		return
 	StationManager.register_station(self)
 
 

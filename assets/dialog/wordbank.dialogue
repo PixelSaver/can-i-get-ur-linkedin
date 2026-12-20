@@ -60,7 +60,7 @@ $> RelationshipManager.change_friendship(npc_id, 2)
 
 
 ~ low_agreeableness
-% {{npc.first_name}}: [[no|nope|nah]], i didn't [[move|take|borrow]] your [[stapler|mug|charger]]. mine [[actually works|is right here|is better anyway]].   [$> RelationshipManager.change_friendship(npc_id, -2)]
+% {{npc.first_name}}: [[no|nope|nah]], i didn't [[move|take|borrow]] your [[stapler|mug|charger]]. mine [[actually works|is right here|is better anyway]].
 % {{npc.first_name}}: [[wait|hold on|sorry]], they asked [[you|the intern|the person who broke the printer]] to [[lead the meeting|train the new hire|run the project]]? [[oh, i have got to see this|save me a seat|this should be fun]].
 % {{npc.first_name}}: [[ugh|honestly|i swear|omg|dude]], [[girls|guys]] [[bring|cause|come with]] [[so much|way too much|nothing but|nonstop]] [[drama|chaos|gossip|bickering|stress|nonsense|petty arguing|back-and-forth|group chat beef]] [[lately|sometimes|this week|for no reason]][[.|...|, i swear.|, it's exhausting.]]
 % {{npc.first_name}}: [[ugh|dude|i swear]], people ask for my linkedin before they even [[say hi|ask my name|introduce themselves]]... [[wait, is that why you're here|you were about to ask, huh|you better not have linkedin open right now]]?
@@ -70,7 +70,7 @@ $> RelationshipManager.change_friendship(npc_id, -2)
 
 ~ high_impulsiveness
 % {{npc.first_name}}: just a few hundred off the company card, who's to say it was me?
-$> RelationshipManager.change_friendship(npc_id, -1 + roll_dice(1))
+$> RelationshipManager.change_friendship(npc_id, -2 + roll_dice(3))
 => END
 
 
@@ -85,7 +85,7 @@ $> RelationshipManager.change_friendship(npc_id, 1)
 ~ high_jealousy
 % [if RelationshipManager.get_total_friendship() - RelationshipManager.get_friendship(npc_id) >= 50 /] {{npc.first_name}}: [[oh|huh|right|yeah]], you've been [[talking|hanging out|getting lunch]] with the others [[a lot|quite a bit|pretty often]] [[lately|this week|these days]][[.|, huh?|...]] [[i noticed|just an observation|kinda hard to miss]][[.|...|, that's all.]]
 % [if RelationshipManager.get_total_friendship() - RelationshipManager.get_friendship(npc_id) >= 100 /] {{npc.first_name}}: [[oh|huh|wow|well]], you've [[really |sure |definitely |]]been [[making|finding|collecting]] [[new|more]] friends [[lately|recently|this week|already]], [[huh|yeah|right]]? [[hope|guess]] you [[still |at least |]]remember me[[.|...|?]]
-% [if RelationshipManager.get_total_friendship() - RelationshipManager.get_friendship(npc_id) >= 150 /] {{npc.first_name}}: you've [[made|become]] friends with so many other people... i kinda liked having you all to myself  [$> RelationshipManager.change_friendship(npc_id, -3)]
+% [if RelationshipManager.get_total_friendship() - RelationshipManager.get_friendship(npc_id) >= 150 /] {{npc.first_name}}: you've [[made|become]] friends with so many other people... i kinda liked having you all to myself
 % {{npc.first_name}}: [[next time|tomorrow|at lunch]], you could [[sit with me|come say hi first|save me a spot]] too, yk.
 % {{npc.first_name}}: [[wait|hold on|sorry]], that [[guy|girl|person|intern]]'s [[plant|assignemnt|intern work|presentation]] got more [[compliments|attention|recognition]] than my [[report|presentation|entire project]]?
 $> RelationshipManager.change_friendship(npc_id, -2)

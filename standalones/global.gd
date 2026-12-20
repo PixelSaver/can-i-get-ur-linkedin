@@ -57,10 +57,8 @@ func go_to_scene(scene_id: Scene) -> Node:
 	tree.current_scene = incoming
 
 	if is_instance_valid(outgoing) and not outgoing.is_queued_for_deletion():
-		if outgoing is PixelMenu:
-			outgoing.end_anim()
-		else:
-			outgoing.queue_free()
+		# end_anim() can itself request this transition.
+		outgoing.queue_free()
 
 	if incoming is PixelMenu:
 		incoming.start_anim()

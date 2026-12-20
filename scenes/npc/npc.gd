@@ -66,6 +66,7 @@ var memory: NPCMemory
 var _last_direction := Vector2.DOWN
 var _accessory_sprites: Array[Sprite2D] = []
 var t: Tween
+var _is_focused_npc := false
 
 
 func _ready() -> void:
@@ -73,6 +74,9 @@ func _ready() -> void:
 		body_entered.connect(_on_body_entered)
 		body_exited.connect(_on_body_exited)
 		RelationshipManager.friendship_changed.connect(_on_friendship_changed)
+		PromiseManager.promise_started.connect(_on_promise)
+		PromiseManager.promise_progressed.connect(_on_promise)
+		PromiseManager.promise_resolved.connect(_on_promise)
 	_apply_appearance()
 	var animated_sprite := sprite as AnimatedSprite2D
 	if not is_instance_valid(animated_sprite):
@@ -107,6 +111,15 @@ func _apply_appearance() -> void:
 		overlay.texture = ACCESSORIES[accessory]
 		accessory_parent.add_child(overlay)
 		_accessory_sprites.append(overlay)
+
+
+func _on_promise(p: Promise) -> void:
+	_is_focused_npc = p.is_active() and not p.is_finished() and p.get_target_npc_id() == npc_id
+	set_tint(Tint.YELLOW if _is_focused_npc else Tint.WHITE)
+
+
+func set_highlight(do_highlight: bool = false, tint: Tint = Tint.WHITE) -> void:
+	super(do_highlight, Tint.YELLOW if _is_focused_npc else tint)
 
 
 func _on_friendship_changed(character_id: int, old_value: int, new_value: int) -> void:
@@ -182,6 +195,8 @@ func initialize_npc(mem: NPCMemory) -> void:
 	worn_accessories = mem.character.worn_accessories.duplicate()
 	npc_id = mem.character.id
 	log_thinking("Ready to choose a task.")
+	await get_tree().process_frame
+	mem.populate_relationships()
 	state_machine.initialize_state_machine(mem)
 
 
@@ -236,11 +251,17 @@ func log_thinking(message: String) -> void:
 
 
 func interact() -> void:
-	super()
+	if not can_interact or Global.has_dialog:
+		return
 	var balloon = Global.start_npc_dialogue(npc_id, Global.SMALL_TALK_DIALOG)
 	if balloon == null:
 		return
 	state_machine.hold_movement()
-	balloon.dialogue_ended.connect(
-		func(_res: DialogueResource) -> void: state_machine.resume_movement()
-	)
+	can_interact = false
+	set_highlight(false)
+	await balloon.dialogue_ended
+	state_machine.resume_movement()
+	await get_tree().create_timer(randfn(5, 0.4)).timeout
+	can_interact = true
+	if is_instance_valid(Global.player) and Global.player.focused == self:
+		set_highlight(true)

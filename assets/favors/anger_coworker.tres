@@ -6,20 +6,20 @@
 [sub_resource type="Resource" id="FavorStep_1"]
 script = ExtResource("2_step")
 action = 8
-objective = "Ask the coworker which part they actually did"
+target = 3
+objective = "ask {coworker} which part they actually did"
 
 [sub_resource type="Resource" id="FavorStep_2"]
 script = ExtResource("2_step")
 action = 4
-objective = "Return to {npc}"
+target = 1
+objective = "return to {npc}"
 
 [resource]
 script = ExtResource("1_favor")
 id = &"anger_coworker"
 display_name = "employee of the month"
-description = "they took credit for my whole project. go ask them which part they actually did. i want to hear how mad they get."
-enabled = false
-minimum_friendship = 12
+friendship_required = 12
 requires_trust = true
 steps = Array[ExtResource("2_step")]([SubResource("FavorStep_1"), SubResource("FavorStep_2")])
 friendship_reward = 10

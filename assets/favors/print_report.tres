@@ -6,18 +6,18 @@
 [sub_resource type="Resource" id="FavorStep_1"]
 script = ExtResource("2_step")
 action = 1
-objective = "Pick up the printout"
+objective = "pick up the printout"
 
 [sub_resource type="Resource" id="FavorStep_2"]
 script = ExtResource("2_step")
 action = 4
-objective = "Return to {npc}"
+target = 1
+objective = "return to {npc}"
 
 [resource]
 script = ExtResource("1_favor")
 id = &"print_report"
 display_name = "printer report"
-description = "the projector died. grab my pitch from the printer? my name's on the last page. make sure it stays there."
 steps = Array[ExtResource("2_step")]([SubResource("FavorStep_1"), SubResource("FavorStep_2")])
 friendship_failure = -7
 friendship_betrayal = -18
