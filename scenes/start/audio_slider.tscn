@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://tyaldxoc6cjb"]
+
+[ext_resource type="Script" uid="uid://bm3gir8gl4yur" path="res://scenes/start/audio_slider.gd" id="1_jrl8v"]
+[ext_resource type="PackedScene" uid="uid://tifntgosgrp2" path="res://utilities/ui/custom_slider.tscn" id="2_vgoba"]
+
+[node name="AudioSlider" type="VBoxContainer" unique_id=401444033 node_paths=PackedStringArray("slider", "label")]
+theme_override_constants/separation = 2
+script = ExtResource("1_jrl8v")
+slider = NodePath("AudioSlider")
+label = NodePath("MarginContainer/RichTextLabel")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1062774039]
+layout_mode = 2
+theme_override_constants/margin_left = 3
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer" unique_id=1021418231]
+layout_mode = 2
+theme_override_colors/default_color = Color(0.29411766, 0.2627451, 0.23529412, 1)
+bbcode_enabled = true
+text = "[font bt=-3 top=-2]Master Audio"
+fit_content = true
+scroll_active = false
+
+[node name="AudioSlider" parent="." unique_id=717530138 instance=ExtResource("2_vgoba")]
+layout_mode = 2

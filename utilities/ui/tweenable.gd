@@ -59,6 +59,8 @@ func _ready() -> void:
 
 
 func apply(t: float) -> void:
+	if not parent or not is_instance_valid(parent):
+		return
 	var origin = direction.normalized() * from_to.x
 	var offset = direction.normalized() * (from_to.y - from_to.x) * t
 	var final = origin + offset
