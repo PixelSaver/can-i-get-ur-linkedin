@@ -32,6 +32,7 @@ DialogueManager="*res://addons/dialogue_manager/dialogue_manager.gd"
 RelationshipManager="*uid://ixxmf6w402tc"
 StationManager="*uid://brldj4154mh7f"
 PromiseManager="*uid://oqojcp30cfba"
+CursorCanvas="*uid://dsyo7gplif2rt"
 
 [dialogue_manager]
 

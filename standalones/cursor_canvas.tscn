@@ -2,10 +2,9 @@
 
 [ext_resource type="Script" uid="uid://c6361wgn5pkfy" path="res://standalones/cursor_canvas.gd" id="1_gc5yu"]
 
-[node name="CursorCanvas" type="CanvasLayer" unique_id=1751136699 node_paths=PackedStringArray("image")]
+[node name="CursorCanvas" type="CanvasLayer" unique_id=1751136699]
 layer = 6767
 script = ExtResource("1_gc5yu")
-image = NodePath("Sprite2D")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=801306533]
 texture_filter = 1
