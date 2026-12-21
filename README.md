@@ -21,3 +21,9 @@ first last names:
 ## ai usage
 
 ai was used in debugging the project and in generating some of the dialogue in a time crunch
+
+## pics
+<img width="956" height="544" alt="Screenshot 2026-12-20 at 7 16 06 AM" src="https://github.com/user-attachments/assets/c58cb072-4ef3-48f7-9de6-6fd7cfdd4b75" />
+<img width="263" height="246" alt="Screenshot 2026-12-20 at 7 16 26 AM" src="https://github.com/user-attachments/assets/a05ad478-bb9e-48fe-8a4b-2d546b5fe189" /> <img width="280" height="230" alt="Screenshot 2026-12-20 at 7 17 10 AM" src="https://github.com/user-attachments/assets/b728d2b6-4062-4bff-a97c-7f6dad46c767" />
+
+
