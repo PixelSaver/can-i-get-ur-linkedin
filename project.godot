@@ -39,13 +39,13 @@ runtime/balloon_path="res://scenes/dialog/balloon.tscn"
 
 [display]
 
-window/size/viewport_width=1280
-window/size/viewport_height=720
+window/size/viewport_width=640
+window/size/viewport_height=360
 window/size/mode=2
-window/size/window_width_override=1280
+window/size/window_width_override=1270
 window/size/window_height_override=720
 window/stretch/mode="viewport"
-window/stretch/scale_mode="integer"
+window/stretch/scale=0.5
 
 [editor_plugins]
 
