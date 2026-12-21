@@ -20,9 +20,10 @@ theme_override_constants/margin_bottom = 0
 layout_mode = 2
 theme_override_colors/default_color = Color(0.29411766, 0.2627451, 0.23529412, 1)
 bbcode_enabled = true
-text = "[font bt=-3 top=-2]Master Audio"
+text = "Master Audio - 76%"
 fit_content = true
 scroll_active = false
 
 [node name="AudioSlider" parent="." unique_id=717530138 instance=ExtResource("2_vgoba")]
 layout_mode = 2
+mouse_default_cursor_shape = 2
