@@ -32,6 +32,7 @@ DialogueManager="*res://addons/dialogue_manager/dialogue_manager.gd"
 RelationshipManager="*uid://ixxmf6w402tc"
 StationManager="*uid://brldj4154mh7f"
 PromiseManager="*uid://oqojcp30cfba"
+CursorManager="*uid://bm18nlilqdukc"
 
 [dialogue_manager]
 
@@ -49,7 +50,7 @@ window/stretch/scale_mode="integer"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/AsepriteWizard/plugin.cfg", "res://addons/Todo_Manager/plugin.cfg", "res://addons/cheatsheet_viewer/plugin.cfg", "res://addons/dialogue_manager/plugin.cfg", "res://addons/godot_super-wakatime/plugin.cfg", "res://addons/log/plugin.cfg")
+enabled=PackedStringArray("res://addons/Todo_Manager/plugin.cfg", "res://addons/cheatsheet_viewer/plugin.cfg", "res://addons/dialogue_manager/plugin.cfg", "res://addons/godot_super-wakatime/plugin.cfg", "res://addons/log/plugin.cfg")
 
 [file_customization]
 

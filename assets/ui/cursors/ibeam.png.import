@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bpvmpudjbss7y"
-path="res://.godot/imported/Arrow1.png-94222d0c4084b53ce6d27d92ef5ca7c1.ctex"
+uid="uid://bgdjj33eaaeue"
+path="res://.godot/imported/ibeam.png-23420d36105e944b80c1215b8fb0d00f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/cursors/Arrow1.png"
-dest_files=["res://.godot/imported/Arrow1.png-94222d0c4084b53ce6d27d92ef5ca7c1.ctex"]
+source_file="res://assets/ui/cursors/ibeam.png"
+dest_files=["res://.godot/imported/ibeam.png-23420d36105e944b80c1215b8fb0d00f.ctex"]
 
 [params]
 
