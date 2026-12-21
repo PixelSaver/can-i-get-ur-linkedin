@@ -26,3 +26,4 @@ scroll_active = false
 
 [node name="AudioSlider" parent="." unique_id=717530138 instance=ExtResource("2_vgoba")]
 layout_mode = 2
+mouse_default_cursor_shape = 2

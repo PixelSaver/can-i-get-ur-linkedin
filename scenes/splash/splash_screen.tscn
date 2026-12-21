@@ -287,8 +287,10 @@ layout_mode = 2
 [node name="TextureRect" type="TextureRect" parent="MarginContainer/HBoxContainer" unique_id=1760627048]
 layout_mode = 2
 offset_transform_enabled = true
+offset_transform_scale = Vector2(0.8, 0.8)
 texture = ExtResource("1_jg6k4")
 expand_mode = 2
+flip_h = true
 
 [node name="ScaleContainer" type="Container" parent="MarginContainer/HBoxContainer" unique_id=432746787]
 layout_mode = 2
