@@ -83,6 +83,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
 texture = SubResource("AtlasTexture_4qitg")
 
 [node name="Banner" type="TextureRect" parent="." unique_id=1202189643]
@@ -92,6 +93,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
 texture = SubResource("AtlasTexture_4y1wi")
 
 [node name="PFP" type="TextureRect" parent="." unique_id=472740328]
@@ -101,6 +103,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
 texture = SubResource("AtlasTexture_3y2oy")
 
 [node name="PFP2" type="TextureRect" parent="." unique_id=1310537561]
@@ -110,6 +113,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
 texture = SubResource("AtlasTexture_emde0")
 
 [node name="ScaleContainer" type="Container" parent="." unique_id=321257314]
@@ -124,8 +128,8 @@ content_scale = 4.0
 
 [node name="MarginContainer" type="MarginContainer" parent="ScaleContainer" unique_id=1080720164]
 layout_mode = 2
-theme_override_constants/margin_left = 40
-theme_override_constants/margin_right = 40
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
 
 [node name="Control" type="Control" parent="ScaleContainer" unique_id=1854205483]
 layout_mode = 2
@@ -190,12 +194,16 @@ placeholder_text = "your bio here "
 context_menu_enabled = false
 emoji_menu_enabled = false
 
+[node name="Control" type="Control" parent="ScaleContainer/Control/MarginContainer/HBoxContainer/MarginContainer/VBoxContainer2" unique_id=1072245408]
+layout_mode = 2
+
 [node name="RichTextLabel" type="RichTextLabel" parent="ScaleContainer/Control/MarginContainer/HBoxContainer/MarginContainer/VBoxContainer2" unique_id=507314285]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/default_color = Color(0.8235294, 0.8, 0.75686276, 1)
 bbcode_enabled = true
 text = "New Port, California
+
 
 
 Friendless. Needs to figure out how to [s]connect/netowrk[/s] befriend."

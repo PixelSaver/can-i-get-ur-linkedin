@@ -3,7 +3,7 @@
 [ext_resource type="StyleBox" uid="uid://blauxxewq6qa0" path="res://assets/ui/panel_stylebox.tres" id="1_71rqx"]
 [ext_resource type="AudioStream" uid="uid://ca0hstmunlhyj" path="res://assets/ui/sounds/Cute & Cozy UI Audio Free Sample/Sounds/Clicked_In.wav" id="1_ey1jl"]
 [ext_resource type="AudioStream" uid="uid://bmyd3gj0a8vp8" path="res://assets/ui/sounds/Cute & Cozy UI Audio Free Sample/Sounds/Button_Pressed.wav" id="2_8b02l"]
-[ext_resource type="FontFile" uid="uid://2ywkpqwac8m0" path="res://assets/ui/fonts/nightshift-pixel-font-font/NightshiftPixel_Font/NightshiftPixel.ttf" id="2_71rqx"]
+[ext_resource type="FontFile" uid="uid://cue6hntdwxqjb" path="res://assets/ui/fonts/OSPixelSans.ttf" id="4_ey1jl"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_ey1jl"]
 random_pitch = 1.1034975
@@ -57,9 +57,9 @@ corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
 [resource]
-default_font = ExtResource("2_71rqx")
-default_font_size = 10
-Button/font_sizes/font_size = 10
+default_font = ExtResource("4_ey1jl")
+default_font_size = 20
+Button/font_sizes/font_size = 20
 Button/sounds/focus_sound = SubResource("AudioStreamRandomizer_ey1jl")
 Button/sounds/hover_sound = SubResource("AudioStreamRandomizer_o7i0r")
 Button/sounds/pressed_sound = ExtResource("2_8b02l")
