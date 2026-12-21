@@ -156,6 +156,7 @@ theme_override_constants/margin_bottom = 0
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 1.4
+mouse_default_cursor_shape = 1
 
 [node name="LineEdit" type="LineEdit" parent="ScaleContainer/Control/MarginContainer/HBoxContainer/MarginContainer/VBoxContainer2" unique_id=1585407145]
 layout_mode = 2
@@ -254,22 +255,27 @@ stretch_mode = 3
 [node name="VBoxContainer" type="VBoxContainer" parent="ScaleContainer/Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/PlayButtonCont/CenterContainer/AspectRatioContainer" unique_id=1095077463]
 layout_mode = 2
 size_flags_horizontal = 17
+mouse_default_cursor_shape = 2
 theme_override_constants/separation = 4
 
 [node name="Play" parent="ScaleContainer/Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/PlayButtonCont/CenterContainer/AspectRatioContainer/VBoxContainer" unique_id=1040218303 instance=ExtResource("2_o7i0r")]
 layout_mode = 2
+mouse_default_cursor_shape = 2
 text = "Play"
 
 [node name="Settings" parent="ScaleContainer/Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/PlayButtonCont/CenterContainer/AspectRatioContainer/VBoxContainer" unique_id=2078336426 instance=ExtResource("2_o7i0r")]
 layout_mode = 2
+mouse_default_cursor_shape = 2
 text = "Settings"
 
 [node name="Credits" parent="ScaleContainer/Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/PlayButtonCont/CenterContainer/AspectRatioContainer/VBoxContainer" unique_id=7262703 instance=ExtResource("2_o7i0r")]
 layout_mode = 2
+mouse_default_cursor_shape = 2
 text = "Credits"
 
 [node name="Quit" parent="ScaleContainer/Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/PlayButtonCont/CenterContainer/AspectRatioContainer/VBoxContainer" unique_id=583810831 instance=ExtResource("2_o7i0r")]
 layout_mode = 2
+mouse_default_cursor_shape = 2
 text = "Quit"
 
 [node name="Tweenable" type="Node" parent="ScaleContainer/Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent" unique_id=1200182643]
@@ -319,4 +325,5 @@ custom_minimum_size = Vector2(50, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+mouse_default_cursor_shape = 2
 text = "Back"
