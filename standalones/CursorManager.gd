@@ -1,7 +1,7 @@
 extends Node
 
 
-var arrow_texture = preload("res://assets/ui/cursors/arrow.png")
+var arrow_texture = preload("res://assets/ui/cursors/arrow.png") 
 var hand_texture = preload("res://assets/ui/cursors/hand.png")
 var ibeam_texture = preload("res://assets/ui/cursors/ibeam.png")
 
