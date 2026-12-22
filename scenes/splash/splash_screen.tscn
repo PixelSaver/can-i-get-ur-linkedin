@@ -6,8 +6,6 @@
 [ext_resource type="Texture2D" uid="uid://d1kxtvxnfgeds" path="res://assets/media/LinkedIn boot up .png" id="4_vjk7c"]
 [ext_resource type="AudioStream" uid="uid://cyfct7ba2p0rj" path="res://assets/music/typing-noises.mp3" id="5_8ka5s"]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vb11h"]
-
 [sub_resource type="Animation" id="Animation_jg6k4"]
 length = 0.001
 tracks/0/type = "bezier"
@@ -307,7 +305,7 @@ offset_transform_enabled = true
 offset_transform_position = Vector2(8.51, 0)
 offset_transform_position_ratio = Vector2(0.25, 0)
 offset_transform_scale = Vector2(1.5, 1.5)
-theme_override_constants/separation = -10
+theme_override_constants/separation = -5
 alignment = 1
 
 [node name="Godot" type="RichTextLabel" parent="MarginContainer/HBoxContainer/ScaleContainer/VBoxContainer" unique_id=1493676518]
@@ -316,11 +314,6 @@ bbcode_enabled = true
 text = "[font_size=40]GODOT"
 fit_content = true
 scroll_active = false
-
-[node name="HSeparator" type="HSeparator" parent="MarginContainer/HBoxContainer/ScaleContainer/VBoxContainer" unique_id=891928462]
-layout_mode = 2
-theme_override_constants/separation = 25
-theme_override_styles/separator = SubResource("StyleBoxEmpty_vb11h")
 
 [node name="GameEngine" type="RichTextLabel" parent="MarginContainer/HBoxContainer/ScaleContainer/VBoxContainer" unique_id=326717517]
 layout_mode = 2
