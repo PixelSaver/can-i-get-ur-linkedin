@@ -164,6 +164,8 @@ mouse_default_cursor_shape = 1
 
 [node name="LineEdit" type="LineEdit" parent="ScaleContainer/Control/MarginContainer/HBoxContainer/MarginContainer/VBoxContainer2" unique_id=1585407145]
 layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(2, 4)
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_placeholder_color = Color(0, 0, 0, 0.25490198)
 theme_override_styles/normal = SubResource("StyleBoxFlat_caj3f")
@@ -201,6 +203,8 @@ layout_mode = 2
 [node name="RichTextLabel" type="RichTextLabel" parent="ScaleContainer/Control/MarginContainer/HBoxContainer/MarginContainer/VBoxContainer2" unique_id=507314285]
 layout_mode = 2
 size_flags_vertical = 3
+offset_transform_enabled = true
+offset_transform_position = Vector2(4, 0)
 theme_override_colors/default_color = Color(0.8235294, 0.8, 0.75686276, 1)
 bbcode_enabled = true
 text = "New Port, California
