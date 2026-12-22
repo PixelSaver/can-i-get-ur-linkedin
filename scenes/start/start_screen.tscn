@@ -24,10 +24,6 @@ region = Rect2(0, 0, 960, 540)
 [sub_resource type="AtlasTexture" id="AtlasTexture_emde0"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_caj3f"]
-content_margin_left = 4.0
-content_margin_top = 4.0
-content_margin_right = 4.0
-content_margin_bottom = 4.0
 bg_color = Color(0.1, 0.1, 0.1, 0.6)
 border_width_bottom = 2
 border_color = Color(0, 0, 0, 0.6)
@@ -171,6 +167,7 @@ theme_override_colors/font_placeholder_color = Color(0, 0, 0, 0.25490198)
 theme_override_styles/normal = SubResource("StyleBoxFlat_caj3f")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_caj3f")
 placeholder_text = "your name here (click)"
+alignment = 1
 flat = true
 
 [node name="VBoxContainer" type="VBoxContainer" parent="ScaleContainer/Control/MarginContainer/HBoxContainer/MarginContainer/VBoxContainer2" unique_id=138310959]
@@ -208,8 +205,6 @@ offset_transform_position = Vector2(4, 0)
 theme_override_colors/default_color = Color(0.8235294, 0.8, 0.75686276, 1)
 bbcode_enabled = true
 text = "New Port, California
-
-
 
 Friendless. Needs to figure out how to [s]connect/netowrk[/s] befriend."
 
