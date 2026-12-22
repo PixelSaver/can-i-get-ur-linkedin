@@ -74,6 +74,7 @@ _data = {
 }
 
 [node name="HoverE" type="Control" unique_id=712884982 groups=["hover_e"]]
+z_index = 100
 layout_mode = 3
 anchors_preset = 0
 offset_transform_enabled = true
