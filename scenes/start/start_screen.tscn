@@ -7,11 +7,10 @@
 [ext_resource type="Script" uid="uid://b4pdlxyjxim6i" path="res://utilities/ui/tweenable.gd" id="7_caj3f"]
 [ext_resource type="PackedScene" uid="uid://tyaldxoc6cjb" path="res://scenes/start/audio_slider.tscn" id="8_hj785"]
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_caj3f"]
-load_path = "res://.godot/imported/Page base.png-2128a77c8b8b4cb1ca7c9ab8141463ee.ctex"
+[ext_resource type="Texture2D" path="res://assets/ui/linkedin_page/Page base.png" id="9_page"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4qitg"]
-atlas = SubResource("CompressedTexture2D_caj3f")
+atlas = ExtResource("9_page")
 region = Rect2(0, 0, 960, 540)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4y1wi"]
@@ -46,10 +45,10 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_o7i0r")
-buttons = [NodePath("ScaleContainer/Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/PlayButtonCont/CenterContainer/AspectRatioContainer/VBoxContainer/Play"), NodePath("ScaleContainer/Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/PlayButtonCont/CenterContainer/AspectRatioContainer/VBoxContainer/Settings"), NodePath("ScaleContainer/Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/PlayButtonCont/CenterContainer/AspectRatioContainer/VBoxContainer/Credits"), NodePath("ScaleContainer/Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/PlayButtonCont/CenterContainer/AspectRatioContainer/VBoxContainer/Quit"), NodePath("ScaleContainer/Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/MarginContainer/SettingsButtonCont/SettingsBack")]
-name_edit = NodePath("ScaleContainer/Control/MarginContainer/HBoxContainer/MarginContainer/VBoxContainer2/LineEdit")
+buttons = [NodePath("Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/PlayButtonCont/CenterContainer/AspectRatioContainer/VBoxContainer/Play"), NodePath("Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/PlayButtonCont/CenterContainer/AspectRatioContainer/VBoxContainer/Settings"), NodePath("Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/PlayButtonCont/CenterContainer/AspectRatioContainer/VBoxContainer/Credits"), NodePath("Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/PlayButtonCont/CenterContainer/AspectRatioContainer/VBoxContainer/Quit"), NodePath("Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/MarginContainer/SettingsButtonCont/SettingsBack")]
+name_edit = NodePath("Control/MarginContainer/HBoxContainer/MarginContainer/VBoxContainer2/LineEdit")
 bio_edit = NodePath("")
-settings_tweenable = NodePath("ScaleContainer/Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/Tweenable")
+settings_tweenable = NodePath("Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/Tweenable")
 intro_cutscene = "as a new intern in the company, you must now 
 survive the next round of layoffs, in [color=tomato][shake level=2]7 days[/shake][/color]. 
 make as many friends as you can to stay on the playroll. 
@@ -141,18 +140,18 @@ theme_override_styles/focus = SubResource("StyleBoxEmpty_caj3f")
 placeholder_text = "your name here (click)"
 flat = true
 
-[node name="RichTextLabel" type="RichTextLabel" parent="ScaleContainer/Control/MarginContainer/HBoxContainer/MarginContainer/VBoxContainer2" unique_id=507314285]
+[node name="RichTextLabel" type="RichTextLabel" parent="Control/MarginContainer/HBoxContainer/MarginContainer/VBoxContainer2" unique_id=507314285]
 layout_mode = 2
 theme_override_colors/default_color = Color(0.8235294, 0.8, 0.75686276, 1)
-theme_override_styles/normal = SubResource("StyleBoxEmpty_hj785")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_caj3f")
 bbcode_enabled = true
 text = "New Port, California
 "
 
-[node name="Control" type="Control" parent="ScaleContainer/Control/MarginContainer/HBoxContainer/MarginContainer/VBoxContainer2" unique_id=880717894]
+[node name="Control" type="Control" parent="Control/MarginContainer/HBoxContainer/MarginContainer/VBoxContainer2" unique_id=880717894]
 layout_mode = 2
 
-[node name="RichTextLabel2" type="RichTextLabel" parent="ScaleContainer/Control/MarginContainer/HBoxContainer/MarginContainer/VBoxContainer2" unique_id=740612386]
+[node name="RichTextLabel2" type="RichTextLabel" parent="Control/MarginContainer/HBoxContainer/MarginContainer/VBoxContainer2" unique_id=740612386]
 layout_mode = 2
 theme_override_colors/default_color = Color(0.8235294, 0.8, 0.75686276, 1)
 bbcode_enabled = true
