@@ -20,7 +20,14 @@ func _update_grabber() -> void:
 	if not is_instance_valid(grabber_node):
 		return
 	grabber_node.offset_transform_enabled = true
-	var grabber_x := (size.x - grabber_node.size.x) * ratio
+	var grabber_x := ((size.x - 16) * ratio) / _get_scale_x(grabber_node) + 4
 	grabber_node.offset_transform_position.x = grabber_x
 	if is_instance_valid(progress_node):
-		progress_node.size.x = grabber_x + grabber_node.size.x * 0.5
+		progress_node.size.x = grabber_x
+		progress_node.set_offset(SIDE_LEFT, 0.0)
+		progress_node.set_offset(SIDE_TOP, 0.0)
+		progress_node.set_offset(SIDE_BOTTOM, 0.0)
+
+
+func _get_scale_x(node: Control) -> float:
+	return node.get_global_transform().get_scale().x

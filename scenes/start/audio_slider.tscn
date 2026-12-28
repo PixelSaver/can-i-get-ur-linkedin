@@ -4,6 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://tifntgosgrp2" path="res://utilities/ui/custom_slider.tscn" id="2_vgoba"]
 
 [node name="AudioSlider" type="VBoxContainer" unique_id=401444033 node_paths=PackedStringArray("slider", "label")]
+offset_right = 100.0
+offset_bottom = 826.0
 theme_override_constants/separation = 2
 script = ExtResource("1_jrl8v")
 slider = NodePath("AudioSlider")
@@ -20,7 +22,7 @@ theme_override_constants/margin_bottom = 0
 layout_mode = 2
 theme_override_colors/default_color = Color(0.29411766, 0.2627451, 0.23529412, 1)
 bbcode_enabled = true
-text = "Master Audio - 76%"
+text = "Master Audio - 100%"
 fit_content = true
 scroll_active = false
 

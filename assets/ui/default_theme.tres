@@ -1,9 +1,11 @@
 [gd_resource type="Theme" format=3 uid="uid://djxds56cenfds"]
 
-[ext_resource type="StyleBox" uid="uid://blauxxewq6qa0" path="res://assets/ui/panel_stylebox.tres" id="1_71rqx"]
 [ext_resource type="AudioStream" uid="uid://ca0hstmunlhyj" path="res://assets/ui/sounds/Cute & Cozy UI Audio Free Sample/Sounds/Clicked_In.wav" id="1_ey1jl"]
 [ext_resource type="AudioStream" uid="uid://bmyd3gj0a8vp8" path="res://assets/ui/sounds/Cute & Cozy UI Audio Free Sample/Sounds/Button_Pressed.wav" id="2_8b02l"]
+[ext_resource type="Script" uid="uid://dexacglye4r00" path="res://utilities/ui/scaled_style_box_texture.gd" id="3_a6c2q"]
+[ext_resource type="Texture2D" uid="uid://cpi4a1uhlx5al" path="res://assets/ui/panel.tres" id="4_ayf7i"]
 [ext_resource type="FontFile" uid="uid://dexjg4qisgv5y" path="res://assets/ui/fonts/monogram-extended.ttf" id="4_ey1jl"]
+[ext_resource type="StyleBox" uid="uid://b1lbemnhu55eu" path="res://assets/ui/scaled_panel.tres" id="5_a6c2q"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_ey1jl"]
 random_pitch = 1.1034975
@@ -56,9 +58,25 @@ corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
+[sub_resource type="StyleBox" id="StyleBox_ywekv"]
+resource_local_to_scene = false
+resource_name = ""
+content_margin_left = 16.0
+content_margin_top = 16.0
+content_margin_right = 16.0
+content_margin_bottom = 16.0
+script = ExtResource("3_a6c2q")
+texture = ExtResource("4_ayf7i")
+texture_scale = 4
+margin_left = 4.0
+margin_top = 4.0
+margin_right = 4.0
+margin_bottom = 4.0
+metadata/_custom_type_script = "uid://dexacglye4r00"
+
 [resource]
 default_font = ExtResource("4_ey1jl")
-default_font_size = 16
+default_font_size = 64
 Button/sounds/focus_sound = SubResource("AudioStreamRandomizer_ey1jl")
 Button/sounds/hover_sound = SubResource("AudioStreamRandomizer_o7i0r")
 Button/sounds/pressed_sound = ExtResource("2_8b02l")
@@ -78,5 +96,5 @@ MarginContainer/constants/margin_bottom = 5
 MarginContainer/constants/margin_left = 5
 MarginContainer/constants/margin_right = 5
 MarginContainer/constants/margin_top = 5
-Panel/styles/panel = ExtResource("1_71rqx")
-PanelContainer/styles/panel = ExtResource("1_71rqx")
+Panel/styles/panel = SubResource("StyleBox_ywekv")
+PanelContainer/styles/panel = ExtResource("5_a6c2q")
