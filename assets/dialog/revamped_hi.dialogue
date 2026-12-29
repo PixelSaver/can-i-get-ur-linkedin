@@ -59,7 +59,7 @@ $> RelationshipManager.change_friendship(npc_id, 1)
 ~ wants_favor
 
 if p.agreeableness <= 0.35
-	{{npc.first_name}}: hey. need you to do something.
+	{{npc.first_name}}: hey, {{Global.player_name.to_lower()}}. need you to do something.
 	=> favors/request
 
 if p.extraversion <= 0.35

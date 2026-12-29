@@ -221,7 +221,7 @@ if not PromiseManager.has_promise_for(npc_id):
 	{{npc.first_name}}: actually, never mind. i'll figure it out.
 	=> END
 if p.agreeableness >= 0.65:
-	% {{npc.first_name}}: seriously? thank you so much!
+	% {{npc.first_name}}: seriously? thanks so much, {{Global.player_name.to_lower()}}!
 	% {{npc.first_name}}: you're actually the best.
 	% {{npc.first_name}}: thank you!! i owe you one.
 elif p.busyness >= 0.65:
@@ -315,7 +315,7 @@ if p.jealousy >= 0.6:
 => decision
 
 ~ confidential_letter
-{{npc.first_name}}: hey, can i trust you with something?
+{{npc.first_name}}: hey, {{Global.player_name.to_lower()}}, can i trust you with something?
 - of course
 	{{npc.first_name}}: okay. good.
 - depends

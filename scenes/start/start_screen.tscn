@@ -274,7 +274,7 @@ stretch_mode = 1
 [node name="SettingsButtonCont" type="VBoxContainer" parent="Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/MarginContainer" unique_id=543965086]
 custom_minimum_size = Vector2(49, 0)
 layout_mode = 2
-theme_override_constants/separation = 18
+theme_override_constants/separation = 12
 alignment = 1
 
 [node name="Master" parent="Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/MarginContainer/SettingsButtonCont" unique_id=401444033 instance=ExtResource("8_hj785")]
@@ -288,6 +288,9 @@ bus = &"SFX"
 visible = false
 layout_mode = 2
 bus = &"Music"
+
+[node name="Control" type="Control" parent="Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/MarginContainer/SettingsButtonCont" unique_id=621996989]
+layout_mode = 2
 
 [node name="SettingsBack" parent="Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/MarginContainer/SettingsButtonCont" unique_id=1431751983 instance=ExtResource("2_o7i0r")]
 custom_minimum_size = Vector2(50, 0)

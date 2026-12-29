@@ -68,7 +68,7 @@ else:
 => END
 
 if RelationshipManager.has_flag(npc_id, "wants_space")
-	{{npc.first_name}}: Oh. It's you.
+	{{npc.first_name}}: Oh. It's {{Global.player_name.to_lower()}}.
 	- I'm sorry I snapped at you.
 		{{Global.player_name}}: That was rude. You didn't deserve it.
 		$> RelationshipManager.set_flag(npc_id, "wants_space", false)

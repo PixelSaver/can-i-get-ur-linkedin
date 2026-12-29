@@ -39,7 +39,7 @@ if PromiseManager.active_promise.favor.id == "confidential_letter"
 => END
 
 ~ deliver_badge
-{{npc.first_name}}: you found it!!
+{{npc.first_name}}: {{Global.player_name.to_lower()}}, you found it!!
 - hand it back face down
 	$> PromiseManager.deliver(npc_id)
 	{{npc.first_name}}: thanks for not looking.
@@ -103,7 +103,7 @@ if PromiseManager.active_promise.favor.id == "confidential_letter"
 ~ deliver_generic
 $> PromiseManager.deliver(npc_id)
 if p.agreeableness >= 0.65
-	{{npc.first_name}}: thank you so much!!
+	{{npc.first_name}}: thanks so much, {{Global.player_name.to_lower()}}!!
 elif memory.friendship >= 25
 	{{npc.first_name}}: knew i could count on you.
 else
