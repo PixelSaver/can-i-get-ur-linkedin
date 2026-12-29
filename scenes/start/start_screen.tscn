@@ -5,9 +5,9 @@
 [ext_resource type="Texture2D" uid="uid://bdm7fhdjtv3cw" path="res://assets/ui/linkedin_page/Layer.png" id="3_ltrpm"]
 [ext_resource type="Texture2D" uid="uid://c58qoambvv2ml" path="res://assets/ui/linkedin_page/Anon pfp.png" id="4_caj3f"]
 [ext_resource type="Script" uid="uid://b4pdlxyjxim6i" path="res://utilities/ui/tweenable.gd" id="7_caj3f"]
-[ext_resource type="Material" uid="uid://cp36bgvqeae8g" path="res://shaders/2d_outline_material.tres" id="8_3aoqy"]
+[ext_resource type="Script" uid="uid://bt34vv7l8xuc3" path="res://scenes/start/player_customization.gd" id="8_3aoqy"]
 [ext_resource type="PackedScene" uid="uid://tyaldxoc6cjb" path="res://scenes/start/audio_slider.tscn" id="8_hj785"]
-[ext_resource type="Texture2D" uid="uid://c4w2ati3e1mas" path="res://assets/characters/master-npc-char/walk-and-idle.png" id="9_a70le"]
+[ext_resource type="PackedScene" uid="uid://bsv88teeoxb2c" path="res://scenes/accessory_sprite/accessory_sprite.tscn" id="9_a70le"]
 [ext_resource type="Texture2D" uid="uid://bljb1pklbho4e" path="res://assets/ui/linkedin_page/Page base.png" id="9_page"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4qitg"]
@@ -36,325 +36,6 @@ corner_detail = 5
 anti_aliasing = false
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_caj3f"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_gmlin"]
-atlas = ExtResource("9_a70le")
-region = Rect2(1728, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_lvxji"]
-atlas = ExtResource("9_a70le")
-region = Rect2(1776, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_p47bc"]
-atlas = ExtResource("9_a70le")
-region = Rect2(1824, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_75vfm"]
-atlas = ExtResource("9_a70le")
-region = Rect2(1872, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_0owmy"]
-atlas = ExtResource("9_a70le")
-region = Rect2(1536, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_qek5x"]
-atlas = ExtResource("9_a70le")
-region = Rect2(1584, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_5gtgg"]
-atlas = ExtResource("9_a70le")
-region = Rect2(1632, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_h17s1"]
-atlas = ExtResource("9_a70le")
-region = Rect2(1680, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_je7p5"]
-atlas = ExtResource("9_a70le")
-region = Rect2(960, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_fm80t"]
-atlas = ExtResource("9_a70le")
-region = Rect2(1056, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_gx1jg"]
-atlas = ExtResource("9_a70le")
-region = Rect2(1152, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ugbui"]
-atlas = ExtResource("9_a70le")
-region = Rect2(1200, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_fcs02"]
-atlas = ExtResource("9_a70le")
-region = Rect2(1248, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_myrg7"]
-atlas = ExtResource("9_a70le")
-region = Rect2(1296, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_kvlxm"]
-atlas = ExtResource("9_a70le")
-region = Rect2(1344, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_uf5tr"]
-atlas = ExtResource("9_a70le")
-region = Rect2(1392, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_lgqa7"]
-atlas = ExtResource("9_a70le")
-region = Rect2(1440, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_8ydkj"]
-atlas = ExtResource("9_a70le")
-region = Rect2(1488, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_3j4b4"]
-atlas = ExtResource("9_a70le")
-region = Rect2(768, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_yj68g"]
-atlas = ExtResource("9_a70le")
-region = Rect2(816, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ioxgp"]
-atlas = ExtResource("9_a70le")
-region = Rect2(864, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_cnsyf"]
-atlas = ExtResource("9_a70le")
-region = Rect2(912, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_007i1"]
-atlas = ExtResource("9_a70le")
-region = Rect2(576, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_6cv16"]
-atlas = ExtResource("9_a70le")
-region = Rect2(624, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_j4nxn"]
-atlas = ExtResource("9_a70le")
-region = Rect2(672, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_28m0y"]
-atlas = ExtResource("9_a70le")
-region = Rect2(720, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_uniwh"]
-atlas = ExtResource("9_a70le")
-region = Rect2(0, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_iqsei"]
-atlas = ExtResource("9_a70le")
-region = Rect2(48, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_tffgl"]
-atlas = ExtResource("9_a70le")
-region = Rect2(96, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_pk8ii"]
-atlas = ExtResource("9_a70le")
-region = Rect2(144, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_5mf0n"]
-atlas = ExtResource("9_a70le")
-region = Rect2(192, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_4hvnv"]
-atlas = ExtResource("9_a70le")
-region = Rect2(240, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_bbmj2"]
-atlas = ExtResource("9_a70le")
-region = Rect2(288, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_kxw46"]
-atlas = ExtResource("9_a70le")
-region = Rect2(336, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_8qxvo"]
-atlas = ExtResource("9_a70le")
-region = Rect2(384, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_5q8fn"]
-atlas = ExtResource("9_a70le")
-region = Rect2(432, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_wva7c"]
-atlas = ExtResource("9_a70le")
-region = Rect2(480, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_7obkq"]
-atlas = ExtResource("9_a70le")
-region = Rect2(528, 0, 48, 48)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_pybr3"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_gmlin")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_lvxji")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_p47bc")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_75vfm")
-}],
-"loop": 1,
-"name": &"idle-back",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_0owmy")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_qek5x")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_5gtgg")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_h17s1")
-}],
-"loop": 1,
-"name": &"idle-back-right",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_je7p5")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_fm80t")
-}],
-"loop": 1,
-"name": &"idle-front",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_gx1jg")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ugbui")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_fcs02")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_myrg7")
-}],
-"loop": 1,
-"name": &"idle-front-right",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_kvlxm")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_uf5tr")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_lgqa7")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_8ydkj")
-}],
-"loop": 1,
-"name": &"idle-right",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_3j4b4")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_yj68g")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ioxgp")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_cnsyf")
-}],
-"loop": 1,
-"name": &"walk-back",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_007i1")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_6cv16")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_j4nxn")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_28m0y")
-}],
-"loop": 1,
-"name": &"walk-back-right",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_uniwh")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_iqsei")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_tffgl")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_pk8ii")
-}],
-"loop": 1,
-"name": &"walk-front",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_5mf0n")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_4hvnv")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_bbmj2")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_kxw46")
-}],
-"loop": 1,
-"name": &"walk-front-right",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_8qxvo")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_5q8fn")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_wva7c")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_7obkq")
-}],
-"loop": 1,
-"name": &"walk-right",
-"speed": 5.0
-}]
 
 [node name="StartScreen" type="Control" unique_id=213840777 node_paths=PackedStringArray("buttons", "name_edit", "settings_tweenable")]
 texture_filter = 1
@@ -642,7 +323,7 @@ size_flags_vertical = 4
 mouse_default_cursor_shape = 2
 text = "Back"
 
-[node name="PlayerCustomization" type="Control" parent="Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent" unique_id=1888038591]
+[node name="PlayerCustomization" type="Control" parent="Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent" unique_id=1888038591 node_paths=PackedStringArray("accessory_sprite", "options")]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -652,6 +333,9 @@ grow_vertical = 2
 offset_transform_enabled = true
 offset_transform_position_ratio = Vector2(-1, 0)
 offset_transform_visual_only = false
+script = ExtResource("8_3aoqy")
+accessory_sprite = NodePath("VBoxContainer/CenterContainer/Control/AnimatedSprite2D2")
+options = NodePath("VBoxContainer/MarginContainer/MenuButton")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/PlayerCustomization" unique_id=1642987783]
 layout_mode = 1
@@ -668,30 +352,16 @@ size_flags_vertical = 3
 [node name="Control" type="Control" parent="Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/PlayerCustomization/VBoxContainer/CenterContainer" unique_id=1791443981]
 layout_mode = 2
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/PlayerCustomization/VBoxContainer/CenterContainer/Control" unique_id=1573830768]
-material = ExtResource("8_3aoqy")
-position = Vector2(0, -201.75998)
+[node name="AnimatedSprite2D2" parent="Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/PlayerCustomization/VBoxContainer/CenterContainer/Control" unique_id=1610171753 instance=ExtResource("9_a70le")]
+position = Vector2(0, -200)
 scale = Vector2(12, 12)
-sprite_frames = SubResource("SpriteFrames_pybr3")
-animation = &"idle-back"
-
-[node name="AccessoryPosition" type="Marker2D" parent="Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/PlayerCustomization/VBoxContainer/CenterContainer/Control/AnimatedSprite2D" unique_id=2025001164]
-gizmo_extents = 3.0
 
 [node name="MarginContainer" type="MarginContainer" parent="Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/PlayerCustomization/VBoxContainer" unique_id=1839405609]
 layout_mode = 2
 
-[node name="OptionButton" type="OptionButton" parent="Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/PlayerCustomization/VBoxContainer/MarginContainer" unique_id=406996350]
+[node name="MenuButton" type="MenuButton" parent="Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/PlayerCustomization/VBoxContainer/MarginContainer" unique_id=1919917383]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.70980394, 0.6784314, 0.62352943, 1)
-theme_override_colors/font_focus_color = Color(0.70980394, 0.6784314, 0.62352943, 1)
-theme_override_colors/font_pressed_color = Color(0.70980394, 0.6784314, 0.62352943, 1)
-theme_override_colors/font_hover_color = Color(0.70980394, 0.6784314, 0.62352943, 1)
-theme_override_colors/font_hover_pressed_color = Color(0.70980394, 0.6784314, 0.62352943, 1)
-selected = 0
-item_count = 1
-popup/item_0/text = "Ne"
-popup/item_0/id = 0
+text = "Customize your character"
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=379305167]
 layout_mode = 0

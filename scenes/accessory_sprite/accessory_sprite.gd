@@ -41,7 +41,7 @@ func sync_animation(velocity: Vector2) -> void:
 	var animation_name := StringName(("walk-" if moving else "idle-") + facing)
 	if self.animation != animation_name or not self.is_playing():
 		self.play(animation_name)
-	self.speed_scale = maxf(1.0, velocity.length() / 50.0)
+	self.speed_scale = maxf(0.2, log(velocity.length() / 50.0))
 
 	# the accessory stuff
 	var f := self.frame

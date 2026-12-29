@@ -3,7 +3,6 @@ extends RefCounted
 class_name AccessoryManager
 
 enum Accessory {
-	ALL_ACCESSORIES,
 	ANTENNAE,
 	AVIATORS,
 	BANDANA,
@@ -23,7 +22,6 @@ enum Accessory {
 }
 const BASE_DIRECTORY := "res://assets/characters/master-npc-char/"
 const FILES: Dictionary[Accessory, String] = {
-	Accessory.ALL_ACCESSORIES: "all accessories.png",
 	Accessory.ANTENNAE: "antannae.png",
 	Accessory.AVIATORS: "aviators.png",
 	Accessory.BANDANA: "bandana.png",
