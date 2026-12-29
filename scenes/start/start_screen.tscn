@@ -37,6 +37,17 @@ anti_aliasing = false
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_caj3f"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1joel"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
 [node name="StartScreen" type="Control" unique_id=213840777 node_paths=PackedStringArray("buttons", "name_edit", "settings_tweenable")]
 texture_filter = 1
 layout_mode = 3
@@ -46,7 +57,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_o7i0r")
-buttons = [NodePath("Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/PlayButtonCont/CenterContainer/AspectRatioContainer/VBoxContainer/Play"), NodePath("Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/PlayButtonCont/CenterContainer/AspectRatioContainer/VBoxContainer/Settings"), NodePath("Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/PlayButtonCont/CenterContainer/AspectRatioContainer/VBoxContainer/Credits"), NodePath("Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/PlayButtonCont/CenterContainer/AspectRatioContainer/VBoxContainer/Quit"), NodePath("Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/MarginContainer/SettingsButtonCont/SettingsBack")]
+buttons = [NodePath("Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/PlayButtonCont/CenterContainer/AspectRatioContainer/VBoxContainer/Play"), NodePath("Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/PlayButtonCont/CenterContainer/AspectRatioContainer/VBoxContainer/Settings"), NodePath("Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/PlayButtonCont/CenterContainer/AspectRatioContainer/VBoxContainer/Credits"), NodePath("Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/PlayButtonCont/CenterContainer/AspectRatioContainer/VBoxContainer/Quit"), NodePath("Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/MarginContainer/SettingsButtonCont/SettingsBack"), NodePath("Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/PlayButtonCont/CenterContainer/AspectRatioContainer/VBoxContainer/Customize"), NodePath("Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/PlayerCustomization/VBoxContainer/HBoxContainer/CustomizeBack")]
 name_edit = NodePath("Control/MarginContainer/HBoxContainer/MarginContainer/VBoxContainer2/LineEdit")
 settings_tweenable = NodePath("Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/RightTweenable")
 intro_cutscene = "as a new intern in the company, you must now 
@@ -167,6 +178,7 @@ fit_content = true
 scroll_active = false
 
 [node name="ClipBox" type="Control" parent="Control/MarginContainer/HBoxContainer" unique_id=280714012]
+clip_contents = true
 layout_mode = 2
 size_flags_horizontal = 3
 offset_transform_enabled = true
@@ -181,7 +193,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 offset_transform_enabled = true
-offset_transform_position_ratio = Vector2(1, 0)
+offset_transform_position_ratio = Vector2(-0.05340004, 0)
 offset_transform_pivot_ratio = Vector2(0, 0)
 offset_transform_visual_only = false
 
@@ -268,6 +280,7 @@ text = "Quit"
 
 [node name="RightTweenable" type="Node" parent="Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent" unique_id=1200182643]
 script = ExtResource("7_caj3f")
+tween_value = 0.5267
 tween_mode = 3
 direction = Vector2(-1, 0)
 from_to = Vector2(-1, 1)
@@ -335,7 +348,7 @@ offset_transform_position_ratio = Vector2(-1, 0)
 offset_transform_visual_only = false
 script = ExtResource("8_3aoqy")
 accessory_sprite = NodePath("VBoxContainer/CenterContainer/Control/AnimatedSprite2D2")
-options = NodePath("VBoxContainer/MarginContainer/MenuButton")
+options = NodePath("VBoxContainer/HBoxContainer/MenuButton")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/PlayerCustomization" unique_id=1642987783]
 layout_mode = 1
@@ -353,15 +366,37 @@ size_flags_vertical = 3
 layout_mode = 2
 
 [node name="AnimatedSprite2D2" parent="Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/PlayerCustomization/VBoxContainer/CenterContainer/Control" unique_id=1610171753 instance=ExtResource("9_a70le")]
-position = Vector2(0, -200)
+position = Vector2(0, -170)
 scale = Vector2(12, 12)
 
-[node name="MarginContainer" type="MarginContainer" parent="Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/PlayerCustomization/VBoxContainer" unique_id=1839405609]
+[node name="HBoxContainer" type="HBoxContainer" parent="Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/PlayerCustomization/VBoxContainer" unique_id=1744474201]
 layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
 
-[node name="MenuButton" type="MenuButton" parent="Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/PlayerCustomization/VBoxContainer/MarginContainer" unique_id=1919917383]
+[node name="MenuButton" type="MenuButton" parent="Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/PlayerCustomization/VBoxContainer/HBoxContainer" unique_id=1919917383]
 layout_mode = 2
+theme_override_font_sizes/font_size = 42
+theme_override_styles/normal = SubResource("StyleBoxFlat_1joel")
+action_mode = 1
+text = " customize oyour characte"
+
+[node name="CustomButton" parent="Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/PlayerCustomization/VBoxContainer/HBoxContainer/MenuButton" unique_id=1507891126 instance=ExtResource("2_o7i0r")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 42
 text = "Customize your character"
+
+[node name="CustomizeBack" parent="Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/PlayerCustomization/VBoxContainer/HBoxContainer" unique_id=950794512 instance=ExtResource("2_o7i0r")]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = ">"
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=379305167]
 layout_mode = 0

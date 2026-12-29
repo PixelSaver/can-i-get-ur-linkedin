@@ -15,7 +15,7 @@ func _ready() -> void:
 	for but in buttons:
 		but.pressed.connect(_on_button_pressed.bind(but.name))
 	name_edit.text_changed.connect(_on_text_changed)
-	settings_tweenable.tween_value = 0.0
+	settings_tweenable.tween_value = 0.5
 
 
 func _on_text_changed(new_string: String) -> void:
@@ -32,6 +32,11 @@ func _on_button_pressed(_name: String) -> void:
 				t.kill()
 			t = default_tween()
 			t.tween_property(settings_tweenable, "tween_value", 1.0, 0.5)
+		"customize":
+			if t and t.is_running():
+				t.kill()
+			t = default_tween()
+			t.tween_property(settings_tweenable, "tween_value", 0.0, 0.5)
 		"credits":
 			var credits: Cutscene = Global.go_to_scene(Global.Scene.CUTSCENE)
 			credits.start_cutscene(
@@ -40,11 +45,11 @@ func _on_button_pressed(_name: String) -> void:
 			)
 		"quit":
 			get_tree().quit()
-		"settingsback":
+		"settingsback", "customizeback":
 			if t and t.is_running():
 				t.kill()
 			t = default_tween()
-			t.tween_property(settings_tweenable, "tween_value", 0.0, 0.5)
+			t.tween_property(settings_tweenable, "tween_value", 0.5, 0.5)
 		_:
 			push_warning("PixelMenu(%s) failed to find button name <%s>" % [self, _name])
 

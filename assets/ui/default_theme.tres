@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://cpi4a1uhlx5al" path="res://assets/ui/panel.tres" id="4_ayf7i"]
 [ext_resource type="FontFile" uid="uid://dexjg4qisgv5y" path="res://assets/ui/fonts/monogram-extended.ttf" id="4_ey1jl"]
 [ext_resource type="StyleBox" uid="uid://b1lbemnhu55eu" path="res://assets/ui/scaled_panel.tres" id="5_a6c2q"]
+[ext_resource type="Texture2D" uid="uid://bnqjj1ysh5fs1" path="res://assets/ui/free.png" id="6_ayf7i"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_ey1jl"]
 random_pitch = 1.1034975
@@ -58,6 +59,18 @@ corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ayf7i"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.101960786, 0.101960786, 0.101960786, 0.59607846)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
 [sub_resource type="StyleBox" id="StyleBox_ywekv"]
 resource_local_to_scene = false
 resource_name = ""
@@ -73,6 +86,26 @@ margin_top = 4.0
 margin_right = 4.0
 margin_bottom = 4.0
 metadata/_custom_type_script = "uid://dexacglye4r00"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a6c2q"]
+atlas = ExtResource("6_ayf7i")
+region = Rect2(50, 50, 14, 13)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ayf7i"]
+atlas = ExtResource("6_ayf7i")
+region = Rect2(50, 82, 14, 13)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a6c2q"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.4, 0.4, 0.4, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
 
 [resource]
 default_font = ExtResource("4_ey1jl")
@@ -96,5 +129,13 @@ MarginContainer/constants/margin_bottom = 5
 MarginContainer/constants/margin_left = 5
 MarginContainer/constants/margin_right = 5
 MarginContainer/constants/margin_top = 5
+MenuButton/font_sizes/font_size = 48
+MenuButton/styles/normal = SubResource("StyleBoxFlat_ayf7i")
 Panel/styles/panel = SubResource("StyleBox_ywekv")
 PanelContainer/styles/panel = ExtResource("5_a6c2q")
+PopupMenu/font_sizes/font_size = 32
+PopupMenu/font_sizes/title_font_size = 32
+PopupMenu/icons/checked = SubResource("AtlasTexture_a6c2q")
+PopupMenu/icons/unchecked = SubResource("AtlasTexture_ayf7i")
+PopupMenu/styles/hover = SubResource("StyleBoxFlat_a6c2q")
+PopupMenu/styles/panel = ExtResource("5_a6c2q")
