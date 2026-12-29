@@ -1,55 +1,11 @@
 @tool
 extends InteractibleBody
 class_name NPC
-enum Accessory {
-	ALL_ACCESSORIES,
-	ANTENNAE,
-	AVIATORS,
-	BANDANA,
-	BOW_BLUE,
-	BOW_GREEN,
-	BOW_PINK,
-	BOWLHAT_GRAY,
-	BOWLHAT_RED,
-	CAT_EARS,
-	CROWN,
-	DAISIES,
-	FLOWERS,
-	HAT,
-	HEADPHONES,
-	PARTYHAT_BLUE,
-	WIZARD,
-}
-const ACCESSORIES: Dictionary[Accessory, Texture2D] = {
-	Accessory.ALL_ACCESSORIES:
-	preload("res://assets/characters/master-npc-char/all accessories.png"),
-	Accessory.ANTENNAE: preload("res://assets/characters/master-npc-char/antannae.png"),
-	Accessory.AVIATORS: preload("res://assets/characters/master-npc-char/aviators.png"),
-	Accessory.BANDANA: preload("res://assets/characters/master-npc-char/bandana.png"),
-	Accessory.BOW_BLUE: preload("res://assets/characters/master-npc-char/bow-blue.png"),
-	Accessory.BOW_GREEN: preload("res://assets/characters/master-npc-char/bow-green.png"),
-	Accessory.BOW_PINK: preload("res://assets/characters/master-npc-char/bow-pink.png"),
-	Accessory.BOWLHAT_GRAY: preload("res://assets/characters/master-npc-char/bowlhat-gray.png"),
-	Accessory.BOWLHAT_RED: preload("res://assets/characters/master-npc-char/bowlhat-red.png"),
-	Accessory.CAT_EARS: preload("res://assets/characters/master-npc-char/cat-ears.png"),
-	Accessory.CROWN: preload("res://assets/characters/master-npc-char/crown.png"),
-	Accessory.DAISIES: preload("res://assets/characters/master-npc-char/daisies.png"),
-	Accessory.FLOWERS: preload("res://assets/characters/master-npc-char/flowers.png"),
-	Accessory.HAT: preload("res://assets/characters/master-npc-char/hat.png"),
-	Accessory.HEADPHONES: preload("res://assets/characters/master-npc-char/headphones.png"),
-	Accessory.PARTYHAT_BLUE: preload("res://assets/characters/master-npc-char/partyhat-blue.png"),
-	Accessory.WIZARD: preload("res://assets/characters/master-npc-char/wizard.png"),
-}
 
 const LOG_NPC_THINKING := true
 const BUMPED_PLAYER: DialogueResource = preload("res://assets/dialog/bumped_player.dialogue")
 const BUMP_CONTACT_SECONDS := 1.0
 const BUMP_COOLDOWN_MSEC := 4000
-@export var worn_accessories: Array[Accessory] = []:
-	set(val):
-		worn_accessories = val
-		_apply_appearance()
-@export var accessory_parent: Node2D
 
 #TODO apply clothing to the lil buds
 # @export var wear_clothing := false:
@@ -59,17 +15,17 @@ const BUMP_COOLDOWN_MSEC := 4000
 @export var npc_id := -1
 @export var nav_agent: NavigationAgent2D
 @export var state_machine: NPCStateMachine
+@export var accessory_sprite: AccessorySprite
 # var _thought_bubble: ThoughtBubble
 var _bump_timers: Dictionary[int, SceneTreeTimer] = {}
 var _next_bump_msec := 0
 var memory: NPCMemory
-var _last_direction := Vector2.DOWN
-var _accessory_sprites: Array[Sprite2D] = []
 var t: Tween
 var _is_focused_npc := false
 
 
 func _ready() -> void:
+	super()
 	if not Engine.is_editor_hint():
 		body_entered.connect(_on_body_entered)
 		body_exited.connect(_on_body_exited)
@@ -77,40 +33,11 @@ func _ready() -> void:
 		PromiseManager.promise_started.connect(_on_promise)
 		PromiseManager.promise_progressed.connect(_on_promise)
 		PromiseManager.promise_resolved.connect(_on_promise)
-	_apply_appearance()
 	var animated_sprite := sprite as AnimatedSprite2D
 	if not is_instance_valid(animated_sprite):
 		return
 	animated_sprite.animation_changed.connect(_sync_sprite_shader)
 	animated_sprite.frame_changed.connect(_sync_sprite_shader)
-
-
-func add_accessory(a: Accessory) -> void:
-	if not worn_accessories.has(a):
-		worn_accessories.append(a)
-		_apply_appearance()
-
-
-func clear_accessories() -> void:
-	worn_accessories.clear()
-	_apply_appearance()
-
-
-func _apply_appearance() -> void:
-	var animated_sprite := sprite as AnimatedSprite2D
-	if not is_node_ready() or not is_instance_valid(animated_sprite):
-		return
-
-	for overlay in _accessory_sprites:
-		overlay.hide()
-		overlay.queue_free()
-	_accessory_sprites.clear()
-
-	for accessory in worn_accessories:
-		var overlay := Sprite2D.new()
-		overlay.texture = ACCESSORIES[accessory]
-		accessory_parent.add_child(overlay)
-		_accessory_sprites.append(overlay)
 
 
 func _on_promise(p: Promise) -> void:
@@ -141,47 +68,8 @@ func _on_friendship_changed(character_id: int, old_value: int, new_value: int) -
 
 func _process(delta: float) -> void:
 	if not Engine.is_editor_hint():
-		_sync_animation(linear_velocity)
+		accessory_sprite.sync_animation(linear_velocity)
 	super(delta)
-
-
-func _sync_animation(velocity: Vector2) -> void:
-	var animated_sprite := sprite as AnimatedSprite2D
-	if not is_instance_valid(animated_sprite):
-		return
-
-	var moving := velocity.length_squared() >= 3
-	if moving:
-		_last_direction = velocity.normalized()
-
-	var angle := absf(_last_direction.angle_to(Vector2.DOWN))
-	var facing: String
-	if angle < PI / 8.0:
-		facing = "front"
-	elif angle < 3.0 * PI / 8.0:
-		facing = "front-right"
-	elif angle < 5.0 * PI / 8.0:
-		facing = "right"
-	elif angle < 7.0 * PI / 8.0:
-		facing = "back-right"
-	else:
-		facing = "back"
-
-	var flip_h := facing.ends_with("right") and _last_direction.x < 0.0
-	animated_sprite.flip_h = flip_h
-	for overlay in _accessory_sprites:
-		overlay.flip_h = flip_h
-	var animation_name := StringName(("walk-" if moving else "idle-") + facing)
-	if animated_sprite.animation != animation_name or not animated_sprite.is_playing():
-		animated_sprite.play(animation_name)
-	animated_sprite.speed_scale = maxf(1.0, self.linear_velocity.length() / 50.0)
-
-	# the accessory stuff
-	var f := animated_sprite.frame
-	if moving:
-		accessory_parent.position.y = 1 if f % 2 == 0 else 0
-	else:
-		accessory_parent.position.y = 1 if f == 1 or f == 2 else 0
 
 
 func initialize_npc(mem: NPCMemory) -> void:
@@ -192,7 +80,7 @@ func initialize_npc(mem: NPCMemory) -> void:
 		push_error("NPC %s is missing it's state machine" % self.name)
 		return
 	memory = mem
-	worn_accessories = mem.character.worn_accessories.duplicate()
+	accessory_sprite.worn_accessories = mem.character.worn_accessories.duplicate()
 	npc_id = mem.character.id
 	log_thinking("Ready to choose a task.")
 	await get_tree().process_frame

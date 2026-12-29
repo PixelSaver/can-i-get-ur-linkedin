@@ -2,6 +2,19 @@ extends Node
 
 var main: Main
 var player: Player
+@onready var player_settings := PlayerSettings.new()
+var player_name:
+	set(val):
+		player_settings.player_name = val
+	get():
+		return player_settings.player_name
+var map: Map
+var hud: HUD
+
+
+func _ready() -> void:
+	AudioManager.volume_changed.connect(player_settings.update_bus_volume)
+
 
 #region Scene Managing
 enum Scene {
@@ -23,9 +36,6 @@ var scenes: Dictionary[Scene, PackedScene] = {
 	Scene.CUTSCENE: preload("res://scenes/cutscene/cutscene_screen.tscn"),
 	# Scene.CREDITS: preload("res://scenes/.ts"),
 }
-var map: Map
-var hud: HUD
-var player_name := "you"
 
 
 func get_scene(scene: Scene) -> PackedScene:

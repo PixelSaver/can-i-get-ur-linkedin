@@ -13,7 +13,7 @@ var last: PackedStringArray = (
 @export var personality: Personality
 @export var starting_memory: NPCMemory
 @export var possible_favors: Array[Favor]
-@export var worn_accessories: Array[NPC.Accessory] = []
+@export var worn_accessories: Array[AccessoryManager.Accessory] = []
 
 
 func randomize() -> void:
@@ -25,7 +25,7 @@ func randomize() -> void:
 	if possible_favors.is_empty():
 		possible_favors = FavorDatabase.generate_favors(personality)
 
-	var random_queue := NPC.ACCESSORIES.keys()
+	var random_queue := AccessoryManager.FILES.keys()
 	random_queue.shuffle()
 	for i in range(clampi(round(randfn(1.5, 0.5)), 1, random_queue.size())):
 		worn_accessories.append(random_queue[i])

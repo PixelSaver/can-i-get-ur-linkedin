@@ -39,6 +39,7 @@ var outline_width: float = 0.0:
 		if _shader_material and not Engine.is_editor_hint():
 			_shader_material.set_shader_parameter("outline_width", value)
 
+var _outline_tint := Tint.WHITE
 var _shader_material: ShaderMaterial
 var _bound_sprite: Node2D
 var _original_material: Material
@@ -137,6 +138,7 @@ func _sync_sprite_shader() -> void:
 		_bound_sprite = sprite
 		_original_material = sprite.material
 		_shader_material = OUTLINE_MATERIAL.duplicate() as ShaderMaterial
+		_shader_material.set_shader_parameter("outline_tint", colors[_outline_tint])
 		_shader_material.set_shader_parameter(
 			"outline_width", animation_outline_width if Engine.is_editor_hint() else outline_width
 		)
@@ -163,7 +165,9 @@ func _sync_sprite_shader() -> void:
 
 
 func set_tint(tint: Tint) -> void:
-	_shader_material.set_shader_parameter("outline_tint", colors.get(tint))
+	_outline_tint = tint
+	if _shader_material:
+		_shader_material.set_shader_parameter("outline_tint", colors[tint])
 
 
 func set_highlight(do_highlight: bool = false, tint: Tint = Tint.WHITE) -> void:

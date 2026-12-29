@@ -13,6 +13,7 @@ const MUSIC_TRACKS: Array[Audio] = [
 #Audio.EXAMPLE,
 ]
 
+signal volume_changed(bus: StringName, volume_db: float)
 #region AudioManager
 var sounds: Dictionary[Audio, AudioStream] = {}
 var players: Array[AudioStreamPlayer] = []
