@@ -30,7 +30,7 @@ resource_local_to_scene = false
 resource_name = ""
 content_margin_left = 16.0
 content_margin_top = 1.0
-content_margin_right = -1.0
+content_margin_right = 12.0
 content_margin_bottom = 8.0
 script = ExtResource("6_o6xl0")
 texture = ExtResource("7_tipki")
@@ -137,7 +137,7 @@ theme_override_styles/panel = SubResource("StyleBox_8ka5s")
 [node name="FriendshipLabel" type="RichTextLabel" parent="HUD/MarginContainer/VBoxContainer/Row2/MarginContainer2" unique_id=1227880173]
 layout_mode = 2
 bbcode_enabled = true
-text = "Total Friendship: -1 "
+text = "Total Friendship: -1"
 fit_content = true
 scroll_active = false
 autowrap_mode = 0

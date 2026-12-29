@@ -16,15 +16,12 @@ var focused: InteractibleBody:
 var interactibles: Array[InteractibleBody] = []
 
 #animation stuff
-@export var animated_sprite: AnimatedSprite2D
-var facing := "front"
-var facing_left := false
+@export var accessory_sprite: AccessorySprite
 var target: NPC = null
 
 
 func _ready() -> void:
 	Global.player = self
-	update_animation(Vector2.ZERO)
 	PromiseManager.promise_started.connect(_on_promise)
 	PromiseManager.promise_progressed.connect(_on_promise)
 	PromiseManager.promise_resolved.connect(_on_promise)
@@ -66,10 +63,7 @@ func _physics_process(_delta: float) -> void:
 		var direction := Input.get_vector("a", "d", "w", "s")
 		if direction:
 			self.apply_central_force(direction * SPEED)
-		update_animation(direction)
-	else:
-		update_animation(Vector2.ZERO)
-
+	accessory_sprite.sync_animation(linear_velocity)
 	# move_and_slide()
 	update_interaction_focus()
 
@@ -114,23 +108,3 @@ func update_interaction_focus() -> void:
 	if is_instance_valid(focused):
 		focused.set_highlight(true)
 		print("Focused on %s" % focused.name)
-
-
-#update animation (such an illustrious comment ive left for u ik)
-func update_animation(dir: Vector2) -> void:
-	var is_moving := dir != Vector2.ZERO
-
-	if is_moving:
-		facing_left = dir.x < 0.0
-
-		if dir.y < 0.0:
-			facing = "back-right" if dir.x != 0.0 else "back"
-		elif dir.y > 0.0:
-			facing = "front-right" if dir.x != 0.0 else "front"
-		else:
-			facing = "right"
-
-	var prefix := "walk-" if is_moving else "idle-"
-	animated_sprite.flip_h = facing_left
-	animated_sprite.play(prefix + facing)
-	animated_sprite.speed_scale = maxf(1.0, self.linear_velocity.length() / 50.0)

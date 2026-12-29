@@ -323,7 +323,7 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" unique_id=1610171753 node_paths=PackedStringArray("accessory_parent")]
+[node name="AccessorySprite" type="AnimatedSprite2D" unique_id=1610171753 node_paths=PackedStringArray("accessory_parent")]
 material = ExtResource("1_pi6d0")
 sprite_frames = SubResource("SpriteFrames_lvnn6")
 animation = &"idle-back"
