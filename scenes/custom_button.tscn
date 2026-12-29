@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://b0xswe0nikwnw" path="res://scenes/dialog/custom_button.gd" id="1_32hcy"]
 [ext_resource type="Texture2D" uid="uid://d3ippqxhsp287" path="res://assets/ui/button.tres" id="2_yt7k8"]
 [ext_resource type="Texture2D" uid="uid://cpi4a1uhlx5al" path="res://assets/ui/panel.tres" id="3_qw48a"]
+[ext_resource type="Texture2D" uid="uid://c3tame3ks0tk7" path="res://assets/ui/button_half_pressed.tres" id="3_yt7k8"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_32hcy"]
 content_margin_left = 16.0
@@ -10,7 +11,7 @@ content_margin_top = 1.0
 content_margin_right = 12.0
 content_margin_bottom = 16.0
 
-[node name="CustomButton" type="Button" unique_id=1040218303 node_paths=PackedStringArray("reg_texture", "hov_texture")]
+[node name="CustomButton" type="Button" unique_id=1040218303 node_paths=PackedStringArray("top_texture", "mid_texture", "bot_texture")]
 offset_right = 21.0
 offset_bottom = 14.0
 offset_transform_enabled = true
@@ -20,10 +21,12 @@ theme_override_styles/pressed = SubResource("StyleBoxEmpty_32hcy")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_32hcy")
 text = "Example"
 script = ExtResource("1_32hcy")
-reg_texture = NodePath("Reg")
-hov_texture = NodePath("Hov")
+top_texture = NodePath("Top")
+mid_texture = NodePath("Middle")
+bot_texture = NodePath("Bottom")
 
-[node name="Reg" type="NinePatchRect" parent="." unique_id=850626550]
+[node name="Top" type="NinePatchRect" parent="." unique_id=850626550]
+visible = false
 show_behind_parent = true
 layout_mode = 1
 anchors_preset = -1
@@ -38,7 +41,24 @@ patch_margin_top = 4
 patch_margin_right = 5
 patch_margin_bottom = 6
 
-[node name="Hov" type="NinePatchRect" parent="." unique_id=959596248]
+[node name="Middle" type="NinePatchRect" parent="." unique_id=677069573]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.25
+anchor_bottom = 0.25
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(4, 4)
+texture = ExtResource("3_yt7k8")
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 5
+patch_margin_bottom = 6
+
+[node name="Bottom" type="NinePatchRect" parent="." unique_id=959596248]
+visible = false
 show_behind_parent = true
 layout_mode = 1
 anchors_preset = -1
