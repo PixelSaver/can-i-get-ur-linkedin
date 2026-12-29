@@ -238,17 +238,17 @@ alignment = 1
 [node name="Play" parent="Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/PlayButtonCont/CenterContainer/AspectRatioContainer/VBoxContainer" unique_id=1040218303 instance=ExtResource("2_o7i0r")]
 layout_mode = 2
 mouse_default_cursor_shape = 2
-text = "Play"
+text = "apply"
 
 [node name="Settings" parent="Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/PlayButtonCont/CenterContainer/AspectRatioContainer/VBoxContainer" unique_id=2078336426 instance=ExtResource("2_o7i0r")]
 layout_mode = 2
 mouse_default_cursor_shape = 2
-text = "Settings"
+text = "settings"
 
 [node name="Customize" parent="Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/PlayButtonCont/CenterContainer/AspectRatioContainer/VBoxContainer" unique_id=752307153 instance=ExtResource("2_o7i0r")]
 layout_mode = 2
 mouse_default_cursor_shape = 2
-text = "Customize"
+text = "customize"
 
 [node name="RichTextLabel" type="RichTextLabel" parent="Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/PlayButtonCont/CenterContainer/AspectRatioContainer/VBoxContainer/Customize" unique_id=1703685952]
 layout_mode = 1
@@ -262,7 +262,7 @@ offset_transform_position = Vector2(2, 1)
 mouse_filter = 2
 theme_override_colors/default_color = Color(0.98596746, 0.7103304, 0.80441076, 1)
 bbcode_enabled = true
-text = "[pulse freq=1.0 color=#5B9CE440 ease=-2.0][tornado radius=2]Customize"
+text = "[pulse freq=1.0 color=#5B9CE440 ease=-2.0][tornado radius=2]customize"
 fit_content = true
 scroll_active = false
 autowrap_mode = 0
@@ -271,12 +271,12 @@ horizontal_alignment = 1
 [node name="Credits" parent="Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/PlayButtonCont/CenterContainer/AspectRatioContainer/VBoxContainer" unique_id=7262703 instance=ExtResource("2_o7i0r")]
 layout_mode = 2
 mouse_default_cursor_shape = 2
-text = "Credits"
+text = "credits"
 
 [node name="Quit" parent="Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent/PlayButtonCont/CenterContainer/AspectRatioContainer/VBoxContainer" unique_id=583810831 instance=ExtResource("2_o7i0r")]
 layout_mode = 2
 mouse_default_cursor_shape = 2
-text = "Quit"
+text = "quit"
 
 [node name="RightTweenable" type="Node" parent="Control/MarginContainer/HBoxContainer/ClipBox/MovingComponent" unique_id=1200182643]
 script = ExtResource("7_caj3f")

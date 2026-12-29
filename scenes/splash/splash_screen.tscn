@@ -296,29 +296,25 @@ flip_h = true
 layout_mode = 2
 size_flags_horizontal = 3
 script = ExtResource("3_oj7jr")
-content_scale = 4.0
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/ScaleContainer" unique_id=698482646]
 layout_mode = 2
 size_flags_horizontal = 3
 offset_transform_enabled = true
-offset_transform_position = Vector2(8.51, 0)
-offset_transform_position_ratio = Vector2(0.25, 0)
-offset_transform_scale = Vector2(1.5, 1.5)
-theme_override_constants/separation = -5
+theme_override_constants/separation = -37
 alignment = 1
 
 [node name="Godot" type="RichTextLabel" parent="MarginContainer/HBoxContainer/ScaleContainer/VBoxContainer" unique_id=1493676518]
 layout_mode = 2
 bbcode_enabled = true
-text = "[font_size=40]GODOT"
+text = "[font_size=256]GODOT"
 fit_content = true
 scroll_active = false
 
 [node name="GameEngine" type="RichTextLabel" parent="MarginContainer/HBoxContainer/ScaleContainer/VBoxContainer" unique_id=326717517]
 layout_mode = 2
 bbcode_enabled = true
-text = "[font_size=20]Game Engine"
+text = "[font_size=128]Game Engine"
 fit_content = true
 scroll_active = false
 

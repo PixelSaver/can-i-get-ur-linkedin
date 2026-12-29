@@ -4,8 +4,43 @@
 [ext_resource type="PackedScene" uid="uid://dwrtl7hoyj4lw" path="res://scenes/map/map.tscn" id="3_sugp2"]
 [ext_resource type="Script" uid="uid://bkuor7uml8g7g" path="res://scenes/npc/npc_station.gd" id="3_tbgi4"]
 [ext_resource type="Script" uid="uid://dbiygpd0l31w8" path="res://scenes/hud/hud.gd" id="5_o6xl0"]
-[ext_resource type="Script" uid="uid://cpnip1butlmjt" path="res://utilities/ui/scale_container.gd" id="5_tbgi4"]
 [ext_resource type="PackedScene" uid="uid://chu8jksnhd5i" path="res://scenes/player/player.tscn" id="5_tefeu"]
+[ext_resource type="Script" uid="uid://dexacglye4r00" path="res://utilities/ui/scaled_style_box_texture.gd" id="6_o6xl0"]
+[ext_resource type="Texture2D" uid="uid://cpi4a1uhlx5al" path="res://assets/ui/panel.tres" id="7_tipki"]
+
+[sub_resource type="StyleBox" id="StyleBox_85g3d"]
+resource_local_to_scene = false
+resource_name = ""
+content_margin_left = 16.0
+content_margin_top = 1.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+script = ExtResource("6_o6xl0")
+texture = ExtResource("7_tipki")
+texture_scale = 4
+region_rect = Rect2(0, 0, 90, 25)
+margin_left = 4.0
+margin_top = 4.0
+margin_right = 4.0
+margin_bottom = 4.0
+metadata/_custom_type_script = "uid://dexacglye4r00"
+
+[sub_resource type="StyleBox" id="StyleBox_8ka5s"]
+resource_local_to_scene = false
+resource_name = ""
+content_margin_left = 16.0
+content_margin_top = 1.0
+content_margin_right = -1.0
+content_margin_bottom = 8.0
+script = ExtResource("6_o6xl0")
+texture = ExtResource("7_tipki")
+texture_scale = 4
+region_rect = Rect2(0, 0, 90, 25)
+margin_left = 4.0
+margin_top = 4.0
+margin_right = 4.0
+margin_bottom = 4.0
+metadata/_custom_type_script = "uid://dexacglye4r00"
 
 [node name="Main" type="Node2D" unique_id=1313804934]
 script = ExtResource("2_0wfyh")
@@ -64,47 +99,25 @@ metadata/_custom_type_script = "uid://bkuor7uml8g7g"
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1257520574 node_paths=PackedStringArray("friendship_label", "time_label")]
 script = ExtResource("5_o6xl0")
-friendship_label = NodePath("ScaleContainer/MarginContainer/VBoxContainer/Row2/MarginContainer2/MarginContainer/FriendshipLabel")
-time_label = NodePath("ScaleContainer/MarginContainer/VBoxContainer/Row1/MarginContainer2/MarginContainer/TimeLabel")
+friendship_label = NodePath("MarginContainer/VBoxContainer/Row2/MarginContainer2/FriendshipLabel")
+time_label = NodePath("MarginContainer/VBoxContainer/Row1/MarginContainer3/TimeLabel")
 length_of_day = 40.0
 
-[node name="ScaleContainer" type="Container" parent="HUD" unique_id=356164185]
-z_index = 10
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-script = ExtResource("5_tbgi4")
-metadata/_custom_type_script = "uid://cpnip1butlmjt"
+[node name="MarginContainer" type="MarginContainer" parent="HUD" unique_id=1952442102]
+offset_right = 1270.0
+offset_bottom = 720.0
 
-[node name="MarginContainer" type="MarginContainer" parent="HUD/ScaleContainer" unique_id=1952442102]
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/MarginContainer" unique_id=1719776187]
 layout_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="HUD/ScaleContainer/MarginContainer" unique_id=1719776187]
+[node name="Row1" type="HBoxContainer" parent="HUD/MarginContainer/VBoxContainer" unique_id=275783123]
 layout_mode = 2
 
-[node name="Row1" type="HBoxContainer" parent="HUD/ScaleContainer/MarginContainer/VBoxContainer" unique_id=275783123]
+[node name="MarginContainer3" type="PanelContainer" parent="HUD/MarginContainer/VBoxContainer/Row1" unique_id=1228986368]
 layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBox_85g3d")
 
-[node name="MarginContainer2" type="MarginContainer" parent="HUD/ScaleContainer/MarginContainer/VBoxContainer/Row1" unique_id=1553152554]
-layout_mode = 2
-theme_override_constants/margin_left = 0
-theme_override_constants/margin_top = 0
-theme_override_constants/margin_right = 0
-theme_override_constants/margin_bottom = 0
-
-[node name="Panel" type="Panel" parent="HUD/ScaleContainer/MarginContainer/VBoxContainer/Row1/MarginContainer2" unique_id=1985631962]
-layout_mode = 2
-
-[node name="MarginContainer" type="MarginContainer" parent="HUD/ScaleContainer/MarginContainer/VBoxContainer/Row1/MarginContainer2" unique_id=580691027]
-layout_mode = 2
-theme_override_constants/margin_left = 4
-theme_override_constants/margin_top = 3
-theme_override_constants/margin_right = 3
-theme_override_constants/margin_bottom = 2
-
-[node name="TimeLabel" type="RichTextLabel" parent="HUD/ScaleContainer/MarginContainer/VBoxContainer/Row1/MarginContainer2/MarginContainer" unique_id=1507280730]
+[node name="TimeLabel" type="RichTextLabel" parent="HUD/MarginContainer/VBoxContainer/Row1/MarginContainer3" unique_id=1507280730]
 layout_mode = 2
 bbcode_enabled = true
 text = "Day 1, 12:00"
@@ -114,27 +127,14 @@ autowrap_mode = 0
 shortcut_keys_enabled = false
 vertical_alignment = 1
 
-[node name="Row2" type="HBoxContainer" parent="HUD/ScaleContainer/MarginContainer/VBoxContainer" unique_id=2030980555]
+[node name="Row2" type="HBoxContainer" parent="HUD/MarginContainer/VBoxContainer" unique_id=2030980555]
 layout_mode = 2
 
-[node name="MarginContainer2" type="MarginContainer" parent="HUD/ScaleContainer/MarginContainer/VBoxContainer/Row2" unique_id=1264443025]
+[node name="MarginContainer2" type="PanelContainer" parent="HUD/MarginContainer/VBoxContainer/Row2" unique_id=792584059]
 layout_mode = 2
-theme_override_constants/margin_left = 0
-theme_override_constants/margin_top = 0
-theme_override_constants/margin_right = 0
-theme_override_constants/margin_bottom = 0
+theme_override_styles/panel = SubResource("StyleBox_8ka5s")
 
-[node name="Panel" type="Panel" parent="HUD/ScaleContainer/MarginContainer/VBoxContainer/Row2/MarginContainer2" unique_id=2088424373]
-layout_mode = 2
-
-[node name="MarginContainer" type="MarginContainer" parent="HUD/ScaleContainer/MarginContainer/VBoxContainer/Row2/MarginContainer2" unique_id=954617636]
-layout_mode = 2
-theme_override_constants/margin_left = 4
-theme_override_constants/margin_top = 3
-theme_override_constants/margin_right = 3
-theme_override_constants/margin_bottom = 2
-
-[node name="FriendshipLabel" type="RichTextLabel" parent="HUD/ScaleContainer/MarginContainer/VBoxContainer/Row2/MarginContainer2/MarginContainer" unique_id=1227880173]
+[node name="FriendshipLabel" type="RichTextLabel" parent="HUD/MarginContainer/VBoxContainer/Row2/MarginContainer2" unique_id=1227880173]
 layout_mode = 2
 bbcode_enabled = true
 text = "Total Friendship: -1 "
